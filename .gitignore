@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+~$*
+data/raw/*
+data/processed/*
+!data/processed/template.csv
+results/
+requirements-lock.txt

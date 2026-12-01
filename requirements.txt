@@ -1,0 +1,9 @@
+# Standard CPython 3.14; bounded ranges, not a tested lockfile.
+numpy>=2.3.4,<3
+pandas>=2.3.3,<3
+scikit-learn>=1.8,<2
+xgboost>=3.3,<4
+matplotlib>=3.10.7,<4
+joblib>=1.5,<2
+openpyxl>=3.1,<4
+jupyterlab>=4,<5

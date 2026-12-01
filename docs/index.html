@@ -1,0 +1,557 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Epit Blind Test</title>
+<meta name="description" content="Interactive demo: random-row vs whole-paper testing of pitting-potential models, and a guess-the-Epit game.">
+</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column page, two tabs; tab 1 = split strip + parity plot side by side, gap chart below; tab 2 = single game card + scoreboard. */
+:root {
+  --bg: #edf0f2;
+  --surface: #ffffff;
+  --surface-2: #f5f7f8;
+  --ink: #14181c;
+  --ink-2: #48525b;
+  --muted: #7a848d;
+  --line: #d3d9de;
+  --grid: #e5e9ec;
+  --random: #eb6834;
+  --unseen: #2a78d6;
+  --you: #1baf7a;
+  --pren: #eda100;
+  --random-soft: #fbe1d6;
+  --unseen-soft: #d6e6f8;
+  --cell-train: #dde3e8;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121518; --surface: #1b1f23; --surface-2: #22272c;
+    --ink: #eef1f3; --ink-2: #b8c0c7; --muted: #87919a; --line: #343b42; --grid: #2a3036;
+    --random: #d95926; --unseen: #3987e5; --you: #199e70; --pren: #c98500;
+    --random-soft: #3d261c; --unseen-soft: #1c2d42; --cell-train: #2e353b;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121518; --surface: #1b1f23; --surface-2: #22272c;
+  --ink: #eef1f3; --ink-2: #b8c0c7; --muted: #87919a; --line: #343b42; --grid: #2a3036;
+  --random: #d95926; --unseen: #3987e5; --you: #199e70; --pren: #c98500;
+  --random-soft: #3d261c; --unseen-soft: #1c2d42; --cell-train: #2e353b;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+header { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h1 .unit { font-family: var(--font-mono); font-weight: 400; font-size: .38em; color: var(--muted); letter-spacing: 0; vertical-align: .9em; margin-left: .3em; }
+.lede { margin: 0; color: var(--ink-2); max-width: 66ch; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin: 0; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tab {
+  appearance: none; border: 0; background: none; color: var(--ink-2); cursor: pointer;
+  font-family: var(--font-display); font-weight: 700; font-size: 17px;
+  padding: 10px 16px 12px; border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tab:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--unseen); outline-offset: 2px; border-radius: 4px; }
+
+.panel { display: flex; flex-direction: column; gap: 18px; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.control > span { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button {
+  appearance: none; border: 0; background: none; cursor: pointer; color: var(--ink-2);
+  font: 600 14px var(--font-body); padding: 7px 14px; border-radius: 999px;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.seg.scheme button[data-v="random"][aria-pressed="true"] { background: var(--random); color: #fff; }
+.seg.scheme button[data-v="unseen"][aria-pressed="true"] { background: var(--unseen); color: #fff; }
+.seg.small button { padding: 4px 10px; font-size: 13px; font-family: var(--font-mono); }
+
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card .sub { margin: 0; font-size: 13px; color: var(--ink-2); }
+
+.strip { display: flex; flex-wrap: wrap; gap: 10px 9px; align-content: flex-start; }
+.paper { display: grid; grid-template-columns: repeat(var(--cols), 9px); gap: 2px; align-content: start; padding: 3px; border-radius: 4px; }
+.paper.held { background: var(--unseen-soft); }
+.cell { width: 9px; height: 9px; border-radius: 2px; background: var(--cell-train); transition: background-color .35s; }
+.cell.out.random { background: var(--random); }
+.cell.out.unseen { background: var(--unseen); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.verdict { font-weight: 600; font-size: 14px; margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); border-left: 4px solid var(--random); }
+.verdict.unseen { border-left-color: var(--unseen); }
+
+.metrics { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-end; }
+.metric { display: flex; flex-direction: column; }
+.metric .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.metric .v { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.metric .v small { font-family: var(--font-mono); font-weight: 400; font-size: 14px; color: var(--muted); margin-left: 4px; }
+.metric.delta .v { font-size: 22px; }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.chart .axis-title { fill: var(--ink-2); font-family: var(--font-body); font-size: 12px; }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .diag { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.pt { stroke: var(--surface); stroke-width: 1; fill-opacity: .8; transition: transform .9s cubic-bezier(.65,0,.35,1), fill .4s; cursor: pointer; }
+.pt.random { fill: var(--random); }
+.pt.unseen { fill: var(--unseen); }
+.pt:hover { stroke: var(--ink); stroke-width: 2; fill-opacity: 1; }
+.tip {
+  position: fixed; pointer-events: none; z-index: 20; background: var(--ink); color: var(--surface);
+  font-size: 12px; line-height: 1.45; padding: 8px 10px; border-radius: 6px; max-width: 280px;
+  font-variant-numeric: tabular-nums;
+}
+.note { font-size: 12px; color: var(--muted); margin: 0; max-width: 90ch; }
+
+/* tab 2 */
+.game { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 860px) { .game { grid-template-columns: 1fr; } }
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.spec { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.spec .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.spec .v { font-family: var(--font-mono); font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.spec .v small { font-size: 11px; color: var(--muted); }
+.spec.pren { outline: 1px dashed var(--line); }
+.group-label { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 0; }
+.solution { font-size: 13px; color: var(--ink-2); margin: 0; }
+.guess-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.guess-row label { font-weight: 600; font-size: 14px; }
+.guess-val { font-family: var(--font-display); font-weight: 800; font-size: 34px; font-variant-numeric: tabular-nums; min-width: 4.5ch; text-align: right; color: var(--you); }
+.guess-val small { font-family: var(--font-mono); font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 4px; }
+input[type="range"] { width: 100%; accent-color: var(--you); }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  appearance: none; cursor: pointer; border-radius: 8px; padding: 10px 18px;
+  font: 700 15px var(--font-display); border: 1px solid var(--ink); background: var(--ink); color: var(--surface);
+}
+.btn.secondary { background: transparent; color: var(--ink); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.result { margin: 0; font-weight: 600; min-height: 1.5em; }
+.source { font-size: 12px; color: var(--muted); margin: 0; }
+.score { display: flex; flex-direction: column; gap: 10px; }
+.score-row { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); }
+.score-row .dot { width: 12px; height: 12px; border-radius: 50%; }
+.score-row .name { font-weight: 600; font-size: 14px; }
+.score-row .name small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.score-row .err { font-family: var(--font-mono); font-size: 18px; font-variant-numeric: tabular-nums; text-align: right; }
+.score-row .err small { display: block; font-size: 11px; color: var(--muted); }
+.chip { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: var(--ink); color: var(--surface); margin-left: 6px; vertical-align: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .pt, .cell { transition: none; }
+}
+</style>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Stainless steels in chloride · pitting potential, mV vs SCE · CRA database (Nyby et al. 2021)</span>
+    <h1>Epit Blind Test</h1>
+    <p class="lede">Can a machine-learning model predict the pitting potential of a stainless steel from a study it has never seen? It depends on how you test it.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="true">How was it tested?</button>
+    <button class="tab" role="tab" id="tab-game" aria-controls="panel-game" aria-selected="false">Beat the model</button>
+  </div>
+
+  <section class="panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test">
+    <div class="controls">
+      <div class="control"><span>Hold out for testing</span>
+        <div class="seg scheme" id="scheme">
+          <button data-v="random" aria-pressed="true">Random rows</button>
+          <button data-v="unseen" aria-pressed="false">Whole papers</button>
+        </div>
+      </div>
+      <div class="control"><span>Model</span>
+        <div class="seg" id="model">
+          <button data-v="xgb" aria-pressed="true">XGBoost</button>
+          <button data-v="pren" aria-pressed="false">PREN line</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Which measurements are held out?</h3>
+        <p class="sub">Each square is one measurement. Each cluster is one published paper (same lab, same alloys, same method). Showing test fold <span id="fold-label">1</span> of 5.</p>
+        <div class="control"><span>Fold</span><div class="seg small" id="fold"></div></div>
+        <div class="strip" id="strip"></div>
+        <div class="legend">
+          <span><i style="background:var(--cell-train)"></i>Used for training</span>
+          <span><i id="legend-out" style="background:var(--random)"></i>Held out for testing</span>
+        </div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+
+      <div class="card">
+        <h3>Predicted vs measured, every held-out measurement</h3>
+        <div class="metrics">
+          <div class="metric"><span class="k">Average error</span><span class="v"><span id="m-mae">0</span><small>mV</small></span></div>
+          <div class="metric"><span class="k">R² (pooled)</span><span class="v"><span id="m-r2">0</span></span></div>
+          <div class="metric delta"><span class="k">vs random-row test</span><span class="v" id="m-delta">baseline</span></div>
+        </div>
+        <svg class="chart" id="parity" viewBox="0 0 460 400" role="img" aria-label="Parity plot of predicted versus measured pitting potential"></svg>
+        <p class="note">Points on the dashed line are perfect predictions. Hover a point for its details.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>The same gap shows up for every model</h3>
+      <p class="sub">Average error under each test. The flexible models look best on random rows and fall back to the simple PREN line on new papers.</p>
+      <div style="overflow-x:auto"><svg class="chart" id="gap" viewBox="0 0 680 230" role="img" aria-label="Average error by model under random-row and whole-paper testing" style="min-width:520px"></svg></div>
+    </div>
+    <p class="note">Data: 197 development-set measurements from 24 papers, cross-validated in 5 folds. The 20% of papers reserved as the final test set are not shown. PREN = Cr + 3.3 Mo + 16 N (wt%). R² is pooled over all held-out rows.</p>
+  </section>
+
+  <section class="panel" id="panel-game" role="tabpanel" aria-labelledby="tab-game" hidden>
+    <div class="game">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+          <h2 id="round-title">Mystery measurement</h2>
+          <span class="eyebrow" id="round-count"></span>
+        </div>
+        <p class="group-label">Alloy composition (wt%)</p>
+        <div class="specs" id="spec-comp"></div>
+        <p class="group-label">Test conditions</p>
+        <div class="specs" id="spec-env"></div>
+        <p class="solution" id="solution"></p>
+        <div class="guess-row">
+          <label for="guess">Your guess for Epit</label>
+          <span class="guess-val"><span id="guess-out">280</span><small>mV vs SCE</small></span>
+        </div>
+        <input type="range" id="guess" min="-600" max="1600" step="10" value="280" aria-describedby="guess-help">
+        <p class="note" id="guess-help">Most measurements here fall between 0 and 700 mV. Higher means more resistant to pitting.</p>
+        <svg class="chart" id="scale" viewBox="0 0 680 150" role="img" aria-label="Potential scale comparing your guess, the models and the measured value"></svg>
+        <div class="btns">
+          <button class="btn" id="lock">Lock in my guess</button>
+          <button class="btn secondary" id="next" disabled>Next measurement</button>
+        </div>
+        <p class="result" id="result" aria-live="polite"></p>
+        <p class="source" id="source"></p>
+      </div>
+      <div class="card">
+        <h3>Scoreboard</h3>
+        <p class="sub">Average error over the rounds you have played. Both models are predicting a paper they never saw during training.</p>
+        <div class="score" id="score"></div>
+        <button class="btn secondary" id="reset">Start over</button>
+        <p class="note">XGBoost uses composition plus pH, temperature, chloride and scan rate. The PREN line maps PREN to Epit with one straight line. The shaded band around XGBoost is its 90% conformal interval.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script type="application/json" id="data">{"refs":[{"ref":"Truman, J. E., M. J. Coleman, and K. R. Pirt. British corrosion journal 12.4 (1977): 236-238.","doi":"10.1179/000705977798318973"},{"ref":"H. Tsuge , Y. Tarutani, T. Kudo , Corrosion 44 (1988): p. 305.","doi":"10.5006/1.3583942"},{"ref":"R. F. A. Jargelius-Pettersson, Corros. Sci. 41 (1999): p. 1639.","doi":"10.1016/S0010-938X(99)00013-X"},{"ref":"Malik, A. U., et al. Corrosion science 37.10 (1995): 1521-1535.","doi":"10.1016/0010-938X(95)00043-J"},{"ref":"S. Azuma et al. , in Proceedings of the International Conference on Stainless Steels, Iron and Steel Institute of Japan, Tokyo, p. 133, 1991.","doi":""},{"ref":"E. Lunarska, Z. Szklarska-Smialowska, M. Jamk' Czachor, Corrosion 31 (1975): p. 231.","doi":"10.5006/0010-9312-31.7.231"},{"ref":"Janik-Czachor, E. Lunarska, Z. Szklarska-Smialowska, Corrosion 31 (1975): p. 349.","doi":"10.5006/0010-9312-31.11.394"},{"ref":"Lizlovs, E. A., and A. P. Bond. Journal of the Electrochemical Society 122.6 (1975): 719.","doi":"10.1149/1.2134307"},{"ref":"Y. S. Lim,]. S. Kim, 5.]. Ahn, H. S. Kwon, Y. Katada, Corros. Sci. 43 (2001):p. 53.","doi":"10.1016/S0010-938X(00)00074-3"},{"ref":"R. F. A. Jargelius, T. Wallin, 10th Scandinavian Corrosion Congress, Stockholm (1986): p. 161.","doi":""},{"ref":"C.A. Clark & P. Guha. Improvements in corrosion resistance, mechanical properties, and weldability of duplex austenitic/ferritic steels. Werkstoffe und Korrosion, 34. 1983","doi":"10.1002/maco.19830340105"},{"ref":"Ahn, M. K., Hyuk-Sang Kwon, and HyuckMo Lee. Corrosion science 40.2-3 (1998): 307-322.","doi":"10.1016/S0010-938X(97)00138-8"},{"ref":"A. G. Hartline, Met. Trans. 5 (1974): p. 271.","doi":"10.1007/BF02644006"},{"ref":"S. J. Pawel, E. E. Stansbury, C. D. Lundin , Corrosion 45 (1989): p. 125.","doi":"10.5006/1.3577829"},{"ref":"A. P. Bond, E. A. Lizlovs, J. Electrochem. Soc. 115 (1968): p. 1130.","doi":"10.1149/1.2410923"},{"ref":"R. Guo, M. B. Ives, Corrosion 46 {1990): p. 125.","doi":"10.5006/1.3585076"},{"ref":"ASTM STP 679, American Society for Testing and Materials, Philadelphia, p. 17, 1979.","doi":"10.1520/stp679-eb"},{"ref":"G. C. Palit, V. Kain , H. S. Gadiya\u03b6 Corrosion 49 (1993): p. 977.","doi":"10.5006/1.3316025"},{"ref":"W.H. Richardson & P. Guha (1979) Improved Ferritic-Austenitic Stainless Steel, British Corrosion Journal, 167-171","doi":"10.1179/bcj.1979.14.3.167"},{"ref":"Ives, M. B., et al. Corrosion science 31 (1990): 367-376.","doi":"10.1016/0010-938X(90)90133-P"},{"ref":"Lu, Y. C., C. R. Clayton, and A. R. Brooks. Corrosion science 29.7 (1989): 863-880.","doi":"10.1016/0010-938X(89)90058-9"},{"ref":"G. P. Halada , D. Kim , C.R. Clayton , Corrosion 52 (1996): p. 36.","doi":"10.5006/1.3292093"},{"ref":"Landolt, D., et al.  Corrosion science 31 (1990): 431-440.","doi":"10.1016/0010-938X(90)90142-R"},{"ref":"L. Wegrelius, F. Falkenberg, and I. Olefjord, J. Electrochem. Soc. 1999 volume 146, issue 4, 1397-1407","doi":"10.1149/1.1391777"}],"rows":[{"id":"CRA_Epit_69","s":0,"Cr":17.38,"Ni":20.15,"Mo":0.02,"N":0.036,"PREN":18.02,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":-65.0,"g_xgb":354.4,"hw_xgb":568.9,"g_pren":209.3,"hw_pren":437.9,"g_ridge":391.6,"hw_ridge":557.0,"g_xgbp":388.2,"hw_xgbp":554.6,"gf":0,"r_xgb":-12.8,"r_pren":116.5,"r_ridge":170.1,"r_xgbp":-65.9,"rf":0},{"id":"CRA_Epit_253","s":0,"Cr":17.38,"Ni":20.15,"Mo":0.02,"N":0.036,"PREN":18.02,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":-65.0,"g_xgb":219.8,"hw_xgb":568.9,"g_pren":209.3,"hw_pren":437.9,"g_ridge":370.2,"hw_ridge":557.0,"g_xgbp":227.7,"hw_xgbp":554.6,"gf":0,"r_xgb":-103.0,"r_pren":138.0,"r_ridge":0.3,"r_xgbp":-148.8,"rf":1},{"id":"CRA_Epit_71","s":0,"Cr":17.95,"Ni":19.9,"Mo":1.03,"N":0.031,"PREN":21.84,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":-40.0,"g_xgb":435.7,"hw_xgb":568.9,"g_pren":280.1,"hw_pren":437.9,"g_ridge":457.0,"hw_ridge":557.0,"g_xgbp":478.8,"hw_xgbp":554.6,"gf":0,"r_xgb":-10.2,"r_pren":226.4,"r_ridge":211.1,"r_xgbp":-16.9,"rf":4},{"id":"CRA_Epit_255","s":0,"Cr":17.95,"Ni":19.9,"Mo":1.03,"N":0.031,"PREN":21.84,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":-40.0,"g_xgb":290.7,"hw_xgb":568.9,"g_pren":280.1,"hw_pren":437.9,"g_ridge":435.6,"hw_ridge":557.0,"g_xgbp":305.9,"hw_xgbp":554.6,"gf":0,"r_xgb":-38.0,"r_pren":226.4,"r_ridge":91.5,"r_xgbp":-60.7,"rf":4},{"id":"CRA_Epit_79","s":0,"Cr":22.58,"Ni":19.88,"Mo":0.05,"N":0.054,"PREN":23.61,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":-30.0,"g_xgb":473.9,"hw_xgb":568.9,"g_pren":312.7,"hw_pren":437.9,"g_ridge":500.6,"hw_ridge":557.0,"g_xgbp":526.2,"hw_xgbp":554.6,"gf":0,"r_xgb":54.6,"r_pren":263.9,"r_ridge":258.0,"r_xgbp":78.6,"rf":2},{"id":"CRA_Epit_263","s":0,"Cr":22.58,"Ni":19.88,"Mo":0.05,"N":0.054,"PREN":23.61,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":-30.0,"g_xgb":296.7,"hw_xgb":568.9,"g_pren":312.7,"hw_pren":437.9,"g_ridge":479.2,"hw_ridge":557.0,"g_xgbp":322.4,"hw_xgbp":554.6,"gf":0,"r_xgb":-36.1,"r_pren":261.2,"r_ridge":92.8,"r_xgbp":-19.4,"rf":4},{"id":"CRA_Epit_70","s":0,"Cr":17.68,"Ni":20.43,"Mo":0.08,"N":0.3,"PREN":22.74,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":-25.0,"g_xgb":673.4,"hw_xgb":568.9,"g_pren":296.7,"hw_pren":437.9,"g_ridge":485.4,"hw_ridge":557.0,"g_xgbp":706.7,"hw_xgbp":554.6,"gf":0,"r_xgb":148.2,"r_pren":220.5,"r_ridge":285.9,"r_xgbp":138.9,"rf":0},{"id":"CRA_Epit_254","s":0,"Cr":17.68,"Ni":20.43,"Mo":0.08,"N":0.3,"PREN":22.74,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":-25.0,"g_xgb":504.6,"hw_xgb":568.9,"g_pren":296.7,"hw_pren":437.9,"g_ridge":464.0,"hw_ridge":557.0,"g_xgbp":551.7,"hw_xgbp":554.6,"gf":0,"r_xgb":70.5,"r_pren":245.7,"r_ridge":179.4,"r_xgbp":81.0,"rf":2},{"id":"CRA_Epit_72","s":0,"Cr":16.42,"Ni":19.9,"Mo":1.03,"N":0.155,"PREN":22.3,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":-15.0,"g_xgb":657.2,"hw_xgb":568.9,"g_pren":288.5,"hw_pren":437.9,"g_ridge":464.5,"hw_ridge":557.0,"g_xgbp":647.7,"hw_xgbp":554.6,"gf":0,"r_xgb":24.6,"r_pren":235.4,"r_ridge":244.1,"r_xgbp":-11.2,"rf":4},{"id":"CRA_Epit_256","s":0,"Cr":16.42,"Ni":19.9,"Mo":1.03,"N":0.155,"PREN":22.3,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":-15.0,"g_xgb":434.9,"hw_xgb":568.9,"g_pren":288.5,"hw_pren":437.9,"g_ridge":443.1,"hw_ridge":557.0,"g_xgbp":447.6,"hw_xgbp":554.6,"gf":0,"r_xgb":-55.7,"r_pren":236.2,"r_ridge":145.9,"r_xgbp":-86.8,"rf":2},{"id":"CRA_Epit_81","s":0,"Cr":22.13,"Ni":20.3,"Mo":0.99,"N":0.054,"PREN":26.26,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":-10.0,"g_xgb":513.2,"hw_xgb":568.9,"g_pren":361.8,"hw_pren":437.9,"g_ridge":549.9,"hw_ridge":557.0,"g_xgbp":557.5,"hw_xgbp":554.6,"gf":0,"r_xgb":97.7,"r_pren":297.9,"r_ridge":321.0,"r_xgbp":86.1,"rf":0},{"id":"CRA_Epit_265","s":0,"Cr":22.13,"Ni":20.3,"Mo":0.99,"N":0.054,"PREN":26.26,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":-10.0,"g_xgb":324.3,"hw_xgb":568.9,"g_pren":361.8,"hw_pren":437.9,"g_ridge":528.5,"hw_ridge":557.0,"g_xgbp":346.9,"hw_xgbp":554.6,"gf":0,"r_xgb":-17.5,"r_pren":320.0,"r_ridge":210.0,"r_xgbp":-23.2,"rf":2},{"id":"CRA_Epit_75","s":0,"Cr":16.34,"Ni":19.16,"Mo":2.98,"N":0.034,"PREN":26.72,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":20.0,"g_xgb":532.9,"hw_xgb":568.9,"g_pren":370.3,"hw_pren":437.9,"g_ridge":529.9,"hw_ridge":557.0,"g_xgbp":561.0,"hw_xgbp":554.6,"gf":0,"r_xgb":118.3,"r_pren":308.0,"r_ridge":346.9,"r_xgbp":131.2,"rf":0},{"id":"CRA_Epit_259","s":0,"Cr":16.34,"Ni":19.16,"Mo":2.98,"N":0.034,"PREN":26.72,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":20.0,"g_xgb":401.4,"hw_xgb":568.9,"g_pren":370.3,"hw_pren":437.9,"g_ridge":508.5,"hw_ridge":557.0,"g_xgbp":398.2,"hw_xgbp":554.6,"gf":0,"r_xgb":86.6,"r_pren":322.4,"r_ridge":210.1,"r_xgbp":88.9,"rf":4},{"id":"CRA_Epit_82","s":0,"Cr":22.52,"Ni":19.85,"Mo":1.07,"N":0.155,"PREN":28.53,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":35.0,"g_xgb":643.4,"hw_xgb":568.9,"g_pren":403.8,"hw_pren":437.9,"g_ridge":588.8,"hw_ridge":557.0,"g_xgbp":689.3,"hw_xgbp":554.6,"gf":0,"r_xgb":92.4,"r_pren":348.6,"r_ridge":329.2,"r_xgbp":118.2,"rf":1},{"id":"CRA_Epit_266","s":0,"Cr":22.52,"Ni":19.85,"Mo":1.07,"N":0.155,"PREN":28.53,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":35.0,"g_xgb":423.6,"hw_xgb":568.9,"g_pren":403.8,"hw_pren":437.9,"g_ridge":567.4,"hw_ridge":557.0,"g_xgbp":471.1,"hw_xgbp":554.6,"gf":0,"r_xgb":17.9,"r_pren":341.2,"r_ridge":215.8,"r_xgbp":40.2,"rf":3},{"id":"CRA_Epit_74","s":0,"Cr":16.86,"Ni":20.54,"Mo":1.01,"N":0.29,"PREN":24.83,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":50.0,"g_xgb":725.7,"hw_xgb":568.9,"g_pren":335.4,"hw_pren":437.9,"g_ridge":520.4,"hw_ridge":557.0,"g_xgbp":721.0,"hw_xgbp":554.6,"gf":0,"r_xgb":70.3,"r_pren":289.8,"r_ridge":336.2,"r_xgbp":85.5,"rf":2},{"id":"CRA_Epit_80","s":0,"Cr":22.46,"Ni":20.27,"Mo":0.1,"N":0.39,"PREN":29.03,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":50.0,"g_xgb":691.7,"hw_xgb":568.9,"g_pren":413.1,"hw_pren":437.9,"g_ridge":608.7,"hw_ridge":557.0,"g_xgbp":745.3,"hw_xgbp":554.6,"gf":0,"r_xgb":158.1,"r_pren":358.6,"r_ridge":366.1,"r_xgbp":182.3,"rf":1},{"id":"CRA_Epit_258","s":0,"Cr":16.66,"Ni":20.54,"Mo":1.01,"N":0.29,"PREN":24.63,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":50.0,"g_xgb":531.3,"hw_xgb":568.9,"g_pren":331.7,"hw_pren":437.9,"g_ridge":494.9,"hw_ridge":557.0,"g_xgbp":564.0,"hw_xgbp":554.6,"gf":0,"r_xgb":12.6,"r_pren":281.3,"r_ridge":187.4,"r_xgbp":39.0,"rf":4},{"id":"CRA_Epit_264","s":0,"Cr":22.46,"Ni":20.27,"Mo":0.1,"N":0.39,"PREN":29.03,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":50.0,"g_xgb":520.2,"hw_xgb":568.9,"g_pren":413.1,"hw_pren":437.9,"g_ridge":587.3,"hw_ridge":557.0,"g_xgbp":578.8,"hw_xgbp":554.6,"gf":0,"r_xgb":319.4,"r_pren":378.6,"r_ridge":321.9,"r_xgbp":277.5,"rf":2},{"id":"CRA_Epit_73","s":0,"Cr":16.86,"Ni":19.98,"Mo":1.03,"N":0.27,"PREN":24.58,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":65.0,"g_xgb":725.7,"hw_xgb":568.9,"g_pren":330.7,"hw_pren":437.9,"g_ridge":509.6,"hw_ridge":557.0,"g_xgbp":721.0,"hw_xgbp":554.6,"gf":0,"r_xgb":42.6,"r_pren":269.4,"r_ridge":301.6,"r_xgbp":39.0,"rf":1},{"id":"CRA_Epit_257","s":0,"Cr":16.86,"Ni":19.98,"Mo":1.03,"N":0.27,"PREN":24.58,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":65.0,"g_xgb":531.3,"hw_xgb":568.9,"g_pren":330.7,"hw_pren":437.9,"g_ridge":488.2,"hw_ridge":557.0,"g_xgbp":564.0,"hw_xgbp":554.6,"gf":0,"r_xgb":26.2,"r_pren":269.4,"r_ridge":180.2,"r_xgbp":43.2,"rf":1},{"id":"CRA_Epit_77","s":0,"Cr":16.8,"Ni":20.05,"Mo":2.94,"N":0.291,"PREN":31.16,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":80.0,"g_xgb":837.0,"hw_xgb":568.9,"g_pren":452.4,"hw_pren":437.9,"g_ridge":625.2,"hw_ridge":557.0,"g_xgbp":837.8,"hw_xgbp":554.6,"gf":0,"r_xgb":170.7,"r_pren":401.2,"r_ridge":458.6,"r_xgbp":212.8,"rf":1},{"id":"CRA_Epit_261","s":0,"Cr":16.8,"Ni":20.05,"Mo":2.94,"N":0.291,"PREN":31.16,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":80.0,"g_xgb":641.6,"hw_xgb":568.9,"g_pren":452.4,"hw_pren":437.9,"g_ridge":603.8,"hw_ridge":557.0,"g_xgbp":669.5,"hw_xgbp":554.6,"gf":0,"r_xgb":231.9,"r_pren":397.2,"r_ridge":358.4,"r_xgbp":270.8,"rf":3},{"id":"CRA_Epit_76","s":0,"Cr":16.7,"Ni":19.65,"Mo":2.92,"N":0.149,"PREN":28.72,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":85.0,"g_xgb":723.0,"hw_xgb":568.9,"g_pren":407.3,"hw_pren":437.9,"g_ridge":574.2,"hw_ridge":557.0,"g_xgbp":740.7,"hw_xgbp":554.6,"gf":0,"r_xgb":169.7,"r_pren":372.0,"r_ridge":394.3,"r_xgbp":178.2,"rf":2},{"id":"CRA_Epit_260","s":0,"Cr":16.7,"Ni":19.65,"Mo":2.92,"N":0.149,"PREN":28.72,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":85.0,"g_xgb":510.8,"hw_xgb":568.9,"g_pren":407.3,"hw_pren":437.9,"g_ridge":552.8,"hw_ridge":557.0,"g_xgbp":540.5,"hw_xgbp":554.6,"gf":0,"r_xgb":106.3,"r_pren":352.4,"r_ridge":265.4,"r_xgbp":113.4,"rf":1},{"id":"CRA_Epit_78","s":0,"Cr":16.58,"Ni":20.29,"Mo":2.72,"N":0.31,"PREN":30.52,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":95.0,"g_xgb":843.0,"hw_xgb":568.9,"g_pren":440.6,"hw_pren":437.9,"g_ridge":616.5,"hw_ridge":557.0,"g_xgbp":837.8,"hw_xgbp":554.6,"gf":0,"r_xgb":241.4,"r_pren":410.0,"r_ridge":463.2,"r_xgbp":336.9,"rf":2},{"id":"CRA_Epit_262","s":0,"Cr":16.58,"Ni":20.29,"Mo":2.72,"N":0.31,"PREN":30.52,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":95.0,"g_xgb":647.6,"hw_xgb":568.9,"g_pren":440.6,"hw_pren":437.9,"g_ridge":595.1,"hw_ridge":557.0,"g_xgbp":669.5,"hw_xgbp":554.6,"gf":0,"r_xgb":282.6,"r_pren":397.1,"r_ridge":318.5,"r_xgbp":290.7,"rf":4},{"id":"CRA_Epit_84","s":0,"Cr":22.41,"Ni":19.96,"Mo":2.64,"N":0.067,"PREN":32.19,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":125.0,"g_xgb":659.8,"hw_xgb":568.9,"g_pren":471.6,"hw_pren":437.9,"g_ridge":650.8,"hw_ridge":557.0,"g_xgbp":723.6,"hw_xgbp":554.6,"gf":0,"r_xgb":303.6,"r_pren":445.5,"r_ridge":449.9,"r_xgbp":317.4,"rf":2},{"id":"CRA_Epit_268","s":0,"Cr":22.41,"Ni":19.96,"Mo":2.64,"N":0.067,"PREN":32.19,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":125.0,"g_xgb":461.9,"hw_xgb":568.9,"g_pren":471.6,"hw_pren":437.9,"g_ridge":629.3,"hw_ridge":557.0,"g_xgbp":511.5,"hw_xgbp":554.6,"gf":0,"r_xgb":148.4,"r_pren":428.5,"r_ridge":219.6,"r_xgbp":132.2,"rf":0},{"id":"CRA_Epit_85","s":0,"Cr":22.84,"Ni":20.05,"Mo":2.85,"N":0.159,"PREN":34.79,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":170.0,"g_xgb":713.3,"hw_xgb":568.9,"g_pren":519.6,"hw_pren":437.9,"g_ridge":700.7,"hw_ridge":557.0,"g_xgbp":772.9,"hw_xgbp":554.6,"gf":0,"r_xgb":351.0,"r_pren":474.5,"r_ridge":498.1,"r_xgbp":383.5,"rf":3},{"id":"CRA_Epit_269","s":0,"Cr":22.84,"Ni":20.05,"Mo":2.85,"N":0.159,"PREN":34.79,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":170.0,"g_xgb":505.1,"hw_xgb":568.9,"g_pren":519.6,"hw_pren":437.9,"g_ridge":679.3,"hw_ridge":557.0,"g_xgbp":560.5,"hw_xgbp":554.6,"gf":0,"r_xgb":199.1,"r_pren":485.7,"r_ridge":278.0,"r_xgbp":181.9,"rf":0},{"id":"CRA_Epit_83","s":0,"Cr":22.72,"Ni":19.95,"Mo":1.02,"N":0.412,"PREN":32.68,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":200.0,"g_xgb":690.2,"hw_xgb":568.9,"g_pren":480.6,"hw_pren":437.9,"g_ridge":670.2,"hw_ridge":557.0,"g_xgbp":766.4,"hw_xgbp":554.6,"gf":0,"r_xgb":408.5,"r_pren":455.7,"r_ridge":513.1,"r_xgbp":416.8,"rf":2},{"id":"CRA_Epit_267","s":0,"Cr":22.72,"Ni":19.95,"Mo":1.02,"N":0.412,"PREN":32.68,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":200.0,"g_xgb":516.1,"hw_xgb":568.9,"g_pren":480.6,"hw_pren":437.9,"g_ridge":648.8,"hw_ridge":557.0,"g_xgbp":593.3,"hw_xgbp":554.6,"gf":0,"r_xgb":405.8,"r_pren":455.7,"r_ridge":403.0,"r_xgbp":391.7,"rf":2},{"id":"CRA_Epit_86","s":0,"Cr":22.35,"Ni":20.39,"Mo":2.73,"N":0.31,"PREN":36.32,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":920.0,"g_xgb":830.6,"hw_xgb":568.9,"g_pren":548.0,"hw_pren":437.9,"g_ridge":734.1,"hw_ridge":557.0,"g_xgbp":873.8,"hw_xgbp":554.6,"gf":0,"r_xgb":451.6,"r_pren":504.6,"r_ridge":530.7,"r_xgbp":455.3,"rf":1},{"id":"CRA_Epit_270","s":0,"Cr":22.35,"Ni":20.39,"Mo":2.73,"N":0.31,"PREN":36.32,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":920.0,"g_xgb":643.4,"hw_xgb":568.9,"g_pren":548.0,"hw_pren":437.9,"g_ridge":712.6,"hw_ridge":557.0,"g_xgbp":693.4,"hw_xgbp":554.6,"gf":0,"r_xgb":343.3,"r_pren":519.4,"r_ridge":323.6,"r_xgbp":360.2,"rf":0},{"id":"CRA_Epit_87","s":0,"Cr":22.52,"Ni":19.95,"Mo":2.96,"N":0.455,"PREN":39.57,"pH":7.68,"T":25.0,"Cl":0.6,"scan":0.333,"sol":"0.6M NaCl + 0.1M NaHCO3","obs":940.0,"g_xgb":796.2,"hw_xgb":568.9,"g_pren":608.1,"hw_pren":437.9,"g_ridge":790.9,"hw_ridge":557.0,"g_xgbp":873.8,"hw_xgbp":554.6,"gf":0,"r_xgb":513.8,"r_pren":569.7,"r_ridge":616.8,"r_xgbp":534.8,"rf":1},{"id":"CRA_Epit_271","s":0,"Cr":22.52,"Ni":19.95,"Mo":2.96,"N":0.455,"PREN":39.57,"pH":8.3,"T":null,"Cl":0.6,"scan":0.333,"sol":"0.6 M NaCl and 0.1M NaHCO3","obs":940.0,"g_xgb":620.1,"hw_xgb":568.9,"g_pren":608.1,"hw_pren":437.9,"g_ridge":769.5,"hw_ridge":557.0,"g_xgbp":695.3,"hw_xgbp":554.6,"gf":0,"r_xgb":438.8,"r_pren":590.9,"r_ridge":398.6,"r_xgbp":442.5,"rf":0},{"id":"CRA_Epit_137","s":1,"Cr":21.75,"Ni":5.56,"Mo":3.3,"N":0.137,"PREN":34.83,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl","obs":58.7,"g_xgb":571.3,"hw_xgb":575.0,"g_pren":494.1,"hw_pren":420.5,"g_ridge":475.9,"hw_ridge":525.6,"g_xgbp":566.1,"hw_xgbp":587.7,"gf":1,"r_xgb":234.5,"r_pren":486.6,"r_ridge":433.0,"r_xgbp":250.5,"rf":0},{"id":"CRA_Epit_136","s":1,"Cr":21.75,"Ni":5.56,"Mo":3.3,"N":0.137,"PREN":34.83,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl","obs":88.4,"g_xgb":571.3,"hw_xgb":575.0,"g_pren":494.1,"hw_pren":420.5,"g_ridge":475.9,"hw_ridge":525.6,"g_xgbp":566.1,"hw_xgbp":587.7,"gf":1,"r_xgb":234.5,"r_pren":486.6,"r_ridge":433.0,"r_xgbp":250.5,"rf":0},{"id":"CRA_Epit_127","s":1,"Cr":21.89,"Ni":5.57,"Mo":3.22,"N":0.047,"PREN":33.27,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl + 0.01 atm H2S","obs":156.3,"g_xgb":508.7,"hw_xgb":575.0,"g_pren":458.1,"hw_pren":420.5,"g_ridge":436.5,"hw_ridge":525.6,"g_xgbp":510.9,"hw_xgbp":587.7,"gf":1,"r_xgb":187.8,"r_pren":442.1,"r_ridge":367.8,"r_xgbp":196.1,"rf":3},{"id":"CRA_Epit_135","s":1,"Cr":21.75,"Ni":5.56,"Mo":3.3,"N":0.137,"PREN":34.83,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl","obs":160.4,"g_xgb":571.3,"hw_xgb":575.0,"g_pren":494.1,"hw_pren":420.5,"g_ridge":475.9,"hw_ridge":525.6,"g_xgbp":566.1,"hw_xgbp":587.7,"gf":1,"r_xgb":234.5,"r_pren":486.6,"r_ridge":433.0,"r_xgbp":250.5,"rf":0},{"id":"CRA_Epit_129","s":1,"Cr":21.92,"Ni":5.6,"Mo":3.22,"N":0.123,"PREN":34.51,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl + 0.01 atm H2S","obs":163.3,"g_xgb":574.0,"hw_xgb":575.0,"g_pren":486.8,"hw_pren":420.5,"g_ridge":468.1,"hw_ridge":525.6,"g_xgbp":566.1,"hw_xgbp":587.7,"gf":1,"r_xgb":213.8,"r_pren":468.6,"r_ridge":401.4,"r_xgbp":232.7,"rf":3},{"id":"CRA_Epit_128","s":1,"Cr":21.72,"Ni":5.58,"Mo":3.16,"N":0.077,"PREN":33.38,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl + 0.01 atm H2S","obs":169.9,"g_xgb":560.5,"hw_xgb":575.0,"g_pren":460.7,"hw_pren":420.5,"g_ridge":439.9,"hw_ridge":525.6,"g_xgbp":559.5,"hw_xgbp":587.7,"gf":1,"r_xgb":220.3,"r_pren":454.7,"r_ridge":399.2,"r_xgbp":222.3,"rf":0},{"id":"CRA_Epit_130","s":1,"Cr":21.75,"Ni":5.56,"Mo":3.3,"N":0.137,"PREN":34.83,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl + 0.01 atm H2S","obs":186.6,"g_xgb":571.3,"hw_xgb":575.0,"g_pren":494.1,"hw_pren":420.5,"g_ridge":475.9,"hw_ridge":525.6,"g_xgbp":566.1,"hw_xgbp":587.7,"gf":1,"r_xgb":217.0,"r_pren":501.2,"r_ridge":373.7,"r_xgbp":230.4,"rf":2},{"id":"CRA_Epit_121","s":1,"Cr":21.89,"Ni":5.57,"Mo":3.22,"N":0.047,"PREN":33.27,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl","obs":190.8,"g_xgb":508.7,"hw_xgb":575.0,"g_pren":458.1,"hw_pren":420.5,"g_ridge":436.5,"hw_ridge":525.6,"g_xgbp":510.9,"hw_xgbp":587.7,"gf":1,"r_xgb":187.8,"r_pren":442.1,"r_ridge":367.8,"r_xgbp":196.1,"rf":3},{"id":"CRA_Epit_122","s":1,"Cr":21.72,"Ni":5.58,"Mo":3.16,"N":0.077,"PREN":33.38,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl","obs":225.3,"g_xgb":560.5,"hw_xgb":575.0,"g_pren":460.7,"hw_pren":420.5,"g_ridge":439.9,"hw_ridge":525.6,"g_xgbp":559.5,"hw_xgbp":587.7,"gf":1,"r_xgb":205.0,"r_pren":453.5,"r_ridge":346.9,"r_xgbp":217.0,"rf":4},{"id":"CRA_Epit_123","s":1,"Cr":21.92,"Ni":5.6,"Mo":3.22,"N":0.123,"PREN":34.51,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl","obs":226.2,"g_xgb":574.0,"hw_xgb":575.0,"g_pren":486.8,"hw_pren":420.5,"g_ridge":468.1,"hw_ridge":525.6,"g_xgbp":566.1,"hw_xgbp":587.7,"gf":1,"r_xgb":235.6,"r_pren":479.6,"r_ridge":425.0,"r_xgbp":244.4,"rf":0},{"id":"CRA_Epit_134","s":1,"Cr":21.75,"Ni":5.56,"Mo":3.3,"N":0.137,"PREN":34.83,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl","obs":243.4,"g_xgb":571.3,"hw_xgb":575.0,"g_pren":494.1,"hw_pren":420.5,"g_ridge":475.9,"hw_ridge":525.6,"g_xgbp":566.1,"hw_xgbp":587.7,"gf":1,"r_xgb":210.3,"r_pren":474.8,"r_ridge":379.0,"r_xgbp":221.2,"rf":1},{"id":"CRA_Epit_131","s":1,"Cr":21.7,"Ni":5.51,"Mo":3.14,"N":0.164,"PREN":34.69,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl + 0.01 atm H2S","obs":243.6,"g_xgb":717.9,"hw_xgb":575.0,"g_pren":490.8,"hw_pren":420.5,"g_ridge":473.2,"hw_ridge":525.6,"g_xgbp":697.7,"hw_xgbp":587.7,"gf":1,"r_xgb":431.4,"r_pren":479.2,"r_ridge":382.5,"r_xgbp":437.5,"rf":4},{"id":"CRA_Epit_133","s":1,"Cr":21.75,"Ni":5.56,"Mo":3.3,"N":0.137,"PREN":34.83,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl","obs":256.9,"g_xgb":571.3,"hw_xgb":575.0,"g_pren":494.1,"hw_pren":420.5,"g_ridge":475.9,"hw_ridge":525.6,"g_xgbp":566.1,"hw_xgbp":587.7,"gf":1,"r_xgb":210.3,"r_pren":474.8,"r_ridge":379.0,"r_xgbp":221.2,"rf":1},{"id":"CRA_Epit_124","s":1,"Cr":21.75,"Ni":5.56,"Mo":3.3,"N":0.137,"PREN":34.83,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl","obs":278.0,"g_xgb":571.3,"hw_xgb":575.0,"g_pren":494.1,"hw_pren":420.5,"g_ridge":475.9,"hw_ridge":525.6,"g_xgbp":566.1,"hw_xgbp":587.7,"gf":1,"r_xgb":234.5,"r_pren":486.6,"r_ridge":433.0,"r_xgbp":250.5,"rf":0},{"id":"CRA_Epit_125","s":1,"Cr":21.7,"Ni":5.51,"Mo":3.14,"N":0.164,"PREN":34.69,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl","obs":352.9,"g_xgb":717.9,"hw_xgb":575.0,"g_pren":490.8,"hw_pren":420.5,"g_ridge":473.2,"hw_ridge":525.6,"g_xgbp":697.7,"hw_xgbp":587.7,"gf":1,"r_xgb":431.4,"r_pren":479.2,"r_ridge":382.5,"r_xgbp":437.5,"rf":4},{"id":"CRA_Epit_132","s":1,"Cr":21.7,"Ni":5.51,"Mo":3.16,"N":0.238,"PREN":35.94,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl + 0.01 atm H2S","obs":461.8,"g_xgb":771.3,"hw_xgb":575.0,"g_pren":519.5,"hw_pren":420.5,"g_ridge":504.9,"hw_ridge":525.6,"g_xgbp":751.8,"hw_xgbp":587.7,"gf":1,"r_xgb":562.3,"r_pren":524.6,"r_ridge":413.3,"r_xgbp":522.3,"rf":2},{"id":"CRA_Epit_126","s":1,"Cr":21.7,"Ni":5.51,"Mo":3.16,"N":0.238,"PREN":35.94,"pH":7.0,"T":60.0,"Cl":0.9,"scan":0.33,"sol":"deaerated 5 wt.% NaCl","obs":724.5,"g_xgb":771.3,"hw_xgb":575.0,"g_pren":519.5,"hw_pren":420.5,"g_ridge":504.9,"hw_ridge":525.6,"g_xgbp":751.8,"hw_xgbp":587.7,"gf":1,"r_xgb":461.5,"r_pren":503.8,"r_ridge":416.1,"r_xgbp":459.0,"rf":4},{"id":"CRA_Epit_109","s":2,"Cr":20.14,"Ni":24.75,"Mo":0.08,"N":0.01,"PREN":20.56,"pH":7.0,"T":50.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":251.8,"g_xgb":355.9,"hw_xgb":668.5,"g_pren":145.4,"hw_pren":499.3,"g_ridge":50.6,"hw_ridge":754.2,"g_xgbp":291.3,"hw_xgbp":683.6,"gf":2,"r_xgb":316.5,"r_pren":188.9,"r_ridge":155.8,"r_xgbp":315.6,"rf":1},{"id":"CRA_Epit_110","s":2,"Cr":20.14,"Ni":24.75,"Mo":0.08,"N":0.064,"PREN":21.43,"pH":7.0,"T":50.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":269.1,"g_xgb":402.5,"hw_xgb":668.5,"g_pren":165.3,"hw_pren":499.3,"g_ridge":72.9,"hw_ridge":754.2,"g_xgbp":327.8,"hw_xgbp":683.6,"gf":2,"r_xgb":401.3,"r_pren":206.3,"r_ridge":181.2,"r_xgbp":382.9,"rf":1},{"id":"CRA_Epit_105","s":2,"Cr":20.14,"Ni":24.75,"Mo":0.08,"N":0.01,"PREN":20.56,"pH":7.0,"T":40.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":320.4,"g_xgb":357.6,"hw_xgb":668.5,"g_pren":145.4,"hw_pren":499.3,"g_ridge":68.6,"hw_ridge":754.2,"g_xgbp":319.7,"hw_xgbp":683.6,"gf":2,"r_xgb":319.2,"r_pren":201.2,"r_ridge":167.9,"r_xgbp":317.1,"rf":4},{"id":"CRA_Epit_111","s":2,"Cr":20.03,"Ni":24.87,"Mo":0.04,"N":0.13,"PREN":22.24,"pH":7.0,"T":50.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":338.2,"g_xgb":444.0,"hw_xgb":668.5,"g_pren":183.9,"hw_pren":499.3,"g_ridge":95.2,"hw_ridge":754.2,"g_xgbp":353.6,"hw_xgbp":683.6,"gf":2,"r_xgb":394.4,"r_pren":207.4,"r_ridge":174.5,"r_xgbp":371.7,"rf":3},{"id":"CRA_Epit_118","s":2,"Cr":19.85,"Ni":24.86,"Mo":4.5,"N":0.061,"PREN":35.68,"pH":7.0,"T":90.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":361.4,"g_xgb":483.5,"hw_xgb":668.5,"g_pren":492.3,"hw_pren":499.3,"g_ridge":438.0,"hw_ridge":754.2,"g_xgbp":485.2,"hw_xgbp":683.6,"gf":2,"r_xgb":439.1,"r_pren":498.7,"r_ridge":448.6,"r_xgbp":426.7,"rf":4},{"id":"CRA_Epit_117","s":2,"Cr":19.2,"Ni":24.86,"Mo":4.5,"N":0.015,"PREN":34.29,"pH":7.0,"T":90.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":379.7,"g_xgb":472.4,"hw_xgb":668.5,"g_pren":460.5,"hw_pren":499.3,"g_ridge":412.9,"hw_ridge":754.2,"g_xgbp":474.7,"hw_xgbp":683.6,"gf":2,"r_xgb":355.8,"r_pren":463.8,"r_ridge":440.8,"r_xgbp":364.1,"rf":3},{"id":"CRA_Epit_112","s":2,"Cr":19.96,"Ni":24.9,"Mo":0.04,"N":0.18,"PREN":22.97,"pH":7.0,"T":50.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":383.0,"g_xgb":564.8,"hw_xgb":668.5,"g_pren":200.7,"hw_pren":499.3,"g_ridge":115.2,"hw_ridge":754.2,"g_xgbp":487.7,"hw_xgbp":683.6,"gf":2,"r_xgb":491.0,"r_pren":250.5,"r_ridge":263.3,"r_xgbp":467.1,"rf":2},{"id":"CRA_Epit_119","s":2,"Cr":19.87,"Ni":24.95,"Mo":4.55,"N":0.13,"PREN":36.97,"pH":7.0,"T":90.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":436.6,"g_xgb":529.8,"hw_xgb":668.5,"g_pren":521.9,"hw_pren":499.3,"g_ridge":471.7,"hw_ridge":754.2,"g_xgbp":504.3,"hw_xgbp":683.6,"gf":2,"r_xgb":396.8,"r_pren":517.6,"r_ridge":501.4,"r_xgbp":432.6,"rf":1},{"id":"CRA_Epit_113","s":2,"Cr":19.2,"Ni":24.86,"Mo":4.5,"N":0.015,"PREN":34.29,"pH":7.0,"T":75.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":439.7,"g_xgb":487.0,"hw_xgb":668.5,"g_pren":460.5,"hw_pren":499.3,"g_ridge":439.8,"hw_ridge":754.2,"g_xgbp":498.6,"hw_xgbp":683.6,"gf":2,"r_xgb":430.8,"r_pren":474.7,"r_ridge":472.1,"r_xgbp":446.1,"rf":0},{"id":"CRA_Epit_120","s":2,"Cr":19.83,"Ni":24.99,"Mo":4.59,"N":0.21,"PREN":38.34,"pH":7.0,"T":90.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":450.8,"g_xgb":747.5,"hw_xgb":668.5,"g_pren":553.4,"hw_pren":499.3,"g_ridge":508.3,"hw_ridge":754.2,"g_xgbp":712.9,"hw_xgbp":683.6,"gf":2,"r_xgb":582.6,"r_pren":551.0,"r_ridge":519.9,"r_xgbp":567.0,"rf":4},{"id":"CRA_Epit_106","s":2,"Cr":20.14,"Ni":24.75,"Mo":0.08,"N":0.064,"PREN":21.43,"pH":7.0,"T":40.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":455.2,"g_xgb":404.9,"hw_xgb":668.5,"g_pren":165.3,"hw_pren":499.3,"g_ridge":90.8,"hw_ridge":754.2,"g_xgbp":363.2,"hw_xgbp":683.6,"gf":2,"r_xgb":415.6,"r_pren":206.3,"r_ridge":194.5,"r_xgbp":417.1,"rf":1},{"id":"CRA_Epit_114","s":2,"Cr":19.85,"Ni":24.86,"Mo":4.5,"N":0.061,"PREN":35.68,"pH":7.0,"T":75.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":457.9,"g_xgb":498.1,"hw_xgb":668.5,"g_pren":492.3,"hw_pren":499.3,"g_ridge":464.9,"hw_ridge":754.2,"g_xgbp":509.0,"hw_xgbp":683.6,"gf":2,"r_xgb":468.9,"r_pren":491.8,"r_ridge":484.3,"r_xgbp":473.2,"rf":1},{"id":"CRA_Epit_107","s":2,"Cr":20.03,"Ni":24.87,"Mo":0.04,"N":0.13,"PREN":22.24,"pH":7.0,"T":40.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":477.0,"g_xgb":449.2,"hw_xgb":668.5,"g_pren":183.9,"hw_pren":499.3,"g_ridge":113.1,"hw_ridge":754.2,"g_xgbp":389.0,"hw_xgbp":683.6,"gf":2,"r_xgb":437.1,"r_pren":207.4,"r_ridge":190.1,"r_xgbp":412.2,"rf":3},{"id":"CRA_Epit_115","s":2,"Cr":19.87,"Ni":24.95,"Mo":4.55,"N":0.13,"PREN":36.97,"pH":7.0,"T":75.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":583.3,"g_xgb":544.4,"hw_xgb":668.5,"g_pren":521.9,"hw_pren":499.3,"g_ridge":498.6,"hw_ridge":754.2,"g_xgbp":528.2,"hw_xgbp":683.6,"gf":2,"r_xgb":449.9,"r_pren":520.8,"r_ridge":528.5,"r_xgbp":457.3,"rf":3},{"id":"CRA_Epit_108","s":2,"Cr":19.96,"Ni":24.9,"Mo":0.04,"N":0.18,"PREN":22.97,"pH":7.0,"T":40.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":654.5,"g_xgb":570.0,"hw_xgb":668.5,"g_pren":200.7,"hw_pren":499.3,"g_ridge":133.1,"hw_ridge":754.2,"g_xgbp":522.0,"hw_xgbp":683.6,"gf":2,"r_xgb":531.4,"r_pren":250.5,"r_ridge":278.5,"r_xgbp":513.8,"rf":2},{"id":"CRA_Epit_116","s":2,"Cr":19.83,"Ni":24.99,"Mo":4.59,"N":0.21,"PREN":38.34,"pH":7.0,"T":75.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":740.1,"g_xgb":756.6,"hw_xgb":668.5,"g_pren":553.4,"hw_pren":499.3,"g_ridge":535.2,"hw_ridge":754.2,"g_xgbp":728.1,"hw_xgbp":683.6,"gf":2,"r_xgb":626.1,"r_pren":551.0,"r_ridge":537.9,"r_xgbp":610.7,"rf":4},{"id":"CRA_Epit_44","s":3,"Cr":21.0,"Ni":25.0,"Mo":6.0,"N":0.2,"PREN":44.0,"pH":7.8,"T":50.0,"Cl":0.08556,"scan":0.1,"sol":"5000 ppm NaCl, pH 7.8","obs":530.0,"g_xgb":787.6,"hw_xgb":659.3,"g_pren":615.7,"hw_pren":532.5,"g_ridge":746.9,"hw_ridge":635.5,"g_xgbp":896.4,"hw_xgbp":682.7,"gf":3,"r_xgb":862.7,"r_pren":670.5,"r_ridge":771.9,"r_xgbp":858.9,"rf":3},{"id":"CRA_Epit_43","s":3,"Cr":21.0,"Ni":25.0,"Mo":6.0,"N":0.2,"PREN":44.0,"pH":7.8,"T":50.0,"Cl":0.01711,"scan":0.1,"sol":"1000 ppm NaCl, pH 7.8","obs":738.0,"g_xgb":787.6,"hw_xgb":659.3,"g_pren":615.7,"hw_pren":532.5,"g_ridge":750.0,"hw_ridge":635.5,"g_xgbp":896.4,"hw_xgbp":682.7,"gf":3,"r_xgb":827.1,"r_pren":658.5,"r_ridge":736.8,"r_xgbp":828.9,"rf":1},{"id":"CRA_Epit_34","s":3,"Cr":20.0,"Ni":18.0,"Mo":6.0,"N":0.2,"PREN":43.0,"pH":7.8,"T":50.0,"Cl":0.08556,"scan":0.1,"sol":"5000 ppm NaCl, pH 7.8","obs":785.0,"g_xgb":828.0,"hw_xgb":659.3,"g_pren":596.6,"hw_pren":532.5,"g_ridge":676.8,"hw_ridge":635.5,"g_xgbp":911.6,"hw_xgbp":682.7,"gf":3,"r_xgb":875.5,"r_pren":649.2,"r_ridge":734.2,"r_xgbp":873.6,"rf":3},{"id":"CRA_Epit_35","s":3,"Cr":20.0,"Ni":18.0,"Mo":6.0,"N":0.2,"PREN":43.0,"pH":8.2,"T":50.0,"Cl":0.546,"scan":0.1,"sol":"Seawater Natural","obs":813.0,"g_xgb":812.6,"hw_xgb":659.3,"g_pren":596.6,"hw_pren":532.5,"g_ridge":638.1,"hw_ridge":635.5,"g_xgbp":882.1,"hw_xgbp":682.7,"gf":3,"r_xgb":906.7,"r_pren":674.0,"r_ridge":651.9,"r_xgbp":883.2,"rf":2},{"id":"CRA_Epit_33","s":3,"Cr":20.0,"Ni":18.0,"Mo":6.0,"N":0.2,"PREN":43.0,"pH":7.8,"T":50.0,"Cl":0.01711,"scan":0.1,"sol":"1000 ppm NaCl, pH 7.8","obs":821.0,"g_xgb":828.0,"hw_xgb":659.3,"g_pren":596.6,"hw_pren":532.5,"g_ridge":679.9,"hw_ridge":635.5,"g_xgbp":911.6,"hw_xgbp":682.7,"gf":3,"r_xgb":853.9,"r_pren":638.5,"r_ridge":687.1,"r_xgbp":854.6,"rf":1},{"id":"CRA_Epit_32","s":3,"Cr":20.0,"Ni":18.0,"Mo":6.0,"N":0.2,"PREN":43.0,"pH":7.8,"T":50.0,"Cl":0.00856,"scan":0.1,"sol":"500 ppm NaCl, pH 7.8","obs":830.0,"g_xgb":828.0,"hw_xgb":659.3,"g_pren":596.6,"hw_pren":532.5,"g_ridge":680.3,"hw_ridge":635.5,"g_xgbp":911.6,"hw_xgbp":682.7,"gf":3,"r_xgb":839.1,"r_pren":642.8,"r_ridge":662.0,"r_xgbp":848.0,"rf":4},{"id":"CRA_Epit_31","s":3,"Cr":20.0,"Ni":18.0,"Mo":6.0,"N":0.2,"PREN":43.0,"pH":7.8,"T":50.0,"Cl":0.00513,"scan":0.1,"sol":"300 ppm NaCl, pH 7.8","obs":840.0,"g_xgb":828.0,"hw_xgb":659.3,"g_pren":596.6,"hw_pren":532.5,"g_ridge":680.4,"hw_ridge":635.5,"g_xgbp":911.6,"hw_xgbp":682.7,"gf":3,"r_xgb":829.2,"r_pren":674.0,"r_ridge":698.4,"r_xgbp":849.6,"rf":2},{"id":"CRA_Epit_42","s":3,"Cr":21.0,"Ni":25.0,"Mo":6.0,"N":0.2,"PREN":44.0,"pH":7.8,"T":50.0,"Cl":0.00856,"scan":0.1,"sol":"500 ppm NaCl, pH 7.8","obs":867.0,"g_xgb":787.6,"hw_xgb":659.3,"g_pren":615.7,"hw_pren":532.5,"g_ridge":750.4,"hw_ridge":635.5,"g_xgbp":896.4,"hw_xgbp":682.7,"gf":3,"r_xgb":783.5,"r_pren":695.1,"r_ridge":766.1,"r_xgbp":793.0,"rf":2},{"id":"CRA_Epit_40","s":3,"Cr":25.0,"Ni":22.0,"Mo":7.0,"N":0.5,"PREN":56.1,"pH":8.2,"T":50.0,"Cl":0.546,"scan":0.1,"sol":"Seawater Natural","obs":883.0,"g_xgb":987.0,"hw_xgb":659.3,"g_pren":847.2,"hw_pren":532.5,"g_ridge":1008.0,"hw_ridge":635.5,"g_xgbp":1082.9,"hw_xgbp":682.7,"gf":3,"r_xgb":955.4,"r_pren":954.9,"r_ridge":953.2,"r_xgbp":949.9,"rf":0},{"id":"CRA_Epit_39","s":3,"Cr":25.0,"Ni":22.0,"Mo":7.0,"N":0.5,"PREN":56.1,"pH":7.8,"T":50.0,"Cl":0.08556,"scan":0.1,"sol":"5000 ppm NaCl, pH 7.8","obs":908.0,"g_xgb":982.3,"hw_xgb":659.3,"g_pren":847.2,"hw_pren":532.5,"g_ridge":1046.6,"hw_ridge":635.5,"g_xgbp":1106.1,"hw_xgbp":682.7,"gf":3,"r_xgb":963.7,"r_pren":928.1,"r_ridge":1036.7,"r_xgbp":979.2,"rf":3},{"id":"CRA_Epit_41","s":3,"Cr":21.0,"Ni":25.0,"Mo":6.0,"N":0.2,"PREN":44.0,"pH":7.8,"T":50.0,"Cl":0.00513,"scan":0.1,"sol":"300 ppm NaCl, pH 7.8","obs":917.0,"g_xgb":787.6,"hw_xgb":659.3,"g_pren":615.7,"hw_pren":532.5,"g_ridge":750.5,"hw_ridge":635.5,"g_xgbp":896.4,"hw_xgbp":682.7,"gf":3,"r_xgb":783.5,"r_pren":695.1,"r_ridge":766.3,"r_xgbp":793.0,"rf":2},{"id":"CRA_Epit_38","s":3,"Cr":25.0,"Ni":22.0,"Mo":7.0,"N":0.5,"PREN":56.1,"pH":7.8,"T":50.0,"Cl":0.01711,"scan":0.1,"sol":"1000 ppm NaCl, pH 7.8","obs":972.0,"g_xgb":982.3,"hw_xgb":659.3,"g_pren":847.2,"hw_pren":532.5,"g_ridge":1049.7,"hw_ridge":635.5,"g_xgbp":1106.1,"hw_xgbp":682.7,"gf":3,"r_xgb":957.6,"r_pren":928.1,"r_ridge":1040.1,"r_xgbp":979.2,"rf":3},{"id":"CRA_Epit_37","s":3,"Cr":25.0,"Ni":22.0,"Mo":7.0,"N":0.5,"PREN":56.1,"pH":7.8,"T":50.0,"Cl":0.00856,"scan":0.1,"sol":"500 ppm NaCl, pH 7.8","obs":975.0,"g_xgb":982.3,"hw_xgb":659.3,"g_pren":847.2,"hw_pren":532.5,"g_ridge":1050.1,"hw_ridge":635.5,"g_xgbp":1106.1,"hw_xgbp":682.7,"gf":3,"r_xgb":946.3,"r_pren":951.0,"r_ridge":1051.0,"r_xgbp":964.9,"rf":2},{"id":"CRA_Epit_36","s":3,"Cr":25.0,"Ni":22.0,"Mo":7.0,"N":0.5,"PREN":56.1,"pH":7.8,"T":50.0,"Cl":0.00513,"scan":0.1,"sol":"300 ppm NaCl, pH 7.8","obs":979.0,"g_xgb":982.3,"hw_xgb":659.3,"g_pren":847.2,"hw_pren":532.5,"g_ridge":1050.2,"hw_ridge":635.5,"g_xgbp":1106.1,"hw_xgbp":682.7,"gf":3,"r_xgb":942.9,"r_pren":901.0,"r_ridge":996.2,"r_xgbp":958.8,"rf":1},{"id":"CRA_Epit_45","s":3,"Cr":21.0,"Ni":25.0,"Mo":6.0,"N":0.2,"PREN":44.0,"pH":8.2,"T":50.0,"Cl":0.546,"scan":0.1,"sol":"Seawater Natural","obs":1060.0,"g_xgb":772.2,"hw_xgb":659.3,"g_pren":615.7,"hw_pren":532.5,"g_ridge":708.2,"hw_ridge":635.5,"g_xgbp":866.9,"hw_xgbp":682.7,"gf":3,"r_xgb":744.7,"r_pren":662.5,"r_ridge":667.0,"r_xgbp":749.1,"rf":4},{"id":"CRA_Epit_487","s":4,"Cr":25.2,"Ni":7.1,"Mo":3.0,"N":0.14,"PREN":37.34,"pH":null,"T":100.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":240.0,"g_xgb":349.0,"hw_xgb":529.3,"g_pren":530.0,"hw_pren":401.0,"g_ridge":398.2,"hw_ridge":559.2,"g_xgbp":397.6,"hw_xgbp":549.3,"gf":4,"r_xgb":489.0,"r_pren":554.3,"r_ridge":581.0,"r_xgbp":472.7,"rf":2},{"id":"CRA_Epit_486","s":4,"Cr":25.2,"Ni":7.1,"Mo":3.0,"N":0.14,"PREN":37.34,"pH":null,"T":80.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":330.0,"g_xgb":360.2,"hw_xgb":529.3,"g_pren":530.0,"hw_pren":401.0,"g_ridge":428.6,"hw_ridge":559.2,"g_xgbp":401.6,"hw_xgbp":549.3,"gf":4,"r_xgb":308.6,"r_pren":541.8,"r_ridge":634.0,"r_xgbp":334.6,"rf":0},{"id":"CRA_Epit_481","s":4,"Cr":28.4,"Ni":2.6,"Mo":4.2,"N":0.0,"PREN":42.26,"pH":null,"T":100.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":493.0,"g_xgb":316.2,"hw_xgb":529.3,"g_pren":624.2,"hw_pren":401.0,"g_ridge":453.2,"hw_ridge":559.2,"g_xgbp":383.4,"hw_xgbp":549.3,"gf":4,"r_xgb":856.4,"r_pren":650.2,"r_ridge":686.8,"r_xgbp":776.4,"rf":0},{"id":"CRA_Epit_484","s":4,"Cr":19.8,"Ni":18.6,"Mo":6.4,"N":0.2,"PREN":44.12,"pH":null,"T":100.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":782.0,"g_xgb":516.7,"hw_xgb":529.3,"g_pren":659.8,"hw_pren":401.0,"g_ridge":595.9,"hw_ridge":559.2,"g_xgbp":550.5,"hw_xgbp":549.3,"gf":4,"r_xgb":761.2,"r_pren":673.1,"r_ridge":768.8,"r_xgbp":798.6,"rf":3},{"id":"CRA_Epit_478","s":4,"Cr":27.3,"Ni":7.3,"Mo":3.8,"N":0.31,"PREN":44.8,"pH":null,"T":100.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":850.0,"g_xgb":595.8,"hw_xgb":529.3,"g_pren":672.8,"hw_pren":401.0,"g_ridge":579.0,"hw_ridge":559.2,"g_xgbp":680.1,"hw_xgbp":549.3,"gf":4,"r_xgb":777.8,"r_pren":674.6,"r_ridge":659.2,"r_xgbp":835.0,"rf":1},{"id":"CRA_Epit_482","s":4,"Cr":19.8,"Ni":18.6,"Mo":6.4,"N":0.2,"PREN":44.12,"pH":null,"T":60.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":1000.0,"g_xgb":613.1,"hw_xgb":529.3,"g_pren":659.8,"hw_pren":401.0,"g_ridge":656.7,"hw_ridge":559.2,"g_xgbp":565.6,"hw_xgbp":549.3,"gf":4,"r_xgb":902.7,"r_pren":661.0,"r_ridge":814.3,"r_xgbp":905.5,"rf":1},{"id":"CRA_Epit_476","s":4,"Cr":27.3,"Ni":7.3,"Mo":3.8,"N":0.31,"PREN":44.8,"pH":null,"T":60.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":1010.0,"g_xgb":633.0,"hw_xgb":529.3,"g_pren":672.8,"hw_pren":401.0,"g_ridge":639.8,"hw_ridge":559.2,"g_xgbp":684.2,"hw_xgbp":549.3,"gf":4,"r_xgb":1023.6,"r_pren":687.6,"r_ridge":719.7,"r_xgbp":1027.0,"rf":3},{"id":"CRA_Epit_479","s":4,"Cr":28.4,"Ni":2.6,"Mo":4.2,"N":0.0,"PREN":42.26,"pH":null,"T":60.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":1010.0,"g_xgb":319.9,"hw_xgb":529.3,"g_pren":624.2,"hw_pren":401.0,"g_ridge":514.0,"hw_ridge":559.2,"g_xgbp":387.4,"hw_xgbp":549.3,"gf":4,"r_xgb":770.4,"r_pren":633.5,"r_ridge":619.5,"r_xgbp":711.1,"rf":3},{"id":"CRA_Epit_480","s":4,"Cr":28.4,"Ni":2.6,"Mo":4.2,"N":0.0,"PREN":42.26,"pH":null,"T":80.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":1010.0,"g_xgb":329.5,"hw_xgb":529.3,"g_pren":624.2,"hw_pren":401.0,"g_ridge":483.6,"hw_ridge":559.2,"g_xgbp":387.4,"hw_xgbp":549.3,"gf":4,"r_xgb":663.3,"r_pren":623.7,"r_ridge":562.5,"r_xgbp":582.9,"rf":1},{"id":"CRA_Epit_483","s":4,"Cr":19.8,"Ni":18.6,"Mo":6.4,"N":0.2,"PREN":44.12,"pH":null,"T":80.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":1010.0,"g_xgb":614.4,"hw_xgb":529.3,"g_pren":659.8,"hw_pren":401.0,"g_ridge":626.3,"hw_ridge":559.2,"g_xgbp":565.6,"hw_xgbp":549.3,"gf":4,"r_xgb":864.3,"r_pren":673.1,"r_ridge":800.0,"r_xgbp":865.8,"rf":3},{"id":"CRA_Epit_485","s":4,"Cr":25.2,"Ni":7.1,"Mo":3.0,"N":0.14,"PREN":37.34,"pH":null,"T":60.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":1010.0,"g_xgb":354.3,"hw_xgb":529.3,"g_pren":530.0,"hw_pren":401.0,"g_ridge":459.0,"hw_ridge":559.2,"g_xgbp":401.6,"hw_xgbp":549.3,"gf":4,"r_xgb":391.0,"r_pren":541.8,"r_ridge":643.1,"r_xgbp":422.4,"rf":0},{"id":"CRA_Epit_477","s":4,"Cr":27.3,"Ni":7.3,"Mo":3.8,"N":0.31,"PREN":44.8,"pH":null,"T":80.0,"Cl":0.546,"scan":0.333,"sol":"synthetic sea water","obs":1020.0,"g_xgb":634.3,"hw_xgb":529.3,"g_pren":672.8,"hw_pren":401.0,"g_ridge":609.4,"hw_ridge":559.2,"g_xgbp":684.2,"hw_xgbp":549.3,"gf":4,"r_xgb":875.0,"r_pren":674.6,"r_ridge":685.9,"r_xgbp":881.4,"rf":1},{"id":"CRA_Epit_284","s":5,"Cr":17.6,"Ni":5.52,"Mo":0.0,"N":0.049,"PREN":18.38,"pH":1.0,"T":25.0,"Cl":0.1,"scan":1.66,"sol":"0.1 N H2SO4, 0.1N NaCl","obs":-175.7,"g_xgb":203.7,"hw_xgb":529.3,"g_pren":167.0,"hw_pren":401.0,"g_ridge":297.4,"hw_ridge":559.2,"g_xgbp":209.3,"hw_xgbp":549.3,"gf":4,"r_xgb":25.1,"r_pren":153.5,"r_ridge":282.5,"r_xgbp":53.9,"rf":2},{"id":"CRA_Epit_287","s":5,"Cr":17.6,"Ni":5.44,"Mo":0.0,"N":0.086,"PREN":18.98,"pH":1.0,"T":25.0,"Cl":0.1,"scan":1.66,"sol":"0.1 N H2SO4, 0.1N NaCl","obs":-167.3,"g_xgb":259.9,"hw_xgb":529.3,"g_pren":178.3,"hw_pren":401.0,"g_ridge":315.5,"hw_ridge":559.2,"g_xgbp":275.5,"hw_xgbp":549.3,"gf":4,"r_xgb":176.8,"r_pren":137.8,"r_ridge":259.9,"r_xgbp":198.5,"rf":3},{"id":"CRA_Epit_283","s":5,"Cr":17.4,"Ni":5.47,"Mo":0.0,"N":0.061,"PREN":18.38,"pH":1.0,"T":25.0,"Cl":0.1,"scan":1.66,"sol":"0.1 N H2SO4, 0.1N NaCl","obs":-144.3,"g_xgb":208.7,"hw_xgb":529.3,"g_pren":166.8,"hw_pren":401.0,"g_ridge":299.2,"hw_ridge":559.2,"g_xgbp":219.5,"hw_xgbp":549.3,"gf":4,"r_xgb":127.5,"r_pren":153.3,"r_ridge":284.2,"r_xgbp":131.9,"rf":2},{"id":"CRA_Epit_285","s":5,"Cr":17.5,"Ni":5.69,"Mo":0.0,"N":0.019,"PREN":17.8,"pH":1.0,"T":25.0,"Cl":0.1,"scan":1.66,"sol":"0.1 N H2SO4, 0.1N NaCl","obs":-144.3,"g_xgb":205.7,"hw_xgb":529.3,"g_pren":155.8,"hw_pren":401.0,"g_ridge":281.1,"hw_ridge":559.2,"g_xgbp":205.4,"hw_xgbp":549.3,"gf":4,"r_xgb":99.6,"r_pren":146.9,"r_ridge":285.1,"r_xgbp":112.4,"rf":4},{"id":"CRA_Epit_286","s":5,"Cr":17.6,"Ni":5.48,"Mo":0.0,"N":0.065,"PREN":18.64,"pH":1.0,"T":25.0,"Cl":0.1,"scan":1.66,"sol":"0.1 N H2SO4, 0.1N NaCl","obs":-144.3,"g_xgb":215.8,"hw_xgb":529.3,"g_pren":171.9,"hw_pren":401.0,"g_ridge":305.2,"hw_ridge":559.2,"g_xgbp":229.2,"hw_xgbp":549.3,"gf":4,"r_xgb":124.0,"r_pren":163.3,"r_ridge":305.6,"r_xgbp":147.0,"rf":4},{"id":"CRA_Epit_293","s":5,"Cr":17.6,"Ni":5.44,"Mo":0.0,"N":0.086,"PREN":18.98,"pH":1.0,"T":25.0,"Cl":0.05,"scan":1.66,"sol":"0.1 N H2SO4, 0.05N NaCl","obs":250.8,"g_xgb":346.6,"hw_xgb":529.3,"g_pren":178.3,"hw_pren":401.0,"g_ridge":313.3,"hw_ridge":559.2,"g_xgbp":353.8,"hw_xgbp":549.3,"gf":4,"r_xgb":343.2,"r_pren":157.1,"r_ridge":239.9,"r_xgbp":398.6,"rf":1},{"id":"CRA_Epit_290","s":5,"Cr":17.6,"Ni":5.52,"Mo":0.0,"N":0.049,"PREN":18.38,"pH":1.0,"T":25.0,"Cl":0.05,"scan":1.66,"sol":"0.1 N H2SO4, 0.05N NaCl","obs":252.9,"g_xgb":286.3,"hw_xgb":529.3,"g_pren":167.0,"hw_pren":401.0,"g_ridge":295.2,"hw_ridge":559.2,"g_xgbp":286.4,"hw_xgbp":549.3,"gf":4,"r_xgb":271.7,"r_pren":158.3,"r_ridge":301.0,"r_xgbp":276.5,"rf":4},{"id":"CRA_Epit_291","s":5,"Cr":17.5,"Ni":5.69,"Mo":0.0,"N":0.019,"PREN":17.8,"pH":1.0,"T":25.0,"Cl":0.05,"scan":1.66,"sol":"0.1 N H2SO4, 0.05N NaCl","obs":252.9,"g_xgb":286.5,"hw_xgb":529.3,"g_pren":155.8,"hw_pren":401.0,"g_ridge":278.9,"hw_ridge":559.2,"g_xgbp":280.5,"hw_xgbp":549.3,"gf":4,"r_xgb":153.4,"r_pren":112.9,"r_ridge":232.7,"r_xgbp":148.1,"rf":3},{"id":"CRA_Epit_292","s":5,"Cr":17.6,"Ni":5.48,"Mo":0.0,"N":0.065,"PREN":18.64,"pH":1.0,"T":25.0,"Cl":0.05,"scan":1.66,"sol":"0.1 N H2SO4, 0.05N NaCl","obs":255.0,"g_xgb":300.1,"hw_xgb":529.3,"g_pren":171.9,"hw_pren":401.0,"g_ridge":303.0,"hw_ridge":559.2,"g_xgbp":307.5,"hw_xgbp":549.3,"gf":4,"r_xgb":324.6,"r_pren":150.4,"r_ridge":230.3,"r_xgbp":333.9,"rf":1},{"id":"CRA_Epit_282","s":5,"Cr":17.2,"Ni":5.51,"Mo":0.0,"N":0.066,"PREN":18.26,"pH":1.0,"T":25.0,"Cl":0.1,"scan":1.66,"sol":"0.1 N H2SO4, 0.1N NaCl","obs":505.8,"g_xgb":211.6,"hw_xgb":529.3,"g_pren":164.5,"hw_pren":401.0,"g_ridge":297.9,"hw_ridge":559.2,"g_xgbp":220.2,"hw_xgbp":549.3,"gf":4,"r_xgb":168.6,"r_pren":150.8,"r_ridge":283.0,"r_xgbp":157.0,"rf":2},{"id":"CRA_Epit_289","s":5,"Cr":17.4,"Ni":5.47,"Mo":0.0,"N":0.061,"PREN":18.38,"pH":1.0,"T":25.0,"Cl":0.05,"scan":1.66,"sol":"0.1 N H2SO4, 0.05N NaCl","obs":700.3,"g_xgb":293.0,"hw_xgb":529.3,"g_pren":166.8,"hw_pren":401.0,"g_ridge":297.0,"hw_ridge":559.2,"g_xgbp":295.8,"hw_xgbp":549.3,"gf":4,"r_xgb":180.1,"r_pren":125.1,"r_ridge":248.8,"r_xgbp":185.8,"rf":3},{"id":"CRA_Epit_288","s":5,"Cr":17.2,"Ni":5.51,"Mo":0.0,"N":0.066,"PREN":18.26,"pH":1.0,"T":25.0,"Cl":0.05,"scan":1.66,"sol":"0.1 N H2SO4, 0.05N NaCl","obs":852.9,"g_xgb":294.2,"hw_xgb":529.3,"g_pren":164.5,"hw_pren":401.0,"g_ridge":295.7,"hw_ridge":559.2,"g_xgbp":295.3,"hw_xgbp":549.3,"gf":4,"r_xgb":368.2,"r_pren":121.7,"r_ridge":236.2,"r_xgbp":303.3,"rf":0},{"id":"CRA_Epit_274","s":6,"Cr":17.4,"Ni":5.5,"Mo":0.0,"N":0.07,"PREN":18.52,"pH":1.0,"T":25.0,"Cl":0.1,"scan":1.66,"sol":"0.1 N H2SO4, 0.1N NaCl","obs":108.5,"g_xgb":146.5,"hw_xgb":659.3,"g_pren":128.3,"hw_pren":532.5,"g_ridge":205.9,"hw_ridge":635.5,"g_xgbp":124.6,"hw_xgbp":682.7,"gf":3,"r_xgb":196.7,"r_pren":148.0,"r_ridge":228.2,"r_xgbp":192.1,"rf":1},{"id":"CRA_Epit_272","s":6,"Cr":18.1,"Ni":5.7,"Mo":0.0,"N":0.17,"PREN":20.82,"pH":1.0,"T":25.0,"Cl":0.1,"scan":1.66,"sol":"0.1 N H2SO4, 0.1N NaCl","obs":245.5,"g_xgb":249.2,"hw_xgb":659.3,"g_pren":172.3,"hw_pren":532.5,"g_ridge":281.4,"hw_ridge":635.5,"g_xgbp":277.7,"hw_xgbp":682.7,"gf":3,"r_xgb":346.5,"r_pren":206.3,"r_ridge":358.7,"r_xgbp":377.7,"rf":4},{"id":"CRA_Epit_273","s":6,"Cr":17.7,"Ni":5.6,"Mo":0.0,"N":0.12,"PREN":19.62,"pH":1.0,"T":25.0,"Cl":0.1,"scan":1.66,"sol":"0.1 N H2SO4, 0.1N NaCl","obs":260.3,"g_xgb":137.6,"hw_xgb":659.3,"g_pren":149.4,"hw_pren":532.5,"g_ridge":242.9,"hw_ridge":635.5,"g_xgbp":158.3,"hw_xgbp":682.7,"gf":3,"r_xgb":179.9,"r_pren":179.6,"r_ridge":321.0,"r_xgbp":212.0,"rf":2},{"id":"CRA_Epit_279","s":6,"Cr":17.4,"Ni":5.5,"Mo":0.0,"N":0.07,"PREN":18.52,"pH":1.0,"T":25.0,"Cl":0.05,"scan":1.66,"sol":"0.1 N H2SO4, 0.05N NaCl","obs":337.0,"g_xgb":468.9,"hw_xgb":659.3,"g_pren":128.3,"hw_pren":532.5,"g_ridge":208.1,"hw_ridge":635.5,"g_xgbp":386.9,"hw_xgbp":682.7,"gf":3,"r_xgb":379.5,"r_pren":128.1,"r_ridge":252.9,"r_xgbp":381.2,"rf":3},{"id":"CRA_Epit_275","s":6,"Cr":17.8,"Ni":5.2,"Mo":0.0,"N":0.25,"PREN":21.8,"pH":1.0,"T":25.0,"Cl":0.1,"scan":1.66,"sol":"0.1 N H2SO4, 0.1N NaCl","obs":343.0,"g_xgb":129.5,"hw_xgb":659.3,"g_pren":191.1,"hw_pren":532.5,"g_ridge":324.3,"hw_ridge":635.5,"g_xgbp":196.3,"hw_xgbp":682.7,"gf":3,"r_xgb":336.5,"r_pren":199.7,"r_ridge":315.1,"r_xgbp":377.3,"rf":0},{"id":"CRA_Epit_278","s":6,"Cr":17.7,"Ni":5.6,"Mo":0.0,"N":0.12,"PREN":19.62,"pH":1.0,"T":25.0,"Cl":0.05,"scan":1.66,"sol":"0.1 N H2SO4, 0.05N NaCl","obs":410.5,"g_xgb":340.0,"hw_xgb":659.3,"g_pren":149.4,"hw_pren":532.5,"g_ridge":245.2,"hw_ridge":635.5,"g_xgbp":369.9,"hw_xgbp":682.7,"gf":3,"r_xgb":349.2,"r_pren":151.7,"r_ridge":266.4,"r_xgbp":355.9,"rf":0},{"id":"CRA_Epit_276","s":6,"Cr":18.2,"Ni":5.4,"Mo":0.0,"N":0.35,"PREN":23.8,"pH":1.0,"T":25.0,"Cl":0.1,"scan":1.66,"sol":"0.1 N H2SO4, 0.1N NaCl","obs":453.8,"g_xgb":179.1,"hw_xgb":659.3,"g_pren":229.3,"hw_pren":532.5,"g_ridge":395.5,"hw_ridge":635.5,"g_xgbp":228.0,"hw_xgbp":682.7,"gf":3,"r_xgb":425.2,"r_pren":240.5,"r_ridge":383.2,"r_xgbp":434.3,"rf":3},{"id":"CRA_Epit_277","s":6,"Cr":18.1,"Ni":5.7,"Mo":0.0,"N":0.17,"PREN":20.82,"pH":1.0,"T":25.0,"Cl":0.05,"scan":1.66,"sol":"0.1 N H2SO4, 0.05N NaCl","obs":454.5,"g_xgb":427.5,"hw_xgb":659.3,"g_pren":172.3,"hw_pren":532.5,"g_ridge":283.6,"hw_ridge":635.5,"g_xgbp":479.6,"hw_xgbp":682.7,"gf":3,"r_xgb":521.4,"r_pren":206.3,"r_ridge":360.9,"r_xgbp":521.4,"rf":4},{"id":"CRA_Epit_281","s":6,"Cr":18.2,"Ni":5.4,"Mo":0.0,"N":0.35,"PREN":23.8,"pH":1.0,"T":25.0,"Cl":0.05,"scan":1.66,"sol":"0.1 N H2SO4, 0.05N NaCl","obs":685.7,"g_xgb":356.0,"hw_xgb":659.3,"g_pren":229.3,"hw_pren":532.5,"g_ridge":397.8,"hw_ridge":635.5,"g_xgbp":431.4,"hw_xgbp":682.7,"gf":3,"r_xgb":468.8,"r_pren":253.8,"r_ridge":372.3,"r_xgbp":513.4,"rf":1},{"id":"CRA_Epit_280","s":6,"Cr":17.8,"Ni":5.2,"Mo":0.0,"N":0.25,"PREN":21.8,"pH":1.0,"T":25.0,"Cl":0.05,"scan":1.66,"sol":"0.1 N H2SO4, 0.05N NaCl","obs":698.9,"g_xgb":306.8,"hw_xgb":659.3,"g_pren":191.1,"hw_pren":532.5,"g_ridge":326.6,"hw_ridge":635.5,"g_xgbp":397.4,"hw_xgbp":682.7,"gf":3,"r_xgb":417.5,"r_pren":213.7,"r_ridge":318.6,"r_xgbp":484.0,"rf":1},{"id":"CRA_Epit_531","s":7,"Cr":13.68,"Ni":0.0,"Mo":0.08,"N":0.004,"PREN":14.01,"pH":null,"T":25.0,"Cl":1.0,"scan":null,"sol":"1M NaCl","obs":50.3,"g_xgb":286.8,"hw_xgb":668.5,"g_pren":-5.1,"hw_pren":499.3,"g_ridge":159.5,"hw_ridge":754.2,"g_xgbp":75.7,"hw_xgbp":683.6,"gf":2,"r_xgb":215.9,"r_pren":32.1,"r_ridge":81.2,"r_xgbp":169.1,"rf":3},{"id":"CRA_Epit_532","s":7,"Cr":13.14,"Ni":0.0,"Mo":1.04,"N":0.0035,"PREN":16.63,"pH":null,"T":25.0,"Cl":1.0,"scan":null,"sol":"1M NaCl","obs":100.2,"g_xgb":288.6,"hw_xgb":668.5,"g_pren":55.1,"hw_pren":499.3,"g_ridge":249.9,"hw_ridge":754.2,"g_xgbp":75.7,"hw_xgbp":683.6,"gf":2,"r_xgb":229.8,"r_pren":87.9,"r_ridge":157.4,"r_xgbp":185.9,"rf":3},{"id":"CRA_Epit_536","s":7,"Cr":17.35,"Ni":0.0,"Mo":0.01,"N":0.003,"PREN":17.43,"pH":null,"T":25.0,"Cl":1.0,"scan":null,"sol":"1M NaCl","obs":106.4,"g_xgb":320.2,"hw_xgb":668.5,"g_pren":73.5,"hw_pren":499.3,"g_ridge":186.6,"hw_ridge":754.2,"g_xgbp":80.0,"hw_xgbp":683.6,"gf":2,"r_xgb":202.2,"r_pren":105.0,"r_ridge":126.6,"r_xgbp":133.4,"rf":3},{"id":"CRA_Epit_533","s":7,"Cr":13.6,"Ni":0.0,"Mo":1.88,"N":0.004,"PREN":19.87,"pH":null,"T":25.0,"Cl":1.0,"scan":null,"sol":"1M NaCl","obs":167.6,"g_xgb":288.6,"hw_xgb":668.5,"g_pren":129.4,"hw_pren":499.3,"g_ridge":338.2,"hw_ridge":754.2,"g_xgbp":80.0,"hw_xgbp":683.6,"gf":2,"r_xgb":164.0,"r_pren":187.5,"r_ridge":215.0,"r_xgbp":140.6,"rf":4},{"id":"CRA_Epit_537","s":7,"Cr":17.53,"Ni":0.0,"Mo":1.14,"N":0.0036,"PREN":21.35,"pH":null,"T":25.0,"Cl":1.0,"scan":null,"sol":"1M NaCl","obs":208.6,"g_xgb":235.7,"hw_xgb":668.5,"g_pren":163.5,"hw_pren":499.3,"g_ridge":301.2,"hw_ridge":754.2,"g_xgbp":92.0,"hw_xgbp":683.6,"gf":2,"r_xgb":166.0,"r_pren":204.7,"r_ridge":202.6,"r_xgbp":169.3,"rf":1},{"id":"CRA_Epit_534","s":7,"Cr":12.94,"Ni":0.0,"Mo":3.48,"N":0.0039,"PREN":24.49,"pH":null,"T":25.0,"Cl":1.0,"scan":null,"sol":"1M NaCl","obs":215.4,"g_xgb":465.6,"hw_xgb":668.5,"g_pren":235.5,"hw_pren":499.3,"g_ridge":491.4,"hw_ridge":754.2,"g_xgbp":299.4,"hw_xgbp":683.6,"gf":2,"r_xgb":289.6,"r_pren":278.4,"r_ridge":322.6,"r_xgbp":246.2,"rf":4},{"id":"CRA_Epit_535","s":7,"Cr":13.04,"Ni":0.0,"Mo":4.77,"N":0.0032,"PREN":28.83,"pH":null,"T":25.0,"Cl":1.0,"scan":null,"sol":"1M NaCl","obs":278.8,"g_xgb":570.1,"hw_xgb":668.5,"g_pren":335.2,"hw_pren":499.3,"g_ridge":620.7,"hw_ridge":754.2,"g_xgbp":472.7,"hw_xgbp":683.6,"gf":2,"r_xgb":447.2,"r_pren":347.7,"r_ridge":482.5,"r_xgbp":431.1,"rf":3},{"id":"CRA_Epit_538","s":7,"Cr":17.61,"Ni":0.0,"Mo":2.02,"N":0.004,"PREN":24.34,"pH":null,"T":25.0,"Cl":1.0,"scan":null,"sol":"1M NaCl","obs":279.9,"g_xgb":237.8,"hw_xgb":668.5,"g_pren":232.1,"hw_pren":499.3,"g_ridge":389.8,"hw_ridge":754.2,"g_xgbp":104.8,"hw_xgbp":683.6,"gf":2,"r_xgb":169.8,"r_pren":255.6,"r_ridge":279.9,"r_xgbp":155.7,"rf":0},{"id":"CRA_Epit_539","s":7,"Cr":17.58,"Ni":0.0,"Mo":3.52,"N":0.0034,"PREN":29.25,"pH":null,"T":25.0,"Cl":1.0,"scan":null,"sol":"1M NaCl","obs":412.8,"g_xgb":410.2,"hw_xgb":668.5,"g_pren":344.8,"hw_pren":499.3,"g_ridge":538.8,"hw_ridge":754.2,"g_xgbp":313.7,"hw_xgbp":683.6,"gf":2,"r_xgb":304.7,"r_pren":372.2,"r_ridge":388.2,"r_xgbp":274.4,"rf":4},{"id":"CRA_Epit_540","s":7,"Cr":17.38,"Ni":0.0,"Mo":4.75,"N":0.0037,"PREN":33.11,"pH":null,"T":25.0,"Cl":1.0,"scan":null,"sol":"1M NaCl","obs":524.6,"g_xgb":525.5,"hw_xgb":668.5,"g_pren":433.5,"hw_pren":499.3,"g_ridge":659.7,"hw_ridge":754.2,"g_xgbp":485.4,"hw_xgbp":683.6,"gf":2,"r_xgb":398.1,"r_pren":448.8,"r_ridge":458.7,"r_xgbp":423.3,"rf":0},{"id":"CRA_Epit_301","s":8,"Cr":16.64,"Ni":14.23,"Mo":2.25,"N":0.002,"PREN":24.1,"pH":0.3,"T":25.0,"Cl":0.5,"scan":0.2,"sol":"0.5 M HCl","obs":203.4,"g_xgb":233.4,"hw_xgb":575.0,"g_pren":247.1,"hw_pren":420.5,"g_ridge":493.4,"hw_ridge":525.6,"g_xgbp":227.6,"hw_xgbp":587.7,"gf":1,"r_xgb":430.2,"r_pren":274.3,"r_ridge":493.8,"r_xgbp":453.9,"rf":2},{"id":"CRA_Epit_302","s":8,"Cr":16.56,"Ni":14.26,"Mo":2.27,"N":0.058,"PREN":24.98,"pH":0.3,"T":25.0,"Cl":0.5,"scan":0.2,"sol":"0.5 M HCl","obs":254.1,"g_xgb":261.8,"hw_xgb":575.0,"g_pren":267.4,"hw_pren":420.5,"g_ridge":515.8,"hw_ridge":525.6,"g_xgbp":251.7,"hw_xgbp":587.7,"gf":1,"r_xgb":471.0,"r_pren":292.9,"r_ridge":522.2,"r_xgbp":504.4,"rf":2},{"id":"CRA_Epit_303","s":8,"Cr":16.4,"Ni":14.1,"Mo":2.23,"N":0.116,"PREN":25.62,"pH":0.3,"T":25.0,"Cl":0.5,"scan":0.2,"sol":"0.5 M HCl","obs":304.9,"g_xgb":276.9,"hw_xgb":575.0,"g_pren":282.1,"hw_pren":420.5,"g_ridge":532.4,"hw_ridge":525.6,"g_xgbp":288.3,"hw_xgbp":587.7,"gf":1,"r_xgb":457.0,"r_pren":290.2,"r_ridge":583.9,"r_xgbp":518.8,"rf":1},{"id":"CRA_Epit_304","s":8,"Cr":16.36,"Ni":14.08,"Mo":2.29,"N":0.171,"PREN":26.65,"pH":0.3,"T":25.0,"Cl":0.5,"scan":0.2,"sol":"0.5 M HCl","obs":345.7,"g_xgb":295.4,"hw_xgb":575.0,"g_pren":305.9,"hw_pren":420.5,"g_ridge":558.4,"hw_ridge":525.6,"g_xgbp":304.6,"hw_xgbp":587.7,"gf":1,"r_xgb":687.1,"r_pren":306.6,"r_ridge":547.9,"r_xgbp":730.3,"rf":0},{"id":"CRA_Epit_300","s":8,"Cr":16.91,"Ni":14.29,"Mo":2.18,"N":0.394,"PREN":30.41,"pH":7.0,"T":25.0,"Cl":1.0,"scan":0.2,"sol":"1 M KCl","obs":440.0,"g_xgb":305.8,"hw_xgb":575.0,"g_pren":392.3,"hw_pren":420.5,"g_ridge":379.7,"hw_ridge":525.6,"g_xgbp":323.4,"hw_xgbp":587.7,"gf":1,"r_xgb":519.9,"r_pren":407.7,"r_ridge":434.1,"r_xgbp":538.6,"rf":2},{"id":"CRA_Epit_296","s":8,"Cr":16.64,"Ni":14.23,"Mo":2.25,"N":0.002,"PREN":24.1,"pH":7.0,"T":25.0,"Cl":1.0,"scan":0.2,"sol":"1 M KCl","obs":477.7,"g_xgb":187.5,"hw_xgb":575.0,"g_pren":247.1,"hw_pren":420.5,"g_ridge":219.3,"hw_ridge":525.6,"g_xgbp":190.7,"hw_xgbp":587.7,"gf":1,"r_xgb":456.0,"r_pren":259.7,"r_ridge":261.0,"r_xgbp":385.8,"rf":1},{"id":"CRA_Epit_297","s":8,"Cr":16.56,"Ni":14.26,"Mo":2.27,"N":0.058,"PREN":24.98,"pH":7.0,"T":25.0,"Cl":1.0,"scan":0.2,"sol":"1 M KCl","obs":673.9,"g_xgb":216.2,"hw_xgb":575.0,"g_pren":267.4,"hw_pren":420.5,"g_ridge":241.7,"hw_ridge":525.6,"g_xgbp":215.7,"hw_xgbp":587.7,"gf":1,"r_xgb":340.4,"r_pren":269.7,"r_ridge":294.6,"r_xgbp":339.4,"rf":0},{"id":"CRA_Epit_298","s":8,"Cr":16.4,"Ni":14.1,"Mo":2.23,"N":0.116,"PREN":25.62,"pH":7.0,"T":25.0,"Cl":1.0,"scan":0.2,"sol":"1 M KCl","obs":936.3,"g_xgb":228.8,"hw_xgb":575.0,"g_pren":282.1,"hw_pren":420.5,"g_ridge":258.2,"hw_ridge":525.6,"g_xgbp":243.3,"hw_xgbp":587.7,"gf":1,"r_xgb":400.2,"r_pren":283.7,"r_ridge":312.1,"r_xgbp":389.7,"rf":0},{"id":"CRA_Epit_299","s":8,"Cr":16.36,"Ni":14.08,"Mo":2.29,"N":0.171,"PREN":26.65,"pH":7.0,"T":25.0,"Cl":1.0,"scan":0.2,"sol":"1 M KCl","obs":1168.8,"g_xgb":242.4,"hw_xgb":575.0,"g_pren":305.9,"hw_pren":420.5,"g_ridge":284.3,"hw_ridge":525.6,"g_xgbp":257.2,"hw_xgbp":587.7,"gf":1,"r_xgb":552.5,"r_pren":328.3,"r_ridge":316.7,"r_xgbp":524.1,"rf":2},{"id":"CRA_Epit_168","s":9,"Cr":20.14,"Ni":24.75,"Mo":0.08,"N":0.01,"PREN":20.56,"pH":7.0,"T":40.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":324.7,"g_xgb":314.7,"hw_xgb":575.0,"g_pren":165.9,"hw_pren":420.5,"g_ridge":128.9,"hw_ridge":525.6,"g_xgbp":317.7,"hw_xgbp":587.7,"gf":1,"r_xgb":369.9,"r_pren":172.5,"r_ridge":205.4,"r_xgbp":370.5,"rf":0},{"id":"CRA_Epit_169","s":9,"Cr":20.14,"Ni":24.75,"Mo":0.08,"N":0.064,"PREN":21.43,"pH":7.0,"T":40.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":424.3,"g_xgb":346.4,"hw_xgb":575.0,"g_pren":185.7,"hw_pren":420.5,"g_ridge":150.8,"hw_ridge":525.6,"g_xgbp":355.4,"hw_xgbp":587.7,"gf":1,"r_xgb":377.1,"r_pren":190.0,"r_ridge":166.0,"r_xgbp":363.2,"rf":3},{"id":"CRA_Epit_172","s":9,"Cr":19.85,"Ni":24.86,"Mo":4.5,"N":0.015,"PREN":34.94,"pH":7.0,"T":75.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":441.1,"g_xgb":500.0,"hw_xgb":575.0,"g_pren":496.6,"hw_pren":420.5,"g_ridge":465.7,"hw_ridge":525.6,"g_xgbp":496.0,"hw_xgbp":587.7,"gf":1,"r_xgb":431.7,"r_pren":477.7,"r_ridge":473.4,"r_xgbp":447.9,"rf":3},{"id":"CRA_Epit_173","s":9,"Cr":19.85,"Ni":24.86,"Mo":4.5,"N":0.061,"PREN":35.68,"pH":7.0,"T":75.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":444.0,"g_xgb":497.6,"hw_xgb":575.0,"g_pren":513.6,"hw_pren":420.5,"g_ridge":484.4,"hw_ridge":525.6,"g_xgbp":504.4,"hw_xgbp":587.7,"gf":1,"r_xgb":483.2,"r_pren":519.1,"r_ridge":486.5,"r_xgbp":488.1,"rf":2},{"id":"CRA_Epit_170","s":9,"Cr":20.03,"Ni":24.87,"Mo":0.04,"N":0.13,"PREN":22.24,"pH":7.0,"T":40.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":491.0,"g_xgb":391.2,"hw_xgb":575.0,"g_pren":204.5,"hw_pren":420.5,"g_ridge":171.9,"hw_ridge":525.6,"g_xgbp":394.3,"hw_xgbp":587.7,"gf":1,"r_xgb":428.5,"r_pren":234.2,"r_ridge":216.0,"r_xgbp":401.3,"rf":4},{"id":"CRA_Epit_174","s":9,"Cr":19.87,"Ni":24.95,"Mo":4.55,"N":0.13,"PREN":36.97,"pH":7.0,"T":75.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":589.3,"g_xgb":541.3,"hw_xgb":575.0,"g_pren":543.2,"hw_pren":420.5,"g_ridge":516.8,"hw_ridge":525.6,"g_xgbp":544.8,"hw_xgbp":587.7,"gf":1,"r_xgb":449.9,"r_pren":520.8,"r_ridge":528.5,"r_xgbp":457.3,"rf":3},{"id":"CRA_Epit_171","s":9,"Cr":19.96,"Ni":24.9,"Mo":0.04,"N":0.18,"PREN":22.97,"pH":7.0,"T":40.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":664.2,"g_xgb":453.6,"hw_xgb":575.0,"g_pren":221.3,"hw_pren":420.5,"g_ridge":190.5,"hw_ridge":525.6,"g_xgbp":444.0,"hw_xgbp":587.7,"gf":1,"r_xgb":495.1,"r_pren":248.6,"r_ridge":236.8,"r_xgbp":479.4,"rf":4},{"id":"CRA_Epit_175","s":9,"Cr":19.83,"Ni":24.99,"Mo":4.59,"N":0.21,"PREN":38.34,"pH":7.0,"T":75.0,"Cl":1.0,"scan":0.33,"sol":"1 M NaCl","obs":752.0,"g_xgb":688.0,"hw_xgb":575.0,"g_pren":574.8,"hw_pren":420.5,"g_ridge":551.5,"hw_ridge":525.6,"g_xgbp":680.2,"hw_xgbp":587.7,"gf":1,"r_xgb":626.1,"r_pren":551.0,"r_ridge":537.9,"r_xgbp":610.7,"rf":4},{"id":"CRA_Epit_328","s":10,"Cr":27.5,"Ni":7.5,"Mo":2.5,"N":0.1,"PREN":37.35,"pH":null,"T":60.0,"Cl":0.53,"scan":null,"sol":"3% NaCl","obs":266.0,"g_xgb":539.3,"hw_xgb":659.3,"g_pren":488.5,"hw_pren":532.5,"g_ridge":572.3,"hw_ridge":635.5,"g_xgbp":558.0,"hw_xgbp":682.7,"gf":3,"r_xgb":830.3,"r_pren":554.5,"r_ridge":632.8,"r_xgbp":781.5,"rf":2},{"id":"CRA_Epit_331","s":10,"Cr":21.0,"Ni":28.5,"Mo":4.0,"N":0.56,"PREN":43.16,"pH":null,"T":40.0,"Cl":0.53,"scan":null,"sol":"3% NaCl","obs":286.0,"g_xgb":945.3,"hw_xgb":659.3,"g_pren":599.7,"hw_pren":532.5,"g_ridge":1065.8,"hw_ridge":635.5,"g_xgbp":1000.3,"hw_xgbp":682.7,"gf":3,"r_xgb":932.8,"r_pren":677.3,"r_ridge":1016.8,"r_xgbp":957.2,"rf":2},{"id":"CRA_Epit_325","s":10,"Cr":25.5,"Ni":5.5,"Mo":3.0,"N":0.1,"PREN":37.0,"pH":null,"T":40.0,"Cl":0.53,"scan":null,"sol":"3% NaCl","obs":406.0,"g_xgb":510.4,"hw_xgb":659.3,"g_pren":481.8,"hw_pren":532.5,"g_ridge":576.7,"hw_ridge":635.5,"g_xgbp":568.5,"hw_xgbp":682.7,"gf":3,"r_xgb":811.7,"r_pren":547.1,"r_ridge":645.6,"r_xgbp":809.0,"rf":2},{"id":"CRA_Epit_327","s":10,"Cr":27.5,"Ni":7.5,"Mo":2.5,"N":0.1,"PREN":37.35,"pH":null,"T":50.0,"Cl":0.53,"scan":null,"sol":"3% NaCl","obs":806.0,"g_xgb":539.3,"hw_xgb":659.3,"g_pren":488.5,"hw_pren":532.5,"g_ridge":577.9,"hw_ridge":635.5,"g_xgbp":558.0,"hw_xgbp":682.7,"gf":3,"r_xgb":841.7,"r_pren":554.5,"r_ridge":648.0,"r_xgbp":795.6,"rf":2},{"id":"CRA_Epit_330","s":10,"Cr":21.0,"Ni":28.5,"Mo":4.0,"N":0.56,"PREN":43.16,"pH":null,"T":30.0,"Cl":0.53,"scan":null,"sol":"3% NaCl","obs":806.0,"g_xgb":945.3,"hw_xgb":659.3,"g_pren":599.7,"hw_pren":532.5,"g_ridge":1071.4,"hw_ridge":635.5,"g_xgbp":1000.3,"hw_xgbp":682.7,"gf":3,"r_xgb":667.7,"r_pren":670.0,"r_ridge":819.2,"r_xgbp":749.6,"rf":0},{"id":"CRA_Epit_324","s":10,"Cr":25.5,"Ni":5.5,"Mo":3.0,"N":0.1,"PREN":37.0,"pH":null,"T":30.0,"Cl":0.53,"scan":null,"sol":"3% NaCl","obs":906.0,"g_xgb":510.4,"hw_xgb":659.3,"g_pren":481.8,"hw_pren":532.5,"g_ridge":582.3,"hw_ridge":635.5,"g_xgbp":568.5,"hw_xgbp":682.7,"gf":3,"r_xgb":474.4,"r_pren":524.7,"r_ridge":536.1,"r_xgbp":473.7,"rf":4},{"id":"CRA_Epit_326","s":10,"Cr":27.5,"Ni":7.5,"Mo":2.5,"N":0.1,"PREN":37.35,"pH":null,"T":40.0,"Cl":0.53,"scan":null,"sol":"3% NaCl","obs":906.0,"g_xgb":570.7,"hw_xgb":659.3,"g_pren":488.5,"hw_pren":532.5,"g_ridge":583.5,"hw_ridge":635.5,"g_xgbp":598.6,"hw_xgbp":682.7,"gf":3,"r_xgb":536.3,"r_pren":531.6,"r_ridge":522.8,"r_xgbp":554.7,"rf":4},{"id":"CRA_Epit_329","s":10,"Cr":21.0,"Ni":28.5,"Mo":4.0,"N":0.56,"PREN":43.16,"pH":null,"T":20.0,"Cl":0.53,"scan":null,"sol":"3% NaCl","obs":906.0,"g_xgb":944.0,"hw_xgb":659.3,"g_pren":599.7,"hw_pren":532.5,"g_ridge":1077.1,"hw_ridge":635.5,"g_xgbp":1002.0,"hw_xgbp":682.7,"gf":3,"r_xgb":655.3,"r_pren":652.6,"r_ridge":897.4,"r_xgbp":702.6,"rf":3},{"id":"CRA_Epit_558","s":11,"Cr":28.93,"Ni":0.0,"Mo":0.012,"N":0.0009,"PREN":28.98,"pH":null,"T":80.0,"Cl":8.0,"scan":0.5,"sol":"4M MgCl2","obs":-560.0,"g_xgb":210.7,"hw_xgb":529.3,"g_pren":370.0,"hw_pren":401.0,"g_ridge":532.7,"hw_ridge":559.2,"g_xgbp":142.1,"hw_xgbp":549.3,"gf":4,"r_xgb":-153.1,"r_pren":357.7,"r_ridge":-31.4,"r_xgbp":-150.3,"rf":1},{"id":"CRA_Epit_559","s":11,"Cr":28.89,"Ni":0.0,"Mo":0.011,"N":0.0012,"PREN":28.95,"pH":null,"T":80.0,"Cl":8.0,"scan":0.5,"sol":"4M MgCl2","obs":-500.0,"g_xgb":210.7,"hw_xgb":529.3,"g_pren":369.2,"hw_pren":401.0,"g_ridge":532.0,"hw_ridge":559.2,"g_xgbp":142.1,"hw_xgbp":549.3,"gf":4,"r_xgb":-39.9,"r_pren":366.2,"r_ridge":-0.7,"r_xgbp":-83.6,"rf":4},{"id":"CRA_Epit_560","s":11,"Cr":28.88,"Ni":0.0,"Mo":0.011,"N":0.0015,"PREN":28.94,"pH":null,"T":80.0,"Cl":8.0,"scan":0.5,"sol":"4M MgCl2","obs":-480.0,"g_xgb":210.7,"hw_xgb":529.3,"g_pren":369.1,"hw_pren":401.0,"g_ridge":532.0,"hw_ridge":559.2,"g_xgbp":142.1,"hw_xgbp":549.3,"gf":4,"r_xgb":-39.9,"r_pren":366.1,"r_ridge":-0.7,"r_xgbp":-83.6,"rf":4},{"id":"CRA_Epit_563","s":11,"Cr":28.97,"Ni":0.0,"Mo":1.04,"N":0.0012,"PREN":32.42,"pH":null,"T":80.0,"Cl":8.0,"scan":0.5,"sol":"4M MgCl2","obs":-161.0,"g_xgb":225.9,"hw_xgb":529.3,"g_pren":435.8,"hw_pren":401.0,"g_ridge":602.3,"hw_ridge":559.2,"g_xgbp":160.5,"hw_xgbp":549.3,"gf":4,"r_xgb":-208.5,"r_pren":426.5,"r_ridge":48.7,"r_xgbp":-92.6,"rf":1},{"id":"CRA_Epit_561","s":11,"Cr":28.85,"Ni":0.0,"Mo":0.01,"N":0.0009,"PREN":28.9,"pH":null,"T":80.0,"Cl":8.0,"scan":0.5,"sol":"4M MgCl2","obs":-11.0,"g_xgb":210.7,"hw_xgb":529.3,"g_pren":368.3,"hw_pren":401.0,"g_ridge":531.0,"hw_ridge":559.2,"g_xgbp":142.1,"hw_xgbp":549.3,"gf":4,"r_xgb":-34.2,"r_pren":356.0,"r_ridge":-158.0,"r_xgbp":-283.7,"rf":0},{"id":"CRA_Epit_564","s":11,"Cr":29.06,"Ni":0.0,"Mo":2.07,"N":0.0017,"PREN":35.92,"pH":null,"T":80.0,"Cl":8.0,"scan":0.5,"sol":"4M MgCl2","obs":8.0,"g_xgb":254.2,"hw_xgb":529.3,"g_pren":502.7,"hw_pren":401.0,"g_ridge":673.2,"hw_ridge":559.2,"g_xgbp":202.9,"hw_xgbp":549.3,"gf":4,"r_xgb":-24.5,"r_pren":503.4,"r_ridge":151.9,"r_xgbp":63.6,"rf":4},{"id":"CRA_Epit_562","s":11,"Cr":28.78,"Ni":0.0,"Mo":0.01,"N":0.001,"PREN":28.83,"pH":null,"T":80.0,"Cl":8.0,"scan":0.5,"sol":"4M MgCl2","obs":199.0,"g_xgb":210.7,"hw_xgb":529.3,"g_pren":367.0,"hw_pren":401.0,"g_ridge":529.7,"hw_ridge":559.2,"g_xgbp":142.1,"hw_xgbp":549.3,"gf":4,"r_xgb":-157.4,"r_pren":347.6,"r_ridge":-161.2,"r_xgbp":-324.4,"rf":3},{"id":"CRA_Epit_565","s":11,"Cr":29.1,"Ni":0.0,"Mo":4.19,"N":0.0015,"PREN":42.95,"pH":null,"T":80.0,"Cl":8.0,"scan":0.5,"sol":"4M MgCl2","obs":344.0,"g_xgb":372.8,"hw_xgb":529.3,"g_pren":637.4,"hw_pren":401.0,"g_ridge":815.5,"hw_ridge":559.2,"g_xgbp":371.4,"hw_xgbp":549.3,"gf":4,"r_xgb":271.2,"r_pren":672.9,"r_ridge":201.4,"r_xgbp":354.5,"rf":2},{"id":"CRA_Epit_161","s":12,"Cr":17.95,"Ni":0.07,"Mo":0.0,"N":0.03,"PREN":18.43,"pH":5.0,"T":null,"Cl":0.01711,"scan":0.194,"sol":"1000 ppm NaCl, pH=5 by acetic acid","obs":26.8,"g_xgb":357.2,"hw_xgb":668.5,"g_pren":96.4,"hw_pren":499.3,"g_ridge":42.8,"hw_ridge":754.2,"g_xgbp":327.5,"hw_xgbp":683.6,"gf":2,"r_xgb":115.1,"r_pren":146.2,"r_ridge":59.7,"r_xgbp":72.7,"rf":1},{"id":"CRA_Epit_162","s":12,"Cr":17.88,"Ni":0.07,"Mo":0.0,"N":0.1,"PREN":19.48,"pH":5.0,"T":null,"Cl":0.01711,"scan":0.194,"sol":"1000 ppm NaCl, pH=5 by acetic acid","obs":49.9,"g_xgb":454.3,"hw_xgb":668.5,"g_pren":120.5,"hw_pren":499.3,"g_ridge":70.9,"hw_ridge":754.2,"g_xgbp":435.6,"hw_xgbp":683.6,"gf":2,"r_xgb":154.7,"r_pren":176.6,"r_ridge":88.8,"r_xgbp":159.2,"rf":2},{"id":"CRA_Epit_163","s":12,"Cr":17.88,"Ni":0.07,"Mo":0.0,"N":0.18,"PREN":20.76,"pH":5.0,"T":null,"Cl":0.01711,"scan":0.194,"sol":"1000 ppm NaCl, pH=5 by acetic acid","obs":107.7,"g_xgb":592.5,"hw_xgb":668.5,"g_pren":149.9,"hw_pren":499.3,"g_ridge":103.9,"hw_ridge":754.2,"g_xgbp":539.6,"hw_xgbp":683.6,"gf":2,"r_xgb":270.1,"r_pren":175.8,"r_ridge":119.7,"r_xgbp":279.4,"rf":3},{"id":"CRA_Epit_164","s":12,"Cr":17.88,"Ni":0.08,"Mo":0.0,"N":0.33,"PREN":23.16,"pH":5.0,"T":null,"Cl":0.01711,"scan":0.194,"sol":"1000 ppm NaCl, pH=5 by acetic acid","obs":265.8,"g_xgb":607.8,"hw_xgb":668.5,"g_pren":205.0,"hw_pren":499.3,"g_ridge":165.7,"hw_ridge":754.2,"g_xgbp":547.2,"hw_xgbp":683.6,"gf":2,"r_xgb":307.2,"r_pren":254.4,"r_ridge":205.3,"r_xgbp":339.6,"rf":2},{"id":"CRA_Epit_165","s":12,"Cr":18.1,"Ni":0.08,"Mo":0.0,"N":0.4,"PREN":24.5,"pH":5.0,"T":null,"Cl":0.01711,"scan":0.194,"sol":"1000 ppm NaCl, pH=5 by acetic acid","obs":306.4,"g_xgb":604.6,"hw_xgb":668.5,"g_pren":235.8,"hw_pren":499.3,"g_ridge":196.5,"hw_ridge":754.2,"g_xgbp":548.0,"hw_xgbp":683.6,"gf":2,"r_xgb":338.9,"r_pren":259.1,"r_ridge":179.6,"r_xgbp":338.2,"rf":0},{"id":"CRA_Epit_166","s":12,"Cr":17.83,"Ni":0.08,"Mo":0.0,"N":0.52,"PREN":26.15,"pH":5.0,"T":null,"Cl":0.01711,"scan":0.194,"sol":"1000 ppm NaCl, pH=5 by acetic acid","obs":334.9,"g_xgb":616.5,"hw_xgb":668.5,"g_pren":273.7,"hw_pren":499.3,"g_ridge":243.4,"hw_ridge":754.2,"g_xgbp":547.2,"hw_xgbp":683.6,"gf":2,"r_xgb":311.2,"r_pren":290.6,"r_ridge":267.0,"r_xgbp":299.7,"rf":3},{"id":"CRA_Epit_167","s":12,"Cr":18.25,"Ni":0.07,"Mo":0.0,"N":0.69,"PREN":29.29,"pH":5.0,"T":null,"Cl":0.01711,"scan":0.194,"sol":"1000 ppm NaCl, pH=5 by acetic acid","obs":398.9,"g_xgb":634.7,"hw_xgb":668.5,"g_pren":345.7,"hw_pren":499.3,"g_ridge":317.3,"hw_ridge":754.2,"g_xgbp":573.3,"hw_xgbp":683.6,"gf":2,"r_xgb":338.2,"r_pren":357.4,"r_ridge":346.9,"r_xgbp":339.2,"rf":3},{"id":"CRA_Epit_142","s":13,"Cr":20.8,"Ni":11.7,"Mo":0.22,"N":0.025,"PREN":21.93,"pH":0.0,"T":27.0,"Cl":0.5,"scan":0.833,"sol":"Deaerated (nitrogen purge) 1 N H2SO4 + 0.5 M NaCl","obs":547.7,"g_xgb":149.0,"hw_xgb":668.5,"g_pren":176.7,"hw_pren":499.3,"g_ridge":295.7,"hw_ridge":754.2,"g_xgbp":182.0,"hw_xgbp":683.6,"gf":2,"r_xgb":427.6,"r_pren":228.4,"r_ridge":418.0,"r_xgbp":431.1,"rf":2},{"id":"CRA_Epit_143","s":13,"Cr":20.9,"Ni":10.5,"Mo":0.22,"N":0.054,"PREN":22.49,"pH":0.0,"T":27.0,"Cl":0.5,"scan":0.833,"sol":"Deaerated (nitrogen purge) 1 N H2SO4 + 0.5 M NaCl","obs":563.0,"g_xgb":153.0,"hw_xgb":668.5,"g_pren":189.6,"hw_pren":499.3,"g_ridge":307.1,"hw_ridge":754.2,"g_xgbp":192.7,"hw_xgbp":683.6,"gf":2,"r_xgb":462.5,"r_pren":239.1,"r_ridge":404.8,"r_xgbp":469.5,"rf":4},{"id":"CRA_Epit_144","s":13,"Cr":20.8,"Ni":9.2,"Mo":0.23,"N":0.082,"PREN":22.87,"pH":0.0,"T":27.0,"Cl":0.5,"scan":0.833,"sol":"Deaerated (nitrogen purge) 1 N H2SO4 + 0.5 M NaCl","obs":625.0,"g_xgb":235.7,"hw_xgb":668.5,"g_pren":198.4,"hw_pren":499.3,"g_ridge":317.0,"hw_ridge":754.2,"g_xgbp":258.6,"hw_xgbp":683.6,"gf":2,"r_xgb":559.3,"r_pren":220.8,"r_ridge":359.6,"r_xgbp":531.2,"rf":3},{"id":"CRA_Epit_145","s":13,"Cr":21.0,"Ni":8.0,"Mo":0.23,"N":0.098,"PREN":23.33,"pH":0.0,"T":27.0,"Cl":0.5,"scan":0.833,"sol":"Deaerated (nitrogen purge) 1 N H2SO4 + 0.5 M NaCl","obs":682.6,"g_xgb":235.7,"hw_xgb":668.5,"g_pren":208.9,"hw_pren":499.3,"g_ridge":323.9,"hw_ridge":754.2,"g_xgbp":251.8,"hw_xgbp":683.6,"gf":2,"r_xgb":502.4,"r_pren":233.3,"r_ridge":392.9,"r_xgbp":506.3,"rf":0},{"id":"CRA_Epit_392","s":14,"Cr":17.67,"Ni":13.57,"Mo":1.99,"N":0.03,"PREN":24.72,"pH":1.0,"T":24.0,"Cl":0.1,"scan":0.167,"sol":"deaerated  0.1N HCl","obs":390.0,"g_xgb":210.2,"hw_xgb":659.3,"g_pren":246.9,"hw_pren":532.5,"g_ridge":509.1,"hw_ridge":635.5,"g_xgbp":307.8,"hw_xgbp":682.7,"gf":3,"r_xgb":243.7,"r_pren":283.0,"r_ridge":490.1,"r_xgbp":285.3,"rf":4},{"id":"CRA_Epit_400","s":14,"Cr":17.6,"Ni":13.6,"Mo":2.93,"N":0.03,"PREN":27.75,"pH":7.0,"T":24.0,"Cl":1.0,"scan":0.556,"sol":"deaerated 1M NaCl","obs":430.0,"g_xgb":340.9,"hw_xgb":659.3,"g_pren":304.9,"hw_pren":532.5,"g_ridge":243.3,"hw_ridge":635.5,"g_xgbp":315.0,"hw_xgbp":682.7,"gf":3,"r_xgb":367.4,"r_pren":332.9,"r_ridge":309.3,"r_xgbp":344.5,"rf":1},{"id":"CRA_Epit_401","s":14,"Cr":17.6,"Ni":13.6,"Mo":2.93,"N":0.03,"PREN":27.75,"pH":7.0,"T":24.0,"Cl":1.0,"scan":0.167,"sol":"deaerated 1M NaCl","obs":470.0,"g_xgb":407.5,"hw_xgb":659.3,"g_pren":304.9,"hw_pren":532.5,"g_ridge":272.1,"hw_ridge":635.5,"g_xgbp":422.9,"hw_xgbp":682.7,"gf":3,"r_xgb":542.4,"r_pren":332.9,"r_ridge":340.9,"r_xgbp":525.2,"rf":1},{"id":"CRA_Epit_403","s":14,"Cr":17.6,"Ni":13.6,"Mo":2.93,"N":0.03,"PREN":27.75,"pH":7.0,"T":24.0,"Cl":1.0,"scan":0.017,"sol":"deaerated 1M NaCl","obs":655.0,"g_xgb":407.5,"hw_xgb":659.3,"g_pren":304.9,"hw_pren":532.5,"g_ridge":283.3,"hw_ridge":635.5,"g_xgbp":422.9,"hw_xgbp":682.7,"gf":3,"r_xgb":469.5,"r_pren":342.6,"r_ridge":328.9,"r_xgbp":464.7,"rf":4},{"id":"CRA_Epit_468","s":15,"Cr":17.0,"Ni":8.3,"Mo":0.19,"N":0.047,"PREN":18.38,"pH":7.0,"T":70.0,"Cl":0.6,"scan":0.167,"sol":"0.6M NaCl","obs":63.0,"g_xgb":304.5,"hw_xgb":529.3,"g_pren":166.9,"hw_pren":401.0,"g_ridge":46.3,"hw_ridge":559.2,"g_xgbp":313.6,"hw_xgbp":549.3,"gf":4,"r_xgb":238.2,"r_pren":145.2,"r_ridge":53.9,"r_xgbp":260.4,"rf":1},{"id":"CRA_Epit_469","s":15,"Cr":17.2,"Ni":10.5,"Mo":2.0,"N":0.049,"PREN":24.58,"pH":7.0,"T":70.0,"Cl":0.6,"scan":0.167,"sol":"0.6M NaCl","obs":168.0,"g_xgb":319.2,"hw_xgb":529.3,"g_pren":285.7,"hw_pren":401.0,"g_ridge":181.2,"hw_ridge":559.2,"g_xgbp":350.7,"hw_xgbp":549.3,"gf":4,"r_xgb":237.8,"r_pren":261.0,"r_ridge":283.2,"r_xgbp":254.2,"rf":0},{"id":"CRA_Epit_470","s":15,"Cr":20.0,"Ni":25.0,"Mo":4.5,"N":0.0,"PREN":34.85,"pH":7.0,"T":70.0,"Cl":0.6,"scan":0.167,"sol":"0.6M NaCl","obs":620.0,"g_xgb":371.2,"hw_xgb":529.3,"g_pren":482.3,"hw_pren":401.0,"g_ridge":439.1,"hw_ridge":559.2,"g_xgbp":465.8,"hw_xgbp":549.3,"gf":4,"r_xgb":592.7,"r_pren":475.2,"r_ridge":491.9,"r_xgbp":570.4,"rf":1},{"id":"CRA_Epit_471","s":15,"Cr":20.0,"Ni":18.0,"Mo":6.1,"N":0.21,"PREN":43.49,"pH":7.0,"T":70.0,"Cl":0.6,"scan":0.167,"sol":"0.6M NaCl","obs":1028.0,"g_xgb":702.6,"hw_xgb":529.3,"g_pren":647.8,"hw_pren":401.0,"g_ridge":622.0,"hw_ridge":559.2,"g_xgbp":699.9,"hw_xgbp":549.3,"gf":4,"r_xgb":717.1,"r_pren":652.5,"r_ridge":648.2,"r_xgbp":724.0,"rf":4},{"id":"CRA_Epit_66","s":16,"Cr":18.92,"Ni":8.51,"Mo":0.35,"N":0.036,"PREN":20.65,"pH":-0.3,"T":25.0,"Cl":0.5,"scan":null,"sol":"1M H2SO4 + 0.5M NaCl, H2 deaerated","obs":265.5,"g_xgb":456.4,"hw_xgb":529.3,"g_pren":210.4,"hw_pren":401.0,"g_ridge":487.6,"hw_ridge":559.2,"g_xgbp":429.6,"hw_xgbp":549.3,"gf":4,"r_xgb":500.4,"r_pren":174.4,"r_ridge":316.2,"r_xgbp":480.3,"rf":0},{"id":"CRA_Epit_67","s":16,"Cr":18.87,"Ni":8.59,"Mo":0.36,"N":0.11,"PREN":21.82,"pH":-0.3,"T":25.0,"Cl":0.5,"scan":null,"sol":"1M H2SO4 + 0.5M NaCl, H2 deaerated","obs":328.5,"g_xgb":550.5,"hw_xgb":529.3,"g_pren":232.7,"hw_pren":401.0,"g_ridge":524.6,"hw_ridge":559.2,"g_xgbp":518.6,"hw_xgbp":549.3,"gf":4,"r_xgb":546.9,"r_pren":200.1,"r_ridge":346.0,"r_xgbp":532.2,"rf":0},{"id":"CRA_Epit_68","s":16,"Cr":18.8,"Ni":8.63,"Mo":0.38,"N":0.16,"PREN":22.61,"pH":-0.3,"T":25.0,"Cl":0.5,"scan":null,"sol":"1M H2SO4 + 0.5M NaCl, H2 deaerated","obs":532.3,"g_xgb":564.1,"hw_xgb":529.3,"g_pren":248.0,"hw_pren":401.0,"g_ridge":549.7,"hw_ridge":559.2,"g_xgbp":561.9,"hw_xgbp":549.3,"gf":4,"r_xgb":485.7,"r_pren":215.3,"r_ridge":406.0,"r_xgbp":478.8,"rf":3},{"id":"CRA_Epit_151","s":17,"Cr":17.4,"Ni":13.2,"Mo":2.57,"N":0.16,"PREN":28.44,"pH":7.0,"T":null,"Cl":6.2,"scan":0.333,"sol":"deareated (by H2) 6.2 M NaCl","obs":350.0,"g_xgb":272.1,"hw_xgb":575.0,"g_pren":347.1,"hw_pren":420.5,"g_ridge":-257.4,"hw_ridge":525.6,"g_xgbp":220.6,"hw_xgbp":587.7,"gf":1,"r_xgb":580.0,"r_pren":345.9,"r_ridge":-239.4,"r_xgbp":517.1,"rf":0},{"id":"CRA_Epit_150","s":17,"Cr":17.4,"Ni":13.2,"Mo":2.57,"N":0.16,"PREN":28.44,"pH":7.0,"T":null,"Cl":4.0,"scan":0.333,"sol":"deareated (by H2) 4 M NaCl","obs":500.0,"g_xgb":272.1,"hw_xgb":575.0,"g_pren":347.1,"hw_pren":420.5,"g_ridge":-76.8,"hw_ridge":525.6,"g_xgbp":220.6,"hw_xgbp":587.7,"gf":1,"r_xgb":580.0,"r_pren":345.9,"r_ridge":-74.3,"r_xgbp":517.1,"rf":0},{"id":"CRA_Epit_149","s":17,"Cr":17.4,"Ni":13.2,"Mo":2.57,"N":0.16,"PREN":28.44,"pH":7.0,"T":null,"Cl":3.0,"scan":0.333,"sol":"deareated (by H2) 3 M NaCl","obs":720.0,"g_xgb":272.1,"hw_xgb":575.0,"g_pren":347.1,"hw_pren":420.5,"g_ridge":5.3,"hw_ridge":525.6,"g_xgbp":220.6,"hw_xgbp":587.7,"gf":1,"r_xgb":473.6,"r_pren":356.3,"r_ridge":161.4,"r_xgbp":440.0,"rf":4},{"id":"CRA_Epit_308","s":18,"Cr":25.3,"Ni":5.23,"Mo":2.44,"N":0.05,"PREN":34.15,"pH":null,"T":30.0,"Cl":0.53,"scan":null,"sol":"3% NaCl","obs":160.0,"g_xgb":500.1,"hw_xgb":575.0,"g_pren":478.5,"hw_pren":420.5,"g_ridge":558.5,"hw_ridge":525.6,"g_xgbp":505.3,"hw_xgbp":587.7,"gf":1,"r_xgb":769.4,"r_pren":486.9,"r_ridge":588.9,"r_xgbp":789.2,"rf":2},{"id":"CRA_Epit_307","s":18,"Cr":25.1,"Ni":5.0,"Mo":2.46,"N":0.16,"PREN":35.78,"pH":null,"T":30.0,"Cl":0.53,"scan":null,"sol":"3% NaCl","obs":860.0,"g_xgb":586.4,"hw_xgb":575.0,"g_pren":515.9,"hw_pren":420.5,"g_ridge":599.9,"hw_ridge":525.6,"g_xgbp":568.5,"hw_xgbp":587.7,"gf":1,"r_xgb":458.8,"r_pren":507.5,"r_ridge":545.0,"r_xgbp":541.5,"rf":0},{"id":"CRA_Epit_567","s":19,"Cr":17.0,"Ni":8.1,"Mo":0.17,"N":0.05,"PREN":18.36,"pH":null,"T":25.0,"Cl":0.6,"scan":null,"sol":"0.1M Na2SO4 + 0.6M NaCl","obs":379.0,"g_xgb":135.5,"hw_xgb":668.5,"g_pren":94.9,"hw_pren":499.3,"g_ridge":247.5,"hw_ridge":754.2,"g_xgbp":94.5,"hw_xgbp":683.6,"gf":2,"r_xgb":250.4,"r_pren":157.9,"r_ridge":206.3,"r_xgbp":263.8,"rf":4},{"id":"CRA_Epit_566","s":19,"Cr":17.0,"Ni":8.1,"Mo":0.17,"N":0.05,"PREN":18.36,"pH":null,"T":25.0,"Cl":0.6,"scan":null,"sol":"0.1M Na2SO4 + 0.6M NaCl","obs":449.0,"g_xgb":135.5,"hw_xgb":668.5,"g_pren":94.9,"hw_pren":499.3,"g_ridge":247.5,"hw_ridge":754.2,"g_xgbp":94.5,"hw_xgbp":683.6,"gf":2,"r_xgb":251.6,"r_pren":144.8,"r_ridge":196.8,"r_xgbp":270.6,"rf":1},{"id":"CRA_Epit_209","s":20,"Cr":19.2,"Ni":9.0,"Mo":0.0,"N":0.002,"PREN":19.23,"pH":5.4,"T":25.0,"Cl":0.3,"scan":1.0,"sol":"deaerated 0.3M NaCl (pH 5.4)","obs":-50.0,"g_xgb":271.4,"hw_xgb":659.3,"g_pren":142.0,"hw_pren":532.5,"g_ridge":60.7,"hw_ridge":635.5,"g_xgbp":297.5,"hw_xgbp":682.7,"gf":3,"r_xgb":433.9,"r_pren":143.2,"r_ridge":175.8,"r_xgbp":450.8,"rf":0},{"id":"CRA_Epit_210","s":20,"Cr":19.2,"Ni":9.0,"Mo":0.0,"N":0.002,"PREN":19.23,"pH":9.0,"T":25.0,"Cl":0.3,"scan":1.0,"sol":"deaerated 0.3M NaCl (pH 9.0)","obs":525.0,"g_xgb":84.9,"hw_xgb":659.3,"g_pren":142.0,"hw_pren":532.5,"g_ridge":-98.9,"hw_ridge":635.5,"g_xgbp":62.5,"hw_xgbp":682.7,"gf":3,"r_xgb":-19.5,"r_pren":162.3,"r_ridge":-22.0,"r_xgbp":6.2,"rf":1},{"id":"CRA_Epit_152","s":21,"Cr":20.12,"Ni":20.18,"Mo":0.01,"N":0.011,"PREN":20.33,"pH":1.0,"T":22.0,"Cl":0.5,"scan":1.0,"sol":"0.1 M HCl + 0.4 M NaCl","obs":239.0,"g_xgb":249.1,"hw_xgb":568.9,"g_pren":252.0,"hw_pren":437.9,"g_ridge":470.1,"hw_ridge":557.0,"g_xgbp":266.7,"hw_xgbp":554.6,"gf":0,"r_xgb":148.7,"r_pren":166.6,"r_ridge":314.2,"r_xgbp":156.9,"rf":3},{"id":"CRA_Epit_207","s":22,"Cr":24.0,"Ni":0.0,"Mo":0.0,"N":0.0,"PREN":24.0,"pH":0.7,"T":65.0,"Cl":0.12,"scan":null,"sol":"Deaerated 0.1 M H2SO4 + 0.4M Na2SO4 + 0.12 M NaCl","obs":487.5,"g_xgb":215.4,"hw_xgb":575.0,"g_pren":244.9,"hw_pren":420.5,"g_ridge":472.1,"hw_ridge":525.6,"g_xgbp":122.9,"hw_xgbp":587.7,"gf":1,"r_xgb":123.6,"r_pren":248.1,"r_ridge":318.2,"r_xgbp":-15.2,"rf":0},{"id":"CRA_Epit_208","s":23,"Cr":20.12,"Ni":20.18,"Mo":0.01,"N":0.011,"PREN":20.33,"pH":1.0,"T":22.0,"Cl":0.5,"scan":1.0,"sol":"Deaerated 0.1M HCl + 0.4M NaCl","obs":549.6,"g_xgb":249.1,"hw_xgb":568.9,"g_pren":252.0,"hw_pren":437.9,"g_ridge":470.1,"hw_ridge":557.0,"g_xgbp":266.7,"hw_xgbp":554.6,"gf":0,"r_xgb":148.7,"r_pren":166.6,"r_ridge":314.2,"r_xgbp":156.9,"rf":3}]}</script>
+<script>
+(function () {
+const D = JSON.parse(document.getElementById('data').textContent);
+const rows = D.rows, refs = D.refs;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const $ = (id) => document.getElementById(id);
+const MODEL_NAMES = { xgb: 'XGBoost', pren: 'PREN line' };
+let state;
+
+const pred = (r, scheme, model) => r[(scheme === 'random' ? 'r_' : 'g_') + model];
+const foldOf = (r, scheme) => (scheme === 'random' ? r.rf : r.gf);
+function mae(scheme, model) {
+  return rows.reduce((a, r) => a + Math.abs(r.obs - pred(r, scheme, model)), 0) / rows.length;
+}
+function r2(scheme, model) {
+  const m = rows.reduce((a, r) => a + r.obs, 0) / rows.length;
+  let ss = 0, st = 0;
+  rows.forEach((r) => { ss += (r.obs - pred(r, scheme, model)) ** 2; st += (r.obs - m) ** 2; });
+  return 1 - ss / st;
+}
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, attrs) {
+  const t = el('text', Object.assign({ x, y }, attrs || {}), parent);
+  t.textContent = s;
+  return t;
+}
+function fmt(v, d) { return v == null ? '–' : (+v).toFixed(d); }
+function shortRef(i) { const s = refs[i].ref; return s.length > 70 ? s.slice(0, 68) + '…' : s; }
+
+/* ---------- number animation ---------- */
+const current = {};
+function animateNumber(id, to, decimals) {
+  const node = $(id), from = current[id] ?? to;
+  current[id] = to;
+  if (reduce || from === to) { node.textContent = to.toFixed(decimals); return; }
+  const t0 = performance.now(), dur = 800;
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / dur), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+    node.textContent = (from + (to - from) * e).toFixed(decimals);
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ---------- tab 1: split strip ---------- */
+const papers = [];
+rows.forEach((r, i) => { (papers[r.s] = papers[r.s] || []).push(i); });
+const cells = [];
+const paperEls = [];
+function buildStrip() {
+  const strip = $('strip');
+  papers.forEach((idx, s) => {
+    const p = document.createElement('div');
+    p.className = 'paper';
+    p.style.setProperty('--cols', Math.min(idx.length, 6));
+    p.title = `Paper ${s + 1}: ${refs[s].ref} (${idx.length} measurements)`;
+    idx.forEach((i) => { const c = document.createElement('div'); c.className = 'cell'; p.appendChild(c); cells[i] = c; });
+    strip.appendChild(p);
+    paperEls[s] = p;
+  });
+  const fold = $('fold');
+  for (let k = 0; k < 5; k++) {
+    const b = document.createElement('button');
+    b.dataset.v = k; b.textContent = k + 1;
+    fold.appendChild(b);
+  }
+}
+function renderStrip() {
+  const sc = state.scheme, touched = new Set();
+  rows.forEach((r, i) => {
+    const out = foldOf(r, sc) === state.fold;
+    cells[i].className = 'cell' + (out ? ' out ' + sc : '');
+    if (out) touched.add(r.s);
+  });
+  paperEls.forEach((p, s) => p.classList.toggle('held', sc === 'unseen' && touched.has(s)));
+  $('fold-label').textContent = state.fold + 1;
+  $('legend-out').style.background = sc === 'random' ? 'var(--random)' : 'var(--unseen)';
+  const v = $('verdict');
+  v.className = 'verdict' + (sc === 'unseen' ? ' unseen' : '');
+  v.textContent = sc === 'random'
+    ? `Held-out measurements come from ${touched.size} of ${papers.length} papers. The model already trained on other measurements from those same papers.`
+    : `Held-out measurements come from ${touched.size} papers. The model never saw a single measurement from them.`;
+  document.querySelectorAll('#fold button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === state.fold));
+}
+
+/* ---------- tab 1: parity plot ---------- */
+const P = { W: 460, H: 400, l: 58, r: 14, t: 12, b: 48 };
+let lo, hi, sx, sy, dots = [];
+function buildParity() {
+  const svg = $('parity');
+  let mn = Infinity, mx = -Infinity;
+  rows.forEach((r) => ['obs', 'r_xgb', 'g_xgb', 'r_pren', 'g_pren'].forEach((k) => { mn = Math.min(mn, r[k]); mx = Math.max(mx, r[k]); }));
+  lo = Math.floor(mn / 400) * 400; hi = Math.ceil(mx / 400) * 400;
+  sx = (v) => P.l + (v - lo) / (hi - lo) * (P.W - P.l - P.r);
+  sy = (v) => P.H - P.b - (v - lo) / (hi - lo) * (P.H - P.t - P.b);
+  for (let v = lo; v <= hi; v += 400) {
+    el('line', { class: 'gridline', x1: sx(v), x2: sx(v), y1: P.t, y2: P.H - P.b }, svg);
+    el('line', { class: 'gridline', y1: sy(v), y2: sy(v), x1: P.l, x2: P.W - P.r }, svg);
+    txt(svg, sx(v), P.H - P.b + 16, v, { 'text-anchor': 'middle' });
+    txt(svg, P.l - 8, sy(v) + 4, v, { 'text-anchor': 'end' });
+  }
+  el('line', { class: 'diag', x1: sx(lo), y1: sy(lo), x2: sx(hi), y2: sy(hi) }, svg);
+  txt(svg, (P.l + P.W - P.r) / 2, P.H - 8, 'Measured Epit (mV vs SCE)', { class: 'axis-title', 'text-anchor': 'middle' });
+  txt(svg, 14, (P.t + P.H - P.b) / 2, 'Predicted Epit (mV)', { class: 'axis-title', 'text-anchor': 'middle', transform: `rotate(-90 14 ${(P.t + P.H - P.b) / 2})` });
+  rows.forEach((r, i) => {
+    const c = el('circle', { class: 'pt', r: 4.2, cx: 0, cy: 0 }, svg);
+    c.dataset.i = i;
+    c.style.transitionDelay = reduce ? '0ms' : (i % 30) * 10 + 'ms';
+    dots.push(c);
+  });
+  svg.addEventListener('pointerover', (e) => {
+    const i = e.target.dataset && e.target.dataset.i;
+    if (i == null) return;
+    const r = rows[+i];
+    const tip = $('tip');
+    tip.innerHTML = `<strong>Paper ${r.s + 1}</strong> · ${shortRef(r.s)}<br>Measured ${fmt(r.obs, 0)} mV · Predicted ${fmt(pred(r, state.scheme, state.model), 0)} mV<br>PREN ${fmt(r.PREN, 1)} · [Cl⁻] ${r.Cl} M`;
+    tip.hidden = false;
+  });
+  svg.addEventListener('pointermove', (e) => {
+    const tip = $('tip');
+    if (tip.hidden) return;
+    const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+  });
+  svg.addEventListener('pointerout', (e) => { if (e.target.dataset && e.target.dataset.i != null) $('tip').hidden = true; });
+}
+function renderParity() {
+  rows.forEach((r, i) => {
+    const c = dots[i];
+    c.setAttribute('class', 'pt ' + state.scheme);
+    c.style.transform = `translate(${sx(r.obs)}px, ${sy(pred(r, state.scheme, state.model))}px)`;
+  });
+  animateNumber('m-mae', mae(state.scheme, state.model), 0);
+  animateNumber('m-r2', r2(state.scheme, state.model), 2);
+  const d = $('m-delta');
+  if (state.scheme === 'random') { d.textContent = 'baseline'; d.style.color = 'var(--muted)'; }
+  else {
+    const pct = 100 * (mae('unseen', state.model) / mae('random', state.model) - 1);
+    d.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(0)}% error`;
+    d.style.color = 'var(--unseen)';
+  }
+}
+
+/* ---------- tab 1: gap chart ---------- */
+const GAP_MODELS = [['xgb', 'XGBoost'], ['xgbp', 'XGBoost + physics'], ['ridge', 'Ridge, all features'], ['pren', 'PREN line']];
+function renderGap() {
+  const svg = $('gap');
+  svg.innerHTML = '';
+  const vals = GAP_MODELS.map(([k, n]) => ({ k, n, a: mae('random', k), b: mae('unseen', k) }));
+  const all = vals.flatMap((v) => [v.a, v.b]);
+  const g0 = Math.floor(Math.min(...all) / 50) * 50 - 50, g1 = Math.ceil(Math.max(...all) / 50) * 50 + 50;
+  const L = 190, R = 660, x = (v) => L + (v - g0) / (g1 - g0) * (R - L);
+  const y0 = 52, dy = 40, axisY = y0 + dy * (vals.length - 1) + 24;
+  el('circle', { cx: L, cy: 14, r: 6, fill: 'var(--random)' }, svg);
+  txt(svg, L + 12, 18, 'Random rows held out', { style: 'fill:var(--ink-2);font-family:var(--font-body);font-size:12px' });
+  el('circle', { cx: L + 180, cy: 14, r: 6, fill: 'var(--unseen)' }, svg);
+  txt(svg, L + 192, 18, 'Whole papers held out', { style: 'fill:var(--ink-2);font-family:var(--font-body);font-size:12px' });
+  for (let v = g0; v <= g1; v += 50) {
+    el('line', { class: 'gridline', x1: x(v), x2: x(v), y1: y0 - 16, y2: axisY }, svg);
+    txt(svg, x(v), axisY + 16, v, { 'text-anchor': 'middle' });
+  }
+  txt(svg, R, axisY + 16, '', {});
+  vals.forEach((v, i) => {
+    const y = y0 + i * dy, on = v.k === state.model;
+    txt(svg, 0, y + 4, v.n, { style: `fill:var(${on ? '--ink' : '--ink-2'});font-family:var(--font-body);font-size:13px;font-weight:${on ? 700 : 400}` });
+    el('line', { x1: x(v.a), x2: x(v.b), y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+    el('circle', { cx: x(v.a), cy: y, r: 6.5, fill: 'var(--random)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
+    el('circle', { cx: x(v.b), cy: y, r: 6.5, fill: 'var(--unseen)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
+    const left = Math.min(v.a, v.b), right = Math.max(v.a, v.b);
+    txt(svg, x(left) - 12, y + 4, Math.round(left), { 'text-anchor': 'end' });
+    const pct = 100 * (v.b / v.a - 1);
+    txt(svg, x(right) + 12, y + 4, `${Math.round(right)}  (${pct >= 0 ? '+' : ''}${pct.toFixed(0)}%)`, { style: 'fill:var(--ink-2)' });
+  });
+  txt(svg, (L + R) / 2, axisY + 34, 'Average error (mV)', { class: 'axis-title', 'text-anchor': 'middle' });
+  svg.setAttribute('viewBox', `0 0 680 ${axisY + 42}`);
+}
+
+function renderTest() { renderStrip(); renderParity(); renderGap();
+  document.querySelectorAll('#scheme button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === state.scheme));
+  document.querySelectorAll('#model button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === state.model));
+}
+
+/* ---------- tab 2: game ---------- */
+function shuffle(n) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function newGame() { return { order: shuffle(rows.length), pos: 0, revealed: false, guess: 280, hist: [] }; }
+const gameRow = () => rows[state.game.order[state.game.pos % rows.length]];
+function spec(k, v, unit, cls) {
+  return `<div class="spec${cls ? ' ' + cls : ''}"><span class="k">${k}</span><span class="v">${v}${unit ? ` <small>${unit}</small>` : ''}</span></div>`;
+}
+function clFmt(c) { return c >= 0.01 ? (+c).toFixed(c >= 1 ? 2 : 3) : (+c).toPrecision(2); }
+const S = { W: 680, l: 96, r: 18, lanes: { you: 38, xgb: 70, pren: 102 }, axis: 122 };
+const sxs = (v) => S.l + (Math.max(-600, Math.min(1600, v)) + 600) / 2200 * (S.W - S.l - S.r);
+function renderScale() {
+  const svg = $('scale'), g = state.game, r = gameRow();
+  svg.innerHTML = '';
+  for (let v = -600; v <= 1600; v += 400) {
+    el('line', { class: 'gridline', x1: sxs(v), x2: sxs(v), y1: 22, y2: S.axis }, svg);
+    txt(svg, sxs(v), S.axis + 16, v, { 'text-anchor': 'middle' });
+  }
+  txt(svg, S.W - S.r, S.axis + 16, '', {});
+  const lab = (y, s) => txt(svg, 0, y + 4, s, { style: 'fill:var(--ink-2);font-family:var(--font-body);font-size:13px;font-weight:600' });
+  lab(S.lanes.you, 'You'); lab(S.lanes.xgb, 'XGBoost'); lab(S.lanes.pren, 'PREN line');
+  if (g.revealed) {
+    const hw = r.hw_xgb;
+    el('rect', { x: sxs(r.g_xgb - hw), y: S.lanes.xgb - 8, width: sxs(r.g_xgb + hw) - sxs(r.g_xgb - hw), height: 16, rx: 3, fill: 'var(--unseen)', 'fill-opacity': .18 }, svg);
+    el('line', { x1: sxs(r.obs), x2: sxs(r.obs), y1: 22, y2: S.axis, stroke: 'var(--ink)', 'stroke-width': 2.5 }, svg);
+    const tx = sxs(r.obs), anchor = tx < S.l + 60 ? 'start' : tx > S.W - 80 ? 'end' : 'middle';
+    txt(svg, tx, 14, `Measured ${Math.round(r.obs)} mV`, { 'text-anchor': anchor, style: 'fill:var(--ink);font-family:var(--font-body);font-size:12px;font-weight:700' });
+    el('circle', { cx: sxs(r.g_xgb), cy: S.lanes.xgb, r: 7, fill: 'var(--unseen)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
+    const px = sxs(r.g_pren);
+    el('rect', { x: px - 6, y: S.lanes.pren - 6, width: 12, height: 12, fill: 'var(--pren)', stroke: 'var(--surface)', 'stroke-width': 2, transform: `rotate(45 ${px} ${S.lanes.pren})` }, svg);
+    valueLabel(svg, r.g_xgb, S.lanes.xgb, r.obs);
+    valueLabel(svg, r.g_pren, S.lanes.pren, r.obs);
+  } else {
+    txt(svg, (S.l + S.W) / 2, (S.lanes.xgb + S.lanes.pren) / 2 + 4, 'Model predictions appear when you lock in your guess', { 'text-anchor': 'middle', style: 'fill:var(--muted);font-family:var(--font-body);font-size:12px' });
+  }
+  el('circle', { cx: sxs(g.guess), cy: S.lanes.you, r: 7, fill: 'var(--you)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
+  if (g.revealed) valueLabel(svg, g.guess, S.lanes.you, r.obs);
+}
+function valueLabel(svg, v, y, obs) {
+  const x = sxs(v), right = v >= obs;
+  txt(svg, right ? x + 12 : x - 12, y + 4, Math.round(v), { 'text-anchor': right ? 'start' : 'end', style: 'fill:var(--ink-2)' });
+}
+function renderScore() {
+  const h = state.game.hist, n = h.length;
+  const avg = (k) => (n ? h.reduce((a, x) => a + x[k], 0) / n : null);
+  const items = [['you', 'You', 'Your guesses', 'var(--you)'], ['xgb', 'XGBoost', 'Composition + test conditions', 'var(--unseen)'], ['pren', 'PREN line', 'One straight line on PREN', 'var(--pren)']];
+  const best = n ? items.map(([k]) => avg(k)).reduce((m, v, i, a) => (v < a[m] ? i : m), 0) : -1;
+  $('score').innerHTML = items.map(([k, name, sub, color], i) =>
+    `<div class="score-row"><span class="dot" style="background:${color}"></span><span class="name">${name}${i === best ? '<span class="chip">Leading</span>' : ''}<small>${sub}</small></span><span class="err">${n ? Math.round(avg(k)) + ' mV' : '–'}<small>${n ? 'avg error, ' + n + (n === 1 ? ' round' : ' rounds') : 'no rounds yet'}</small></span></div>`).join('');
+}
+function renderGame() {
+  const g = state.game, r = gameRow();
+  $('round-count').textContent = `Round ${g.hist.length + (g.revealed ? 0 : 1)}`;
+  $('spec-comp').innerHTML = spec('Cr', fmt(r.Cr, 2)) + spec('Ni', r.Ni == null ? 'not reported' : fmt(r.Ni, 2)) + spec('Mo', fmt(r.Mo, 2)) + spec('N', fmt(r.N, 3)) + spec('PREN', fmt(r.PREN, 1), '', 'pren');
+  $('spec-env').innerHTML = spec('[Cl⁻]', clFmt(r.Cl), 'M') + spec('pH', r.pH == null ? 'not reported' : fmt(r.pH, 1)) + spec('Temp', r.T == null ? 'not reported' : fmt(r.T, 0), r.T == null ? '' : '°C') + spec('Scan rate', r.scan == null ? 'not reported' : r.scan, r.scan == null ? '' : 'mV/s');
+  $('solution').textContent = 'Solution: ' + r.sol;
+  $('guess').value = g.guess; $('guess').disabled = g.revealed;
+  $('guess-out').textContent = g.guess;
+  $('lock').disabled = g.revealed; $('next').disabled = !g.revealed;
+  if (g.revealed) {
+    const last = g.hist[g.hist.length - 1];
+    const e = { you: last.you, xgb: last.xgb, pren: last.pren };
+    let msg;
+    if (e.you <= e.xgb && e.you <= e.pren) msg = `You beat both models. You were off by ${Math.round(e.you)} mV, XGBoost by ${Math.round(e.xgb)}, PREN by ${Math.round(e.pren)}.`;
+    else if (e.you <= e.xgb || e.you <= e.pren) { const lost = e.xgb < e.pren ? 'XGBoost' : 'the PREN line', beat = e.xgb < e.pren ? 'the PREN line' : 'XGBoost'; msg = `You beat ${beat} but not ${lost}. You were off by ${Math.round(e.you)} mV, XGBoost by ${Math.round(e.xgb)}, PREN by ${Math.round(e.pren)}.`; }
+    else msg = `Both models were closer this time. You were off by ${Math.round(e.you)} mV, XGBoost by ${Math.round(e.xgb)}, PREN by ${Math.round(e.pren)}.`;
+    const inside = Math.abs(r.obs - r.g_xgb) <= r.hw_xgb;
+    $('result').textContent = msg + (inside ? ' The measured value fell inside the XGBoost 90% interval.' : ' The measured value fell outside the XGBoost 90% interval.');
+    $('source').textContent = `Paper ${r.s + 1}: ${refs[r.s].ref}${refs[r.s].doi ? ' · doi ' + refs[r.s].doi : ''}`;
+  } else { $('result').textContent = ''; $('source').textContent = 'The source paper is revealed after you lock in.'; }
+  renderScale(); renderScore();
+}
+
+/* ---------- tabs + wiring ---------- */
+function renderTabs() {
+  const test = state.tab === 'test';
+  $('tab-test').setAttribute('aria-selected', test); $('tab-game').setAttribute('aria-selected', !test);
+  $('panel-test').hidden = !test; $('panel-game').hidden = test;
+}
+function start(saved) {
+  state = Object.assign({ tab: 'test', scheme: 'random', model: 'xgb', fold: 0, game: null }, saved || {});
+  if (!state.game || !state.game.order || state.game.order.length !== rows.length) state.game = newGame();
+  buildStrip(); buildParity();
+  $('tab-test').onclick = () => { state.tab = 'test'; renderTabs(); };
+  $('tab-game').onclick = () => { state.tab = 'game'; renderTabs(); };
+  $('scheme').onclick = (e) => { const v = e.target.dataset.v; if (v) { state.scheme = v; renderTest(); } };
+  $('model').onclick = (e) => { const v = e.target.dataset.v; if (v) { state.model = v; renderTest(); } };
+  $('fold').onclick = (e) => { const v = e.target.dataset.v; if (v != null) { state.fold = +v; renderStrip(); } };
+  $('guess').oninput = (e) => { state.game.guess = +e.target.value; $('guess-out').textContent = state.game.guess; renderScale(); };
+  $('lock').onclick = () => {
+    const g = state.game, r = gameRow();
+    g.hist.push({ you: Math.abs(g.guess - r.obs), xgb: Math.abs(r.g_xgb - r.obs), pren: Math.abs(r.g_pren - r.obs) });
+    g.revealed = true; renderGame(); $('next').focus();
+  };
+  $('next').onclick = () => {
+    const g = state.game; g.pos += 1; g.revealed = false; g.guess = 280;
+    if (g.pos >= rows.length) { g.order = shuffle(rows.length); g.pos = 0; }
+    renderGame(); $('guess').focus();
+  };
+  $('reset').onclick = () => { state.game = newGame(); renderGame(); };
+  renderTabs(); renderTest(); renderGame();
+}
+start({});
+})();
+</script>
+
+</body></html>

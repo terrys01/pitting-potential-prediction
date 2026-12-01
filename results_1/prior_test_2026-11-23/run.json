@@ -1,0 +1,29 @@
+{
+  "selected_model": "PREN_linear",
+  "features": [
+    "PREN"
+  ],
+  "seed": 42,
+  "input": "CRA_database_Scientific_Data_Publication_12102020.xlsx",
+  "rows": 241,
+  "excluded_rows": 569,
+  "sources": 30,
+  "development_sources": 24,
+  "test_sources": 6,
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "xgboost": "3.4.1",
+    "openpyxl": "3.1.5"
+  },
+  "data_sha256": "d0ce5e9c4b42e0b5a20dbd5c4896791703c5f433ae19bc032674d5848d9d1438",
+  "target_reference": "SCE",
+  "note": "Selected by mean development-fold MAE; fold std is not a CI.",
+  "test_metrics": {
+    "MAE_mV": 253.27519043372286,
+    "RMSE_mV": 308.98156287340544,
+    "R2": -0.5568156668123259
+  }
+}
