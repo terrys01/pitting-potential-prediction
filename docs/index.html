@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one column page, two tabs; tab 1 = split strip + parity plot side by side, gap chart below; tab 2 = single game card + scoreboard. */
+/* Layout: one column page, two tabs; tab 1 (default) = "Beat the model": single game card + scoreboard; tab 2 = "How was it tested?": split strip + parity plot side by side, gap chart below. */
 :root {
   --bg: #edf0f2;
   --surface: #ffffff;
@@ -122,7 +122,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 }
 .note { font-size: 12px; color: var(--muted); margin: 0; max-width: 90ch; }
 
-/* tab 2 */
+/* tab 1: Beat the model */
 .game { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; }
 @media (max-width: 860px) { .game { grid-template-columns: 1fr; } }
 .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
@@ -307,7 +307,7 @@ function animateNumber(id, to, decimals) {
   })(t0);
 }
 
-/* ---------- tab 1: split strip ---------- */
+/* ---------- tab 2: split strip ---------- */
 const papers = [];
 rows.forEach((r, i) => { (papers[r.s] = papers[r.s] || []).push(i); });
 const cells = [];
@@ -348,7 +348,7 @@ function renderStrip() {
   document.querySelectorAll('#fold button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === state.fold));
 }
 
-/* ---------- tab 1: parity plot ---------- */
+/* ---------- tab 2: parity plot ---------- */
 const P = { W: 460, H: 400, l: 58, r: 14, t: 12, b: 48 };
 let lo, hi, sx, sy, dots = [];
 function buildParity() {
@@ -406,7 +406,7 @@ function renderParity() {
   }
 }
 
-/* ---------- tab 1: gap chart ---------- */
+/* ---------- tab 2: gap chart ---------- */
 const GAP_MODELS = [['xgb', 'XGBoost'], ['xgbp', 'XGBoost + physics'], ['ridge', 'Ridge, all features'], ['pren', 'PREN line']];
 function renderGap() {
   const svg = $('gap');
@@ -445,7 +445,7 @@ function renderTest() { renderStrip(); renderParity(); renderGap();
   document.querySelectorAll('#model button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === state.model));
 }
 
-/* ---------- tab 2: game ---------- */
+/* ---------- tab 1: game ---------- */
 function shuffle(n) {
   const a = Array.from({ length: n }, (_, i) => i);
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
