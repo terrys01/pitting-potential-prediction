@@ -118,10 +118,10 @@ python report/qa/qa_controlled.py results_1/final report/qa       # with vs with
 
 The interactive demo, *Epit Blind Test*, is at https://terrys01.github.io/pitting-potential-prediction/. Its source is
 `docs/index.html`, one self-contained page with its data inlined; it loads nothing except
-Google Fonts. It has two tabs:
+Google Fonts. It opens on the first of its two tabs:
 
-- **How was it tested?** Switch between random-row and whole-paper testing.
-- **Beat the model:** guess Epit for real measurements against the model.
+1. **Beat the model:** guess Epit for real measurements against the model.
+2. **How was it tested?** Switch between random-row and whole-paper testing.
 
 GitHub Pages publishes the `docs/` folder (**Settings → Pages → Deploy from a branch**,
 branch `main`, folder `/docs`), so `docs/` holds only the demo and `.nojekyll`. Everything
