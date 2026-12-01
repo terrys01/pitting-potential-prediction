@@ -167,11 +167,11 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
   </header>
 
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="true">How was it tested?</button>
-    <button class="tab" role="tab" id="tab-game" aria-controls="panel-game" aria-selected="false">Beat the model</button>
+    <button class="tab" role="tab" id="tab-game" aria-controls="panel-game" aria-selected="true">Beat the model</button>
+    <button class="tab" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false">How was it tested?</button>
   </div>
 
-  <section class="panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test">
+  <section class="panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test" hidden>
     <div class="controls">
       <div class="control"><span>Hold out for testing</span>
         <div class="seg scheme" id="scheme">
@@ -220,7 +220,7 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
     <p class="note">Data: 197 development-set measurements from 24 papers, cross-validated in 5 folds. The 20% of papers reserved as the final test set are not shown. PREN = Cr + 3.3 Mo + 16 N (wt%). R² is pooled over all held-out rows.</p>
   </section>
 
-  <section class="panel" id="panel-game" role="tabpanel" aria-labelledby="tab-game" hidden>
+  <section class="panel" id="panel-game" role="tabpanel" aria-labelledby="tab-game">
     <div class="game">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
@@ -528,7 +528,7 @@ function renderTabs() {
   $('panel-test').hidden = !test; $('panel-game').hidden = test;
 }
 function start(saved) {
-  state = Object.assign({ tab: 'test', scheme: 'random', model: 'xgb', fold: 0, game: null }, saved || {});
+  state = Object.assign({ tab: 'game', scheme: 'random', model: 'xgb', fold: 0, game: null }, saved || {});
   if (!state.game || !state.game.order || state.game.order.length !== rows.length) state.game = newGame();
   buildStrip(); buildParity();
   $('tab-test').onclick = () => { state.tab = 'test'; renderTabs(); };
