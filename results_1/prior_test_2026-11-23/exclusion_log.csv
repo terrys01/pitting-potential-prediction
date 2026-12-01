@@ -1,0 +1,570 @@
+record_id,workbook_no,reference_no,material_class,Cr_wt,Mo_wt,N_wt,solution,chloride_M,Epit_avg_raw,reason
+CRA_Epit_1,1,49,Fe Alloy,18.0,,0.0,"300 ppm NaCl, pH 7.8",0.005133496578524531,287,unreported Mo (not zero-filled)
+CRA_Epit_2,2,49,Fe Alloy,18.0,,0.0,"500 ppm NaCl, pH 7.8",0.008555827630874218,260,unreported Mo (not zero-filled)
+CRA_Epit_3,3,49,Fe Alloy,18.0,,0.0,"1000 ppm NaCl, pH 7.8",0.017111655261748435,218,unreported Mo (not zero-filled)
+CRA_Epit_4,4,49,Fe Alloy,18.0,,0.0,"5000 ppm NaCl, pH 7.8",0.08555827630874216,140,unreported Mo (not zero-filled)
+CRA_Epit_5,5,49,Fe Alloy,18.0,,,Seawater Natural,0.546,94,unreported Mo/N (not zero-filled)
+CRA_Epit_6,6,49,Fe Alloy,16.0,3.0,,"300 ppm NaCl, pH 7.8",0.005133496578524531,344,unreported N (not zero-filled)
+CRA_Epit_7,7,49,Fe Alloy,16.0,3.0,,"500 ppm NaCl, pH 7.8",0.008555827630874218,330,unreported N (not zero-filled)
+CRA_Epit_8,8,49,Fe Alloy,16.0,3.0,,"1000 ppm NaCl, pH 7.8",0.017111655261748435,284,unreported N (not zero-filled)
+CRA_Epit_9,9,49,Fe Alloy,16.0,3.0,,"5000 ppm NaCl, pH 7.8",0.08555827630874216,232,unreported N (not zero-filled)
+CRA_Epit_10,10,49,Fe Alloy,16.0,3.0,,Seawater Natural,0.546,154,unreported N (not zero-filled)
+CRA_Epit_11,11,49,Fe Alloy,18.0,3.0,,"300 ppm NaCl, pH 7.8",0.005133496578524531,720,unreported N (not zero-filled)
+CRA_Epit_12,12,49,Fe Alloy,18.0,3.0,,"500 ppm NaCl, pH 7.8",0.008555827630874218,647,unreported N (not zero-filled)
+CRA_Epit_13,13,49,Fe Alloy,18.0,3.0,,"1000 ppm NaCl, pH 7.8",0.017111655261748435,556,unreported N (not zero-filled)
+CRA_Epit_14,14,49,Fe Alloy,18.0,3.0,,"5000 ppm NaCl, pH 7.8",0.08555827630874216,275,unreported N (not zero-filled)
+CRA_Epit_15,15,49,Fe Alloy,18.0,3.0,,Seawater Natural,0.546,204,unreported N (not zero-filled)
+CRA_Epit_16,16,49,Fe Alloy,20.0,5.0,,"300 ppm NaCl, pH 7.8",0.005133496578524531,876,unreported N (not zero-filled)
+CRA_Epit_17,17,49,Fe Alloy,20.0,5.0,,"500 ppm NaCl, pH 7.8",0.008555827630874218,860,unreported N (not zero-filled)
+CRA_Epit_18,18,49,Fe Alloy,20.0,5.0,,"1000 ppm NaCl, pH 7.8",0.017111655261748435,780,unreported N (not zero-filled)
+CRA_Epit_19,19,49,Fe Alloy,20.0,5.0,,"5000 ppm NaCl, pH 7.8",0.08555827630874216,587,unreported N (not zero-filled)
+CRA_Epit_20,20,49,Fe Alloy,20.0,5.0,,Seawater Natural,0.546,427,unreported N (not zero-filled)
+CRA_Epit_21,21,49,Fe Alloy,13.0,,,"300 ppm NaCl, pH 7.8",0.005133496578524531,144,unreported Mo/N (not zero-filled)
+CRA_Epit_22,22,49,Fe Alloy,13.0,,,"500 ppm NaCl, pH 7.8",0.008555827630874218,101,unreported Mo/N (not zero-filled)
+CRA_Epit_23,23,49,Fe Alloy,13.0,,,"1000 ppm NaCl, pH 7.8",0.017111655261748435,-120,unreported Mo/N (not zero-filled)
+CRA_Epit_24,24,49,Fe Alloy,13.0,,,"5000 ppm NaCl, pH 7.8",0.08555827630874216,-43,unreported Mo/N (not zero-filled)
+CRA_Epit_25,25,49,Fe Alloy,13.0,,,Seawater Natural,0.546,-145,unreported Mo/N (not zero-filled)
+CRA_Epit_26,26,49,Fe Alloy,16.0,,,"300 ppm NaCl, pH 7.8",0.005133496578524531,221,unreported Mo/N (not zero-filled)
+CRA_Epit_27,27,49,Fe Alloy,16.0,,,"500 ppm NaCl, pH 7.8",0.008555827630874218,263,unreported Mo/N (not zero-filled)
+CRA_Epit_28,28,49,Fe Alloy,16.0,,,"1000 ppm NaCl, pH 7.8",0.017111655261748435,251,unreported Mo/N (not zero-filled)
+CRA_Epit_29,29,49,Fe Alloy,16.0,,,"5000 ppm NaCl, pH 7.8",0.08555827630874216,281,unreported Mo/N (not zero-filled)
+CRA_Epit_30,30,49,Fe Alloy,16.0,,,Seawater Natural,0.546,1516,unreported Mo/N (not zero-filled)
+CRA_Epit_46,46,49,Fe Alloy,27.0,6.5,,"300 ppm NaCl, pH 7.8",0.005133496578524531,997,Fe is not the balance element (not stainless steel)
+CRA_Epit_47,47,49,Fe Alloy,27.0,6.5,,"500 ppm NaCl, pH 7.8",0.008555827630874218,980,Fe is not the balance element (not stainless steel)
+CRA_Epit_48,48,49,Fe Alloy,27.0,6.5,,"1000 ppm NaCl, pH 7.8",0.017111655261748435,973,Fe is not the balance element (not stainless steel)
+CRA_Epit_49,49,49,Fe Alloy,27.0,6.5,,"5000 ppm NaCl, pH 7.8",0.08555827630874216,933,Fe is not the balance element (not stainless steel)
+CRA_Epit_50,50,49,Fe Alloy,27.0,6.5,,Seawater Natural,0.546,883,Fe is not the balance element (not stainless steel)
+CRA_Epit_51,51,49,Fe Alloy,19.0,2.0,,"300 ppm NaCl, pH 7.8",0.005133496578524531,912,unreported N (not zero-filled)
+CRA_Epit_52,52,49,Fe Alloy,19.0,2.0,,"500 ppm NaCl, pH 7.8",0.008555827630874218,631,unreported N (not zero-filled)
+CRA_Epit_53,53,49,Fe Alloy,19.0,2.0,,"1000 ppm NaCl, pH 7.8",0.017111655261748435,761,unreported N (not zero-filled)
+CRA_Epit_54,54,49,Fe Alloy,19.0,2.0,,"5000 ppm NaCl, pH 7.8",0.08555827630874216,830,unreported N (not zero-filled)
+CRA_Epit_55,55,49,Fe Alloy,19.0,2.0,,Seawater Natural,0.546,538,unreported N (not zero-filled)
+CRA_Epit_56,56,49,Fe Alloy,25.0,4.0,,"300 ppm NaCl, pH 7.8",0.005133496578524531,1006,unreported N (not zero-filled)
+CRA_Epit_57,57,49,Fe Alloy,25.0,4.0,,"500 ppm NaCl, pH 7.8",0.008555827630874218,1003,unreported N (not zero-filled)
+CRA_Epit_58,58,49,Fe Alloy,25.0,4.0,,"1000 ppm NaCl, pH 7.8",0.017111655261748435,942,unreported N (not zero-filled)
+CRA_Epit_59,59,49,Fe Alloy,25.0,4.0,,"5000 ppm NaCl, pH 7.8",0.08555827630874216,940,unreported N (not zero-filled)
+CRA_Epit_60,60,49,Fe Alloy,25.0,4.0,,Seawater Natural,0.546,721,unreported N (not zero-filled)
+CRA_Epit_61,61,49,Fe Alloy,22.0,3.0,,"300 ppm NaCl, pH 7.8",0.005133496578524531,885,unreported N (not zero-filled)
+CRA_Epit_62,62,49,Fe Alloy,22.0,3.0,,"500 ppm NaCl, pH 7.8",0.008555827630874218,855,unreported N (not zero-filled)
+CRA_Epit_63,63,49,Fe Alloy,22.0,3.0,,"1000 ppm NaCl, pH 7.8",0.017111655261748435,872,unreported N (not zero-filled)
+CRA_Epit_64,64,49,Fe Alloy,22.0,3.0,,"5000 ppm NaCl, pH 7.8",0.08555827630874216,851,unreported N (not zero-filled)
+CRA_Epit_65,65,49,Fe Alloy,22.0,3.0,,Seawater Natural,0.546,629,unreported N (not zero-filled)
+CRA_Epit_88,88,73,Fe Alloy,16.3,0.0,,0.1M NaCl,0.1,77.7,unreported N (not zero-filled)
+CRA_Epit_89,89,73,Fe Alloy,16.3,0.0,,0.1M NaCl,0.1,214.3,unreported N (not zero-filled)
+CRA_Epit_90,90,73,Fe Alloy,16.5,0.0,,0.1M NaCl,0.1,297.1,unreported N (not zero-filled)
+CRA_Epit_91,91,73,Fe Alloy,16.3,0.0,,0.1M HCl,0.1,58.8377723970944,unreported N (not zero-filled)
+CRA_Epit_92,92,73,Fe Alloy,16.5,0.0,,0.1M HCl,0.1,121.307506053268,unreported N (not zero-filled)
+CRA_Epit_93,93,73,Fe Alloy,16.17,0.0,,0.1M HCl,0.1,208.474576271186,unreported N (not zero-filled)
+CRA_Epit_94,94,73,Fe Alloy,16.22,0.0,,0.1M HCl,0.1,252.058111380145,unreported N (not zero-filled)
+CRA_Epit_95,95,73,Fe Alloy,16.3,0.0,,0.2M HCl,0.2,122.900763358778,unreported N (not zero-filled)
+CRA_Epit_96,96,73,Fe Alloy,16.5,0.0,,0.2M HCl,0.2,185.496183206106,unreported N (not zero-filled)
+CRA_Epit_97,97,73,Fe Alloy,16.17,0.0,,0.2M HCl,0.2,286.259541984732,unreported N (not zero-filled)
+CRA_Epit_98,98,73,Fe Alloy,16.22,0.0,,0.2M HCl,0.2,315.267175572519,unreported N (not zero-filled)
+CRA_Epit_99,99,36,Fe Alloy,16.62,0.21,,0.0007 M NaCl,0.0007,455,unreported N (not zero-filled)
+CRA_Epit_100,100,36,Fe Alloy,18.5,0.2,,0.0007 M NaCl,0.0007,505,unreported N (not zero-filled)
+CRA_Epit_101,101,36,Other,15.5,,,0.0007 M NaCl,0.0007,605,material class is Other
+CRA_Epit_102,102,36,Fe Alloy,16.62,0.21,,0.0007 M NaCl + 0.00008 M Na2S2O3,0.0007,170,unreported N (not zero-filled)
+CRA_Epit_103,103,36,Fe Alloy,18.5,0.2,,0.0007 M NaCl + 0.00008 M Na2S2O3,0.0007,245,unreported N (not zero-filled)
+CRA_Epit_104,104,36,Other,15.5,,,0.0007 M NaCl + 0.00008 M Na2S2O3,0.0007,305,material class is Other
+CRA_Epit_146,146,41,Fe Alloy,20.6,,0.17,Deaerated (nitrogen purge) 1 N H2SO4 + 0.5 M NaCl,0.5,726.74,unreported Mo (not zero-filled)
+CRA_Epit_147,147,41,Fe Alloy,20.5,,0.17,Deaerated (nitrogen purge) 1 N H2SO4 + 0.5 M NaCl,0.5,765.17,unreported Mo (not zero-filled)
+CRA_Epit_148,148,45,Fe Alloy,17.4,2.57,0.16,deareated (by H2) 1 M HCl,0.0,500,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_153,153,46,Fe Alloy,16.35,0.02,,Hydrogen-saturated 1 M NaCl,1.0,-185,unreported N (not zero-filled)
+CRA_Epit_154,154,46,Fe Alloy,16.35,0.02,,Nitrogen-saturated 1 M NaCl,1.0,-130,unreported N (not zero-filled)
+CRA_Epit_155,155,46,Fe Alloy,16.35,0.02,,Argon-saturated 1 M NaCl,1.0,-100,unreported N (not zero-filled)
+CRA_Epit_156,156,46,Fe Alloy,16.35,0.02,,Oxygen-saturated 1 M NaCl,1.0,-35,unreported N (not zero-filled)
+CRA_Epit_157,157,46,Fe Alloy,18.1,0.36,,Hydrogen-saturated 1 M NaCl,1.0,-50,unreported N (not zero-filled)
+CRA_Epit_158,158,46,Fe Alloy,18.1,0.36,,Nitrogen-saturated 1 M NaCl,1.0,-20,unreported N (not zero-filled)
+CRA_Epit_159,159,46,Fe Alloy,18.1,0.36,,Argon-saturated 1 M NaCl,1.0,50,unreported N (not zero-filled)
+CRA_Epit_160,160,46,Fe Alloy,18.1,0.36,,Oxygen-saturated 1 M NaCl,1.0,65,unreported N (not zero-filled)
+CRA_Epit_176,176,57,Fe Alloy,20.06,0.01,,1N HCl,1.0,0,unreported N (not zero-filled)
+CRA_Epit_177,177,57,Fe Alloy,19.99,1.05,,1N HCl,1.0,0,unreported N (not zero-filled)
+CRA_Epit_178,178,57,Fe Alloy,20.16,2.97,,1N HCl,1.0,850,unreported N (not zero-filled)
+CRA_Epit_179,179,57,Fe Alloy,19.96,5.06,,1N HCl,1.0,850,unreported N (not zero-filled)
+CRA_Epit_180,180,57,Other,100.0,0.0,,1N HCl,1.0,830,material class is Other
+CRA_Epit_181,181,57,Other,0.0,0.0,,1N HCl,1.0,-150,material class is Other
+CRA_Epit_182,182,57,Fe Alloy,20.0,0.0,,1N HCl,1.0,0,unreported N (not zero-filled)
+CRA_Epit_183,183,57,Fe Alloy,20.0,5.0,,1N HCl,1.0,850,unreported N (not zero-filled)
+CRA_Epit_184,184,57,Fe Alloy,15.0,0.0,,1N HCl,1.0,-100,unreported N (not zero-filled)
+CRA_Epit_185,185,57,Fe Alloy,20.0,0.0,,1N HCl,1.0,-100,unreported N (not zero-filled)
+CRA_Epit_186,186,57,Fe Alloy,23.0,0.0,,1N HCl,1.0,180,unreported N (not zero-filled)
+CRA_Epit_187,187,57,Fe Alloy,28.0,0.0,,1N HCl,1.0,910,unreported N (not zero-filled)
+CRA_Epit_188,188,57,Fe Alloy,30.0,0.0,,1N HCl,1.0,900,unreported N (not zero-filled)
+CRA_Epit_189,189,57,Fe Alloy,40.0,0.0,,1N HCl,1.0,900,unreported N (not zero-filled)
+CRA_Epit_190,190,57,Fe Alloy,60.0,0.0,,1N HCl,1.0,910,Fe is not the balance element (not stainless steel)
+CRA_Epit_191,191,57,Other,70.0,0.0,,1N HCl,1.0,850,material class is Other
+CRA_Epit_192,192,57,Fe Alloy,0.0,4.0,,1N H2SO4,0.0,1500,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_193,193,57,Fe Alloy,0.0,8.0,,1N H2SO4,0.0,1550,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_194,194,57,Fe Alloy,0.0,10.0,,1N H2SO4,0.0,1550,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_195,195,57,Fe Alloy,0.0,20.0,,1N H2SO4,0.0,1550,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_196,196,57,Fe Alloy,0.0,59.0,,1N H2SO4,0.0,1600,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_197,197,57,Fe Alloy,5.0,5.0,,1N HCl,1.0,-310,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_198,198,57,Fe Alloy,10.0,5.0,,1N HCl,1.0,250,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_199,199,57,Fe Alloy,14.0,5.0,,1N HCl,1.0,350,unreported N (not zero-filled)
+CRA_Epit_200,200,57,Fe Alloy,17.0,5.0,,1N HCl,1.0,400,unreported N (not zero-filled)
+CRA_Epit_201,201,57,Fe Alloy,20.0,5.0,,1N HCl,1.0,880,unreported N (not zero-filled)
+CRA_Epit_202,202,58,Fe Alloy,24.3,0.063,,0.1M H2SO4 + 0.4 M Na2SO4,0.0,497,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_203,203,58,Fe Alloy,24.3,10.9,,0.1M H2SO4 + 0.4 M Na2SO4,0.0,895,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_204,204,58,Fe Alloy,24.3,0.063,,0.1M H2SO4 + 0.4M Na2SO4 + 0.12M NaCl,0.12,1056,unreported N (not zero-filled)
+CRA_Epit_205,205,58,Fe Alloy,24.3,10.9,,0.1M H2SO4 + 0.4M Na2SO4 + 0.12M NaCl,0.12,856,unreported N (not zero-filled)
+CRA_Epit_206,206,59,Fe Alloy,24.0,0.0,0.0,Deaerated 0.1 M H2SO4 + 0.4M Na2SO4,0.0,884.3,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_211,211,81,Fe Alloy,17.6,0.0,,0.1N NaCl,0.1,507.012145748987,unreported N (not zero-filled)
+CRA_Epit_212,212,81,Fe Alloy,17.4,0.0,,0.1N NaCl,0.1,458.42914979756995,unreported N (not zero-filled)
+CRA_Epit_213,213,81,Fe Alloy,17.8,0.0,,0.1N NaCl,0.1,431.70850202429096,unreported N (not zero-filled)
+CRA_Epit_214,214,81,Fe Alloy,17.6,0.0,,0.1N NaCl,0.1,112.27530364372399,unreported N (not zero-filled)
+CRA_Epit_215,215,81,Fe Alloy,17.4,0.0,,0.1N NaCl,0.1,132.923076923076,unreported N (not zero-filled)
+CRA_Epit_216,216,81,Fe Alloy,17.8,0.0,,0.1N NaCl,0.1,340.61538461538396,unreported N (not zero-filled)
+CRA_Epit_217,217,81,Fe Alloy,17.6,0.0,,0.1N NaBr,0.0,297.241083264945,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_218,218,81,Fe Alloy,17.4,0.0,,0.1N NaBr,0.0,306.823811628053,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_219,219,81,Fe Alloy,17.8,0.0,,0.1N NaBr,0.0,386.78088504513494,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_220,220,81,Fe Alloy,17.6,0.0,,0.1N NaBr,0.0,212.22119815668202,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_221,221,81,Fe Alloy,17.4,0.0,,0.1N NaBr,0.0,190.56852471434797,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_222,222,81,Fe Alloy,17.8,0.0,,0.1N NaBr,0.0,189.30597815794403,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_244,244,54,Fe Alloy,18.32,6.42,0.396,Deaerated 1 N NaCI,1.0,-8,Fe is not the balance element (not stainless steel)
+CRA_Epit_294,294,33,Fe Alloy,17.0,0.0,0.157,0.5 M H2SO4,0.0,860.69,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_295,295,33,Fe Alloy,18.0,0.0,0.001,0.5 M H2SO4,0.0,860.69,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_309,309,84,Fe Alloy,18.0,0.0,,1N H2SO4 (N2 purged),1e-06,850,unreported N (not zero-filled)
+CRA_Epit_310,310,84,Fe Alloy,17.0,0.0,,1N H2SO4 (N2 purged),1e-06,600,unreported N (not zero-filled)
+CRA_Epit_311,311,84,Fe Alloy,18.0,3.0,,1N H2SO4 (N2 purged),1e-06,815,unreported N (not zero-filled)
+CRA_Epit_312,312,84,Fe Alloy,20.0,3.0,,1N H2SO4 (N2 purged),1e-06,830,unreported N (not zero-filled)
+CRA_Epit_313,313,84,Fe Alloy,18.0,0.0,,1N H2SO4 (N2 purged),1e-06,800,unreported N (not zero-filled)
+CRA_Epit_314,314,84,Fe Alloy,18.0,3.0,,1N H2SO4 (N2 purged),1e-06,870,unreported N (not zero-filled)
+CRA_Epit_315,315,84,Fe Alloy,18.0,3.0,,1N H2SO4 (N2 purged),1e-06,880,unreported N (not zero-filled)
+CRA_Epit_316,316,84,Fe Alloy,18.0,3.0,,1N H2SO4 (N2 purged),1e-06,810,unreported N (not zero-filled)
+CRA_Epit_317,317,84,Fe Alloy,18.0,0.0,,3% NaCl (N2 purged),0.53,-50,unreported N (not zero-filled)
+CRA_Epit_318,318,84,Fe Alloy,18.0,3.0,,3% NaCl (N2 purged),0.53,200,unreported N (not zero-filled)
+CRA_Epit_319,319,84,Fe Alloy,25.0,2.5,,3% NaCl (N2 purged),0.53,850,unreported N (not zero-filled)
+CRA_Epit_320,320,84,Fe Alloy,25.0,2.5,,10N H2SO4 (N2 purged),1e-06,940,unreported N (not zero-filled)
+CRA_Epit_321,321,84,Fe Alloy,25.0,2.5,,3% NaCl (N2 purged),0.53,920,unreported N (not zero-filled)
+CRA_Epit_322,322,84,Fe Alloy,25.0,2.5,,3% NaCl (N2 purged),0.53,80,unreported N (not zero-filled)
+CRA_Epit_323,323,84,Fe Alloy,25.0,2.5,,3% NaCl (N2 purged),0.53,40,unreported N (not zero-filled)
+CRA_Epit_332,332,1,Other,15.0,0.0,,0.1N NaCl,0.1,137,material class is Other
+CRA_Epit_333,333,1,Fe Alloy,15.0,0.0,,0.1N NaCl,0.1,33,unreported N (not zero-filled)
+CRA_Epit_334,334,1,Fe Alloy,15.0,0.436,,0.1N NaCl,0.1,58,unreported N (not zero-filled)
+CRA_Epit_335,335,1,Fe Alloy,15.0,0.954,,0.1N NaCl,0.1,98,unreported N (not zero-filled)
+CRA_Epit_336,336,1,Fe Alloy,15.0,1.448,,0.1N NaCl,0.1,162,unreported N (not zero-filled)
+CRA_Epit_337,337,1,Fe Alloy,15.0,1.904,,0.1N NaCl,0.1,290,unreported N (not zero-filled)
+CRA_Epit_338,338,1,Fe Alloy,15.0,2.418,,0.1N NaCl,0.1,481,unreported N (not zero-filled)
+CRA_Epit_339,339,1,Fe Alloy,15.0,0.006,,0.1N NaCl,0.1,558,unreported N (not zero-filled)
+CRA_Epit_340,340,1,Fe Alloy,15.0,0.443,,0.1N NaCl,0.1,253,unreported N (not zero-filled)
+CRA_Epit_341,341,1,Fe Alloy,15.0,0.955,,0.1N NaCl,0.1,176,unreported N (not zero-filled)
+CRA_Epit_342,342,1,Fe Alloy,15.0,1.448,,0.1N NaCl,0.1,139,unreported N (not zero-filled)
+CRA_Epit_343,343,1,Fe Alloy,15.0,1.911,,0.1N NaCl,0.1,78,unreported N (not zero-filled)
+CRA_Epit_344,344,1,Fe Alloy,15.0,0.006,,0.1N NaBr,0.0,179,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_345,345,1,Fe Alloy,15.0,0.443,,0.1N NaBr,0.0,68,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_346,346,1,Fe Alloy,15.0,0.016,,0.1N NaBr,0.0,295,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_347,347,1,Fe Alloy,15.0,0.449,,0.1N NaBr,0.0,281,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_348,348,1,Fe Alloy,15.0,1.446,,0.1N NaBr,0.0,265,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_349,349,1,Fe Alloy,15.0,2.395,,0.1N NaBr,0.0,226,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_350,350,11,Fe Alloy,16.3,0.0,,0.1N HCl,0.1,180,unreported N (not zero-filled)
+CRA_Epit_351,351,11,Fe Alloy,16.52,0.99,,0.1N HCl,0.1,190,unreported N (not zero-filled)
+CRA_Epit_354,354,11,Fe Alloy,16.68,2.99,0.0048,0.1N HCl,0.1,>800,"censored Epit ("">800"")"
+CRA_Epit_355,355,11,Fe Alloy,18.53,1.95,,0.1N HCl,0.1,310,unreported N (not zero-filled)
+CRA_Epit_356,356,11,Fe Alloy,18.53,1.95,,0.1N HCl,0.1,350,unreported N (not zero-filled)
+CRA_Epit_357,357,11,Fe Alloy,18.53,1.95,,0.1N HCl,0.1,340,unreported N (not zero-filled)
+CRA_Epit_358,358,11,Fe Alloy,18.45,1.97,0.045,0.1N HCl,0.1,>800,"censored Epit ("">800"")"
+CRA_Epit_360,360,11,Fe Alloy,18.7,1.97,,0.1N HCl,0.1,>800,"censored Epit ("">800"")"
+CRA_Epit_361,361,11,Fe Alloy,18.7,1.97,,0.1N HCl,0.1,620,unreported N (not zero-filled)
+CRA_Epit_362,362,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,400,unreported N (not zero-filled)
+CRA_Epit_363,363,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,279,unreported N (not zero-filled)
+CRA_Epit_364,364,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,395,unreported N (not zero-filled)
+CRA_Epit_365,365,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,535,unreported N (not zero-filled)
+CRA_Epit_366,366,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,617,unreported N (not zero-filled)
+CRA_Epit_367,367,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,418,unreported N (not zero-filled)
+CRA_Epit_368,368,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,446,unreported N (not zero-filled)
+CRA_Epit_369,369,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,407,unreported N (not zero-filled)
+CRA_Epit_370,370,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,475,unreported N (not zero-filled)
+CRA_Epit_371,371,12,Fe Alloy,17.93,1.47,,0.1N NaCl,0.1,405,unreported N (not zero-filled)
+CRA_Epit_372,372,12,Fe Alloy,17.93,2.75,,0.1N NaCl,0.1,457,unreported N (not zero-filled)
+CRA_Epit_373,373,12,Fe Alloy,17.93,5.0,,0.1N NaCl,0.1,956,unreported N (not zero-filled)
+CRA_Epit_374,374,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,329,unreported N (not zero-filled)
+CRA_Epit_375,375,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,393,unreported N (not zero-filled)
+CRA_Epit_376,376,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,446,unreported N (not zero-filled)
+CRA_Epit_377,377,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,386,unreported N (not zero-filled)
+CRA_Epit_378,378,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,376,unreported N (not zero-filled)
+CRA_Epit_379,379,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,375,unreported N (not zero-filled)
+CRA_Epit_380,380,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,373,unreported N (not zero-filled)
+CRA_Epit_381,381,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,326,unreported N (not zero-filled)
+CRA_Epit_382,382,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,355,unreported N (not zero-filled)
+CRA_Epit_383,383,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,>1256,"censored Epit ("">1256"")"
+CRA_Epit_384,384,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,415,unreported N (not zero-filled)
+CRA_Epit_385,385,12,Fe Alloy,17.93,5.0,,0.1N NaCl,0.1,566,unreported N (not zero-filled)
+CRA_Epit_386,386,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,500,unreported N (not zero-filled)
+CRA_Epit_387,387,12,Fe Alloy,17.93,0.0,,0.1N NaCl,0.1,415,unreported N (not zero-filled)
+CRA_Epit_388,388,2,Other,19.97,0.025,0.04,deaerated  0.1N HCl,0.1,640,material class is Other
+CRA_Epit_389,389,2,Fe Alloy,,0.97,,deaerated  0.1N HCl,0.1,>800,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_390,390,2,Fe Alloy,,3.03,,deaerated  0.1N HCl,0.1,>800,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_391,391,2,Other,20.01,4.85,0.039,deaerated  0.1N HCl,0.1,>800,material class is Other
+CRA_Epit_393,393,2,Fe Alloy,,2.45,,deaerated  0.1N HCl,0.1,>800,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_394,394,2,Fe Alloy,,2.93,,deaerated  0.1N HCl,0.1,>800,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_395,395,2,Fe Alloy,,3.37,,deaerated  0.1N HCl,0.1,>800,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_396,396,2,Fe Alloy,17.6,3.89,0.033,deaerated  0.1N HCl,0.1,>800,"censored Epit ("">800"")"
+CRA_Epit_397,397,2,Fe Alloy,17.86,0.067,0.01,deaerated  0.1N HCl,0.1,>800,"censored Epit ("">800"")"
+CRA_Epit_398,398,2,Fe Alloy,18.01,2.48,0.012,deaerated  0.1N HCl,0.1,>800,"censored Epit ("">800"")"
+CRA_Epit_399,399,2,Fe Alloy,18.07,4.99,0.012,deaerated  0.1N HCl,0.1,>800,"censored Epit ("">800"")"
+CRA_Epit_402,402,2,Fe Alloy,17.6,2.93,0.03,deaerated 1M NaCl,1.0,,Epit average missing (only max/min range reported)
+CRA_Epit_404,404,3,Fe Alloy,22.53,1.02,,deaerated synthetic sea water,0.546,152,unreported N (not zero-filled)
+CRA_Epit_405,405,3,Fe Alloy,20.73,1.03,,deaerated synthetic sea water,0.546,190,unreported N (not zero-filled)
+CRA_Epit_406,406,3,Fe Alloy,22.56,0.71,,deaerated synthetic sea water,0.546,286,unreported N (not zero-filled)
+CRA_Epit_407,407,3,Fe Alloy,22.52,0.7,,deaerated synthetic sea water,0.546,140,unreported N (not zero-filled)
+CRA_Epit_408,408,3,Fe Alloy,21.51,2.03,,deaerated synthetic sea water,0.546,238,unreported N (not zero-filled)
+CRA_Epit_409,409,3,Fe Alloy,19.71,2.04,,deaerated synthetic sea water,0.546,218,unreported N (not zero-filled)
+CRA_Epit_410,410,3,Fe Alloy,21.49,1.75,,deaerated synthetic sea water,0.546,276,unreported N (not zero-filled)
+CRA_Epit_411,411,3,Fe Alloy,21.48,3.0,,deaerated synthetic sea water,0.546,256,unreported N (not zero-filled)
+CRA_Epit_412,412,3,Fe Alloy,19.7,2.64,,deaerated synthetic sea water,0.546,182,unreported N (not zero-filled)
+CRA_Epit_413,413,3,Fe Alloy,19.74,3.5,,deaerated synthetic sea water,0.546,220,unreported N (not zero-filled)
+CRA_Epit_414,414,3,Fe Alloy,19.73,4.7,,deaerated synthetic sea water,0.546,238,unreported N (not zero-filled)
+CRA_Epit_415,415,3,Fe Alloy,22.53,1.02,,deaerated synthetic sea water,0.546,142,unreported N (not zero-filled)
+CRA_Epit_416,416,3,Fe Alloy,20.73,1.03,,deaerated synthetic sea water,0.546,165,unreported N (not zero-filled)
+CRA_Epit_417,417,3,Fe Alloy,22.56,0.71,,deaerated synthetic sea water,0.546,174,unreported N (not zero-filled)
+CRA_Epit_418,418,3,Fe Alloy,22.52,0.7,,deaerated synthetic sea water,0.546,95,unreported N (not zero-filled)
+CRA_Epit_419,419,3,Fe Alloy,21.51,2.03,,deaerated synthetic sea water,0.546,230,unreported N (not zero-filled)
+CRA_Epit_420,420,3,Fe Alloy,19.71,2.04,,deaerated synthetic sea water,0.546,185,unreported N (not zero-filled)
+CRA_Epit_421,421,3,Fe Alloy,21.49,1.75,,deaerated synthetic sea water,0.546,270,unreported N (not zero-filled)
+CRA_Epit_422,422,3,Fe Alloy,21.48,3.0,,deaerated synthetic sea water,0.546,248,unreported N (not zero-filled)
+CRA_Epit_423,423,3,Fe Alloy,19.7,2.64,,deaerated synthetic sea water,0.546,165,unreported N (not zero-filled)
+CRA_Epit_424,424,3,Fe Alloy,19.74,3.5,,deaerated synthetic sea water,0.546,205,unreported N (not zero-filled)
+CRA_Epit_425,425,3,Fe Alloy,19.73,4.7,,deaerated synthetic sea water,0.546,152,unreported N (not zero-filled)
+CRA_Epit_426,426,3,Fe Alloy,24.32,1.02,,deaerated synthetic sea water,0.546,174,unreported N (not zero-filled)
+CRA_Epit_427,427,3,Fe Alloy,22.53,1.02,,deaerated synthetic sea water,0.546,136,unreported N (not zero-filled)
+CRA_Epit_428,428,3,Fe Alloy,20.73,1.03,,deaerated synthetic sea water,0.546,184,unreported N (not zero-filled)
+CRA_Epit_429,429,3,Fe Alloy,22.56,0.71,,deaerated synthetic sea water,0.546,194,unreported N (not zero-filled)
+CRA_Epit_430,430,3,Fe Alloy,22.52,0.7,,deaerated synthetic sea water,0.546,,Epit average missing (only max/min range reported)
+CRA_Epit_431,431,3,Fe Alloy,23.29,2.02,,deaerated synthetic sea water,0.546,192,unreported N (not zero-filled)
+CRA_Epit_432,432,3,Fe Alloy,21.51,2.03,,deaerated synthetic sea water,0.546,262,unreported N (not zero-filled)
+CRA_Epit_433,433,3,Fe Alloy,19.71,2.04,,deaerated synthetic sea water,0.546,226,unreported N (not zero-filled)
+CRA_Epit_434,434,3,Fe Alloy,21.53,1.75,,deaerated synthetic sea water,0.546,194,unreported N (not zero-filled)
+CRA_Epit_435,435,3,Fe Alloy,21.49,1.75,,deaerated synthetic sea water,0.546,284,unreported N (not zero-filled)
+CRA_Epit_436,436,3,Fe Alloy,21.48,3.0,,deaerated synthetic sea water,0.546,306,unreported N (not zero-filled)
+CRA_Epit_437,437,3,Fe Alloy,19.69,3.02,,deaerated synthetic sea water,0.546,230,unreported N (not zero-filled)
+CRA_Epit_438,438,3,Fe Alloy,21.51,2.62,,deaerated synthetic sea water,0.546,225,unreported N (not zero-filled)
+CRA_Epit_439,439,3,Fe Alloy,19.7,2.64,,deaerated synthetic sea water,0.546,240,unreported N (not zero-filled)
+CRA_Epit_440,440,3,Fe Alloy,19.74,3.5,,deaerated synthetic sea water,0.546,342,unreported N (not zero-filled)
+CRA_Epit_441,441,3,Fe Alloy,19.73,4.7,,deaerated synthetic sea water,0.546,310,unreported N (not zero-filled)
+CRA_Epit_442,442,3,Fe Alloy,24.32,1.02,,deaerated synthetic sea water,0.546,145,unreported N (not zero-filled)
+CRA_Epit_443,443,3,Fe Alloy,22.53,1.02,,deaerated synthetic sea water,0.546,108,unreported N (not zero-filled)
+CRA_Epit_444,444,3,Fe Alloy,20.73,1.03,,deaerated synthetic sea water,0.546,178,unreported N (not zero-filled)
+CRA_Epit_445,445,3,Fe Alloy,22.56,0.71,,deaerated synthetic sea water,0.546,186,unreported N (not zero-filled)
+CRA_Epit_446,446,3,Fe Alloy,22.52,0.7,,deaerated synthetic sea water,0.546,98,unreported N (not zero-filled)
+CRA_Epit_447,447,3,Fe Alloy,23.29,2.02,,deaerated synthetic sea water,0.546,170,unreported N (not zero-filled)
+CRA_Epit_448,448,3,Fe Alloy,21.51,2.03,,deaerated synthetic sea water,0.546,232,unreported N (not zero-filled)
+CRA_Epit_449,449,3,Fe Alloy,19.71,2.04,,deaerated synthetic sea water,0.546,215,unreported N (not zero-filled)
+CRA_Epit_450,450,3,Fe Alloy,21.53,1.75,,deaerated synthetic sea water,0.546,192,unreported N (not zero-filled)
+CRA_Epit_451,451,3,Fe Alloy,21.49,1.75,,deaerated synthetic sea water,0.546,165,unreported N (not zero-filled)
+CRA_Epit_452,452,3,Fe Alloy,21.48,3.0,,deaerated synthetic sea water,0.546,272,unreported N (not zero-filled)
+CRA_Epit_453,453,3,Fe Alloy,19.69,3.02,,deaerated synthetic sea water,0.546,222,unreported N (not zero-filled)
+CRA_Epit_454,454,3,Fe Alloy,21.51,2.62,,deaerated synthetic sea water,0.546,174,unreported N (not zero-filled)
+CRA_Epit_455,455,3,Fe Alloy,19.7,2.64,,deaerated synthetic sea water,0.546,235,unreported N (not zero-filled)
+CRA_Epit_456,456,3,Fe Alloy,19.74,3.5,,deaerated synthetic sea water,0.546,268,unreported N (not zero-filled)
+CRA_Epit_457,457,3,Fe Alloy,19.73,4.7,,deaerated synthetic sea water,0.546,298,unreported N (not zero-filled)
+CRA_Epit_461,461,6,Fe Alloy,17.61,0.035,0.032,1M NaCl,1.0,,Epit average missing (only max/min range reported)
+CRA_Epit_462,462,6,Fe Alloy,17.61,0.035,0.032,1M NaCl,1.0,,Epit average missing (only max/min range reported)
+CRA_Epit_463,463,6,Fe Alloy,17.61,0.035,0.032,1M NaCl,1.0,,Epit average missing (only max/min range reported)
+CRA_Epit_464,464,6,Fe Alloy,17.61,0.035,0.032,1M NaCl,1.0,,Epit average missing (only max/min range reported)
+CRA_Epit_465,465,6,Fe Alloy,17.61,0.035,0.032,1M NaBr,0.0,,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_466,466,6,Fe Alloy,17.61,0.035,0.032,1M NaBr,0.0,,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_467,467,6,Fe Alloy,17.61,0.035,0.032,1M NaBr,0.0,,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_472,472,8,Fe Alloy,17.0,0.19,0.047,0.6M NaBr,0.0,273,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_473,473,8,Fe Alloy,17.2,2.0,0.049,0.6M NaBr,0.0,330,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_474,474,8,Fe Alloy,20.0,4.5,0.0,0.6M NaBr,0.0,476,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_475,475,8,Fe Alloy,20.0,6.1,0.21,0.6M NaBr,0.0,620,not a chloride solution (no Cl- or bromide electrolyte)
+CRA_Epit_488,488,9,Other,0.0,0.0,,1.0M NaCl PH=3,1.0,-661.26,material class is Other
+CRA_Epit_489,489,9,Other,0.0,0.0,,1.0M NaCl PH=4,1.0,-526.29,material class is Other
+CRA_Epit_490,490,9,Other,0.0,0.0,,1.0M NaCl PH=5,1.0,-472.07,material class is Other
+CRA_Epit_491,491,9,Other,0.0,0.0,,1.0M NaCl PH=7,1.0,-458.98,material class is Other
+CRA_Epit_492,492,9,Other,0.0,0.0,,1.0M NaCl PH=9,1.0,-460.67,material class is Other
+CRA_Epit_493,493,9,Other,0.0,0.0,,1.0M NaBr PH=3,0.0,-701.63,material class is Other
+CRA_Epit_494,494,9,Other,0.0,0.0,,1.0M NaBr PH=4,0.0,-427.19,material class is Other
+CRA_Epit_495,495,9,Other,0.0,0.0,,1.0M NaBr PH=5,0.0,-405.98,material class is Other
+CRA_Epit_496,496,9,Other,0.0,0.0,,1.0M NaBr PH=7,0.0,-396.6,material class is Other
+CRA_Epit_497,497,9,Other,0.0,0.0,,1.0M NaBr PH=9,0.0,-361.57,material class is Other
+CRA_Epit_498,498,9,Other,0.0,0.0,,1.0M NaCl PH=3,1.0,-272.26,material class is Other
+CRA_Epit_499,499,9,Other,0.0,0.0,,1.0M NaCl PH=4,1.0,-140.94,material class is Other
+CRA_Epit_500,500,9,Other,0.0,0.0,,1.0M NaCl PH=5,1.0,-145.43,material class is Other
+CRA_Epit_501,501,9,Other,0.0,0.0,,1.0M NaCl PH=7,1.0,-47.98,material class is Other
+CRA_Epit_502,502,9,Other,0.0,0.0,,1.0M NaCl PH=9,1.0,-9.26,material class is Other
+CRA_Epit_503,503,9,Other,0.0,0.0,,1.0M NaBr PH=3,0.0,-231.91,material class is Other
+CRA_Epit_504,504,9,Other,0.0,0.0,,1.0M NaBr PH=4,0.0,-100.57,material class is Other
+CRA_Epit_505,505,9,Other,0.0,0.0,,1.0M NaBr PH=7,0.0,18.09,material class is Other
+CRA_Epit_506,506,9,Other,0.0,0.0,,1.0M NaBr PH=9,0.0,86.15,material class is Other
+CRA_Epit_507,507,9,Other,0.0,100.0,,1.0M NaCl PH=3,1.0,-22.71,material class is Other
+CRA_Epit_508,508,9,Other,0.0,100.0,,1.0M NaCl PH=4,1.0,-56.54,material class is Other
+CRA_Epit_509,509,9,Other,0.0,100.0,,1.0M NaCl PH=5,1.0,-50.04,material class is Other
+CRA_Epit_510,510,9,Other,0.0,100.0,,1.0M NaCl PH=7,1.0,-106.71,material class is Other
+CRA_Epit_511,511,9,Other,0.0,100.0,,1.0M NaCl PH=9,1.0,-119.33,material class is Other
+CRA_Epit_512,512,9,Other,0.0,100.0,,1.0M NaBr PH=3,0.0,21.33,material class is Other
+CRA_Epit_513,513,9,Other,0.0,100.0,,1.0M NaBr PH=4,0.0,-45.55,material class is Other
+CRA_Epit_514,514,9,Other,0.0,100.0,,1.0M NaBr PH=5,0.0,-53.73,material class is Other
+CRA_Epit_515,515,9,Other,0.0,100.0,,1.0M NaBr PH=7,0.0,-91,material class is Other
+CRA_Epit_516,516,9,Other,0.0,100.0,,1.0M NaBr PH=9,0.0,-103,material class is Other
+CRA_Epit_517,517,9,Other,20.0,0.0,,1.0M NaCl PH=3,1.0,230.52,material class is Other
+CRA_Epit_518,518,9,Other,20.0,0.0,,1.0M NaCl PH=4,1.0,332.48,material class is Other
+CRA_Epit_519,519,9,Other,20.0,0.0,,1.0M NaCl PH=5,1.0,342.67,material class is Other
+CRA_Epit_520,520,9,Other,20.0,0.0,,1.0M NaCl PH=7,1.0,370.4,material class is Other
+CRA_Epit_521,521,9,Other,20.0,0.0,,1.0M NaCl PH=9,1.0,361.39,material class is Other
+CRA_Epit_522,522,9,Other,20.0,0.0,,1.0M NaBr PH=3,0.0,179.14,material class is Other
+CRA_Epit_523,523,9,Other,20.0,0.0,,1.0M NaBr PH=4,0.0,273.73,material class is Other
+CRA_Epit_524,524,9,Other,20.0,0.0,,1.0M NaBr PH=5,0.0,309.66,material class is Other
+CRA_Epit_525,525,9,Other,20.0,0.0,,1.0M NaBr PH=7,0.0,315.35,material class is Other
+CRA_Epit_526,526,9,Other,20.0,0.0,,1.0M NaBr PH=9,0.0,324.7,material class is Other
+CRA_Epit_541,541,68,Fe Alloy,18.7,0.0,,1M KCl,1.0,-75,unreported N (not zero-filled)
+CRA_Epit_542,542,68,Fe Alloy,16.6,2.7,,1M KCl,1.0,50,unreported N (not zero-filled)
+CRA_Epit_543,543,73,Fe Alloy,16.3,0.0,,0.1M NaCl,0.1,80,unreported N (not zero-filled)
+CRA_Epit_544,544,73,Fe Alloy,16.3,0.0,,0.1M NaCl,0.1,210,unreported N (not zero-filled)
+CRA_Epit_545,545,73,Fe Alloy,16.5,0.0,,0.1M NaCl,0.1,300,unreported N (not zero-filled)
+CRA_Epit_546,546,73,Fe Alloy,16.3,0.0,,0.1M NaCl,0.1,80,unreported N (not zero-filled)
+CRA_Epit_547,547,73,Fe Alloy,16.3,0.0,,0.1M NaCl + 0.025 M W04,0.1,150,unreported N (not zero-filled)
+CRA_Epit_548,548,73,Fe Alloy,16.3,0.0,,0.1M NaCl + 0.1 M W04,0.1,220,unreported N (not zero-filled)
+CRA_Epit_549,549,67,Fe Alloy,0.0,0.0,,distilled water adjusted to pH 4(6.25 x 10–5 M H2SO4) containing 200 ppm Cl- (5.5 x 10-3 NaCl),0.0055,86,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_550,550,67,Fe Alloy,2.0,0.0,,distilled water adjusted to pH 4(6.25 x 10–5 M H2SO4) containing 200 ppm Cl- (5.5 x 10-3 NaCl),0.0055,176,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_551,551,67,Fe Alloy,4.0,0.0,,distilled water adjusted to pH 4(6.25 x 10–5 M H2SO4) containing 200 ppm Cl- (5.5 x 10-3 NaCl),0.0055,277,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_552,552,67,Fe Alloy,6.0,0.0,,distilled water adjusted to pH 4(6.25 x 10–5 M H2SO4) containing 200 ppm Cl- (5.5 x 10-3 NaCl),0.0055,380,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_553,553,67,Fe Alloy,2.0,2.0,,distilled water adjusted to pH 4(6.25 x 10–5 M H2SO4) containing 200 ppm Cl- (5.5 x 10-3 NaCl),0.0055,256,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_554,554,67,Fe Alloy,2.0,1.0,,distilled water adjusted to pH 4(6.25 x 10–5 M H2SO4) containing 200 ppm Cl- (5.5 x 10-3 NaCl),0.0055,206,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_555,555,67,Fe Alloy,4.0,0.5,,distilled water adjusted to pH 4(6.25 x 10–5 M H2SO4) containing 200 ppm Cl- (5.5 x 10-3 NaCl),0.0055,236,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_556,556,67,Fe Alloy,4.0,1.0,,distilled water adjusted to pH 4(6.25 x 10–5 M H2SO4) containing 200 ppm Cl- (5.5 x 10-3 NaCl),0.0055,296,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_557,557,67,Fe Alloy,4.0,2.0,,distilled water adjusted to pH 4(6.25 x 10–5 M H2SO4) containing 200 ppm Cl- (5.5 x 10-3 NaCl),0.0055,336,Cr below 10.5 wt% or unreported (not stainless)
+CRA_Epit_568,568,77,Fe Alloy,12.2,11.0,,1 M HCI,1.0,601,unreported N (not zero-filled)
+CRA_Epit_569,569,77,Fe Alloy,13.9,0.0,,1 M HCI,1.0,-205,unreported N (not zero-filled)
+CRA_Epit_570,570,77,Fe Alloy,13.9,0.0,,1 M HCI,1.0,341,unreported N (not zero-filled)
+CRA_Epit_571,571,77,Fe Alloy,13.3,0.0,,1 M HCI,1.0,229,unreported N (not zero-filled)
+CRA_Epit_575,575,17,HEA,20.2,0.0,,0.6M NaCl,0.6,-130,material class is HEA
+CRA_Epit_576,576,17,HEA,0.0,0.0,,0.6M NaCl,0.6,263,material class is HEA
+CRA_Epit_577,577,17,HEA,25.0,0.0,,0.6M NaCl,0.6,11,material class is HEA
+CRA_Epit_578,578,17,HEA,21.0,0.0,,0.6M NaCl,0.6,164,material class is HEA
+CRA_Epit_579,579,17,HEA,23.0,0.0,,0.6M NaCl,0.6,-8,material class is HEA
+CRA_Epit_580,580,17,HEA,21.0,0.0,,0.6M NaCl,0.6,1040,material class is HEA
+CRA_Epit_581,581,19,HEA,25.12,0.0,,3.5% NaCl,0.6128,310,material class is HEA
+CRA_Epit_582,582,19,HEA,16.48,0.0,,3.5% NaCl,0.6128,90,material class is HEA
+CRA_Epit_583,583,19,HEA,16.25,0.0,,3.5% NaCl,0.6128,80,material class is HEA
+CRA_Epit_584,584,20,HEA,16.65,0.0,,Deaerated 0.1M NaCl,0.1,580,material class is HEA
+CRA_Epit_585,585,20,HEA,16.65,0.0,,Deaerated 1 M NaCl,1.0,-250,material class is HEA
+CRA_Epit_586,586,22,HEA,21.8,0.0,,3.5% NaCl,0.6128,130,material class is HEA
+CRA_Epit_587,587,22,HEA,21.8,0.0,,3.5% NaCl,0.6128,180,material class is HEA
+CRA_Epit_588,588,22,HEA,21.8,0.0,,3.5% NaCl,0.6128,280,material class is HEA
+CRA_Epit_589,589,22,HEA,21.8,0.0,,3.5% NaCl,0.6128,710,material class is HEA
+CRA_Epit_590,590,22,HEA,21.8,0.0,,3.5% NaCl,0.6128,140,material class is HEA
+CRA_Epit_591,591,22,HEA,21.8,0.0,,3.5% NaCl,0.6128,180,material class is HEA
+CRA_Epit_592,592,25,HEA,0.0,0.0,,Sea Water 1:30,0.0182,-602,material class is HEA
+CRA_Epit_593,593,26,HEA,23.63,0.0,,Deaerated 0.5M H2SO4,0.0,931,material class is HEA
+CRA_Epit_594,594,26,HEA,22.79,0.0,,Deaerated 0.5M H2SO4,0.0,923,material class is HEA
+CRA_Epit_595,595,27,HEA,23.0,0.0,,0.1M NaCl,0.1,805,material class is HEA
+CRA_Epit_596,596,27,HEA,23.0,0.0,,0.1M HCl,0.1,246,material class is HEA
+CRA_Epit_597,597,28,HEA,22.3,0.0,,3.5wt% NaCl,0.6128,808,material class is HEA
+CRA_Epit_598,598,28,HEA,21.8,0.0,,3.5wt% NaCl,0.6128,496,material class is HEA
+CRA_Epit_599,599,28,HEA,21.3,0.0,,3.5wt% NaCl,0.6128,256,material class is HEA
+CRA_Epit_600,600,29,HEA,18.4,0.0,0.0011,3.5wt% NaCl,0.6128,320,material class is HEA
+CRA_Epit_601,601,29,HEA,16.95,7.64,0.0009,3.5wt% NaCl,0.6128,910,material class is HEA
+CRA_Epit_602,602,44,NiCrMo Alloy,13.31,5.24,,0.5M NaCl,0.5,262.1,material class is NiCrMo Alloy
+CRA_Epit_603,603,44,NiCrMo Alloy,20.53,4.92,,0.5M NaCl,0.5,576.8,material class is NiCrMo Alloy
+CRA_Epit_604,604,44,NiCrMo Alloy,16.95,8.41,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_605,605,44,NiCrMo Alloy,28.67,5.38,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_606,606,44,NiCrMo Alloy,16.75,9.69,,0.5M NaCl,0.5,576.8,material class is NiCrMo Alloy
+CRA_Epit_607,607,44,NiCrMo Alloy,32.02,5.16,,0.5M NaCl,0.5,567.8,material class is NiCrMo Alloy
+CRA_Epit_608,608,44,NiCrMo Alloy,26.63,6.87,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_609,609,44,NiCrMo Alloy,13.98,11.66,,0.5M NaCl,0.5,531.8,material class is NiCrMo Alloy
+CRA_Epit_610,610,44,NiCrMo Alloy,10.53,15.03,,0.5M NaCl,0.5,536.3,material class is NiCrMo Alloy
+CRA_Epit_611,611,44,NiCrMo Alloy,13.06,14.9,,0.5M NaCl,0.5,590.4,material class is NiCrMo Alloy
+CRA_Epit_612,612,44,NiCrMo Alloy,22.59,12.27,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_613,613,44,NiCrMo Alloy,26.52,11.8,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_614,614,44,NiCrMo Alloy,18.3,15.03,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_615,615,44,NiCrMo Alloy,28.97,11.91,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_616,616,44,NiCrMo Alloy,30.31,12.79,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_617,617,44,NiCrMo Alloy,29.27,14.64,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_618,618,44,NiCrMo Alloy,9.52,21.07,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_619,619,44,NiCrMo Alloy,25.5,18.76,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_620,620,44,NiCrMo Alloy,19.94,20.93,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_621,621,44,NiCrMo Alloy,26.34,19.3,,0.5M NaCl,0.5,527.3,material class is NiCrMo Alloy
+CRA_Epit_622,622,44,NiCrMo Alloy,22.03,21.61,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_623,623,44,NiCrMo Alloy,19.04,22.98,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_624,624,44,NiCrMo Alloy,20.25,25.34,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_625,625,44,NiCrMo Alloy,13.31,5.24,,0.5M NaCl,0.5,299.7,material class is NiCrMo Alloy
+CRA_Epit_626,626,44,NiCrMo Alloy,20.53,4.92,,0.5M NaCl,0.5,445.3,material class is NiCrMo Alloy
+CRA_Epit_627,627,44,NiCrMo Alloy,16.95,8.41,,0.5M NaCl,0.5,477.5,material class is NiCrMo Alloy
+CRA_Epit_628,628,44,NiCrMo Alloy,28.67,5.38,,0.5M NaCl,0.5,554.7,material class is NiCrMo Alloy
+CRA_Epit_629,629,44,NiCrMo Alloy,16.75,9.69,,0.5M NaCl,0.5,496.8,material class is NiCrMo Alloy
+CRA_Epit_630,630,44,NiCrMo Alloy,32.02,5.16,,0.5M NaCl,0.5,348.9,material class is NiCrMo Alloy
+CRA_Epit_631,631,44,NiCrMo Alloy,26.63,6.87,,0.5M NaCl,0.5,580.4,material class is NiCrMo Alloy
+CRA_Epit_632,632,44,NiCrMo Alloy,13.98,11.66,,0.5M NaCl,0.5,438.9,material class is NiCrMo Alloy
+CRA_Epit_633,633,44,NiCrMo Alloy,10.53,15.03,,0.5M NaCl,0.5,368.2,material class is NiCrMo Alloy
+CRA_Epit_634,634,44,NiCrMo Alloy,13.06,14.9,,0.5M NaCl,0.5,548.2,material class is NiCrMo Alloy
+CRA_Epit_635,635,44,NiCrMo Alloy,22.59,12.27,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_636,636,44,NiCrMo Alloy,26.52,11.8,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_637,637,44,NiCrMo Alloy,18.3,15.03,,0.5M NaCl,0.5,503.2,material class is NiCrMo Alloy
+CRA_Epit_638,638,44,NiCrMo Alloy,28.97,11.91,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_639,639,44,NiCrMo Alloy,30.31,12.79,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_640,640,44,NiCrMo Alloy,29.27,14.64,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_641,641,44,NiCrMo Alloy,9.52,21.07,,0.5M NaCl,0.5,561.1,material class is NiCrMo Alloy
+CRA_Epit_642,642,44,NiCrMo Alloy,25.5,18.76,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_643,643,44,NiCrMo Alloy,19.94,20.93,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_644,644,44,NiCrMo Alloy,26.34,19.3,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_645,645,44,NiCrMo Alloy,22.03,21.61,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_646,646,44,NiCrMo Alloy,19.04,22.98,,0.5M NaCl,0.5,561.1,material class is NiCrMo Alloy
+CRA_Epit_647,647,44,NiCrMo Alloy,20.25,25.34,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_648,648,44,NiCrMo Alloy,13.31,5.24,,0.5M NaCl,0.5,223.8,material class is NiCrMo Alloy
+CRA_Epit_649,649,44,NiCrMo Alloy,20.53,4.92,,0.5M NaCl,0.5,541.8,material class is NiCrMo Alloy
+CRA_Epit_650,650,44,NiCrMo Alloy,16.95,8.41,,0.5M NaCl,0.5,228.3,material class is NiCrMo Alloy
+CRA_Epit_651,651,44,NiCrMo Alloy,28.67,5.38,,0.5M NaCl,0.5,561.1,material class is NiCrMo Alloy
+CRA_Epit_652,652,44,NiCrMo Alloy,16.75,9.69,,0.5M NaCl,0.5,368.2,material class is NiCrMo Alloy
+CRA_Epit_653,653,44,NiCrMo Alloy,32.02,5.16,,0.5M NaCl,0.5,411.6,material class is NiCrMo Alloy
+CRA_Epit_654,654,44,NiCrMo Alloy,26.63,6.87,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_655,655,44,NiCrMo Alloy,13.98,11.66,,0.5M NaCl,0.5,435.7,material class is NiCrMo Alloy
+CRA_Epit_656,656,44,NiCrMo Alloy,10.53,15.03,,0.5M NaCl,0.5,377.8,material class is NiCrMo Alloy
+CRA_Epit_657,657,44,NiCrMo Alloy,13.06,14.9,,0.5M NaCl,0.5,479.1,material class is NiCrMo Alloy
+CRA_Epit_658,658,44,NiCrMo Alloy,22.59,12.27,,0.5M NaCl,0.5,570.7,material class is NiCrMo Alloy
+CRA_Epit_659,659,44,NiCrMo Alloy,26.52,11.8,,0.5M NaCl,0.5,493.6,material class is NiCrMo Alloy
+CRA_Epit_660,660,44,NiCrMo Alloy,18.3,15.03,,0.5M NaCl,0.5,585.2,material class is NiCrMo Alloy
+CRA_Epit_661,661,44,NiCrMo Alloy,28.97,11.91,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_662,662,44,NiCrMo Alloy,30.31,12.79,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_663,663,44,NiCrMo Alloy,29.27,14.64,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_664,664,44,NiCrMo Alloy,9.52,21.07,,0.5M NaCl,0.5,426,material class is NiCrMo Alloy
+CRA_Epit_665,665,44,NiCrMo Alloy,25.5,18.76,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_666,666,44,NiCrMo Alloy,19.94,20.93,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_667,667,44,NiCrMo Alloy,26.34,19.3,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_668,668,44,NiCrMo Alloy,22.03,21.61,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_669,669,44,NiCrMo Alloy,19.04,22.98,,0.5M NaCl,0.5,398.7,material class is NiCrMo Alloy
+CRA_Epit_670,670,44,NiCrMo Alloy,20.25,25.34,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_671,671,44,NiCrMo Alloy,13.31,5.24,,0.5M NaCl,0.5,204.2,material class is NiCrMo Alloy
+CRA_Epit_672,672,44,NiCrMo Alloy,20.53,4.92,,0.5M NaCl,0.5,499,material class is NiCrMo Alloy
+CRA_Epit_673,673,44,NiCrMo Alloy,16.95,8.41,,0.5M NaCl,0.5,259.8,material class is NiCrMo Alloy
+CRA_Epit_674,674,44,NiCrMo Alloy,28.67,5.38,,0.5M NaCl,0.5,540.8,material class is NiCrMo Alloy
+CRA_Epit_675,675,44,NiCrMo Alloy,16.75,9.69,,0.5M NaCl,0.5,479.7,material class is NiCrMo Alloy
+CRA_Epit_676,676,44,NiCrMo Alloy,32.02,5.16,,0.5M NaCl,0.5,558.8,material class is NiCrMo Alloy
+CRA_Epit_677,677,44,NiCrMo Alloy,26.63,6.87,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_678,678,44,NiCrMo Alloy,13.98,11.66,,0.5M NaCl,0.5,394.9,material class is NiCrMo Alloy
+CRA_Epit_679,679,44,NiCrMo Alloy,10.53,15.03,,0.5M NaCl,0.5,259.2,material class is NiCrMo Alloy
+CRA_Epit_680,680,44,NiCrMo Alloy,13.06,14.9,,0.5M NaCl,0.5,288.7,material class is NiCrMo Alloy
+CRA_Epit_681,681,44,NiCrMo Alloy,22.59,12.27,,0.5M NaCl,0.5,531.8,material class is NiCrMo Alloy
+CRA_Epit_682,682,44,NiCrMo Alloy,26.52,11.8,,0.5M NaCl,0.5,342.8,material class is NiCrMo Alloy
+CRA_Epit_683,683,44,NiCrMo Alloy,18.3,15.03,,0.5M NaCl,0.5,504.8,material class is NiCrMo Alloy
+CRA_Epit_684,684,44,NiCrMo Alloy,28.97,11.91,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_685,685,44,NiCrMo Alloy,30.31,12.79,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_686,686,44,NiCrMo Alloy,29.27,14.64,,0.5M NaCl,0.5,559,material class is NiCrMo Alloy
+CRA_Epit_687,687,44,NiCrMo Alloy,9.52,21.07,,0.5M NaCl,0.5,473.3,material class is NiCrMo Alloy
+CRA_Epit_688,688,44,NiCrMo Alloy,25.5,18.76,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_689,689,44,NiCrMo Alloy,19.94,20.93,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_690,690,44,NiCrMo Alloy,26.34,19.3,,0.5M NaCl,0.5,70.7,material class is NiCrMo Alloy
+CRA_Epit_691,691,44,NiCrMo Alloy,22.03,21.61,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_692,692,44,NiCrMo Alloy,19.04,22.98,,0.5M NaCl,0.5,472,material class is NiCrMo Alloy
+CRA_Epit_693,693,44,NiCrMo Alloy,20.25,25.34,,0.5M NaCl,0.5,Transpassive,material class is NiCrMo Alloy
+CRA_Epit_694,694,30,Al Alloy,0.0,0.0,,1 M NaCl,1.0,-530,material class is Al Alloy
+CRA_Epit_695,695,30,Al Alloy,0.0,0.0,,1 M NaCl,1.0,-440,material class is Al Alloy
+CRA_Epit_696,696,30,Al Alloy,0.0,0.0,,1 M NaCl,1.0,-410,material class is Al Alloy
+CRA_Epit_697,697,30,Al Alloy,0.0,0.0,,1 M NaCl,1.0,-390,material class is Al Alloy
+CRA_Epit_698,698,30,Al Alloy,0.0,0.0,,1 M NaCl,1.0,-360,material class is Al Alloy
+CRA_Epit_699,699,30,Al Alloy,0.0,0.0,,1 M NaCl,1.0,-320,material class is Al Alloy
+CRA_Epit_700,700,56,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-650,material class is Al Alloy
+CRA_Epit_701,701,56,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-376,material class is Al Alloy
+CRA_Epit_702,702,56,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-237,material class is Al Alloy
+CRA_Epit_703,703,56,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-99,material class is Al Alloy
+CRA_Epit_704,704,56,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-133,material class is Al Alloy
+CRA_Epit_705,705,56,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-44,material class is Al Alloy
+CRA_Epit_706,706,56,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-143,material class is Al Alloy
+CRA_Epit_707,707,56,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-499,material class is Al Alloy
+CRA_Epit_708,708,60,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2 pH 5.9,0.6,-376,material class is Al Alloy
+CRA_Epit_709,709,60,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2 pH 5.9,0.6,-99,material class is Al Alloy
+CRA_Epit_710,710,60,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2 pH 5.9,0.6,44,material class is Al Alloy
+CRA_Epit_711,711,60,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2 pH 5.9,0.6,-499,material class is Al Alloy
+CRA_Epit_712,712,62,Al Alloy,0.0,0.0,,0.1 N KCl Deaerated N2 pH 8,0.1,-442,material class is Al Alloy
+CRA_Epit_713,713,62,Al Alloy,0.0,7.41,,0.1 N KCl Deaerated N2 pH 8,0.1,-325,material class is Al Alloy
+CRA_Epit_714,714,62,Al Alloy,0.0,23.13,,0.1 N KCl Deaerated N2 pH 8,0.1,-4,material class is Al Alloy
+CRA_Epit_715,715,62,Al Alloy,0.0,32.66,,0.1 N KCl Deaerated N2 pH 8,0.1,250,material class is Al Alloy
+CRA_Epit_716,716,62,Al Alloy,12.329999999999998,0.0,,0.1 N KCl Deaerated N2 pH 8,0.1,-232,material class is Al Alloy
+CRA_Epit_717,717,62,Al Alloy,14.349999999999994,0.0,,0.1 N KCl Deaerated N2 pH 8,0.1,-202,material class is Al Alloy
+CRA_Epit_718,718,62,Al Alloy,23.879999999999995,0.0,,0.1 N KCl Deaerated N2 pH 8,0.1,-247,material class is Al Alloy
+CRA_Epit_719,719,69,Al Alloy,0.0,0.0,,0.1 N KCl Deaerated N2 pH 8,0.1,-630,material class is Al Alloy
+CRA_Epit_720,720,69,Al Alloy,0.0,9.29,,0.1 N KCl Deaerated N2 pH 8,0.1,-485,material class is Al Alloy
+CRA_Epit_721,721,69,Al Alloy,0.0,16.88,,0.1 N KCl Deaerated N2 pH 8,0.1,-265,material class is Al Alloy
+CRA_Epit_722,722,69,Al Alloy,0.0,29.22,,0.1 N KCl Deaerated N2 pH 8,0.1,-130,material class is Al Alloy
+CRA_Epit_723,723,69,Al Alloy,0.0,9.91,,0.1 N KCl Deaerated N2 pH 8,0.1,-330,material class is Al Alloy
+CRA_Epit_724,724,69,Al Alloy,0.0,12.91,,0.1 N KCl Deaerated N2 pH 8,0.1,-330,material class is Al Alloy
+CRA_Epit_725,725,69,Al Alloy,0.0,15.77,,0.1 N KCl Deaerated N2 pH 8,0.1,-280,material class is Al Alloy
+CRA_Epit_726,726,69,Al Alloy,0.0,18.5,,0.1 N KCl Deaerated N2 pH 8,0.1,-200,material class is Al Alloy
+CRA_Epit_727,727,69,Al Alloy,0.0,24.11,,0.1 N KCl Deaerated N2 pH 8,0.1,-40,material class is Al Alloy
+CRA_Epit_728,728,75,Al Alloy,0.0,0.0,,0.01 M Chloride Deaerated,0.01,-605,material class is Al Alloy
+CRA_Epit_729,729,75,Al Alloy,0.0,0.0,,0.1 M ChlorideDeaerated,0.1,-685,material class is Al Alloy
+CRA_Epit_730,730,75,Al Alloy,0.0,0.0,,0.5 M Chloride Deaerated,0.5,-730,material class is Al Alloy
+CRA_Epit_731,731,75,Al Alloy,0.0,0.0,,1.0 M Chloride Deaerated,1.0,-745,material class is Al Alloy
+CRA_Epit_732,732,75,Al Alloy,0.0,0.0,,0.1 M ChlorideDeaerated pH 4,0.1,-680,material class is Al Alloy
+CRA_Epit_733,733,75,Al Alloy,0.0,0.0,,0.1 M ChlorideDeaerated pH 5.8,0.1,-685,material class is Al Alloy
+CRA_Epit_734,734,75,Al Alloy,0.0,0.0,,0.1 M ChlorideDeaerated pH 8.1,0.1,-675,material class is Al Alloy
+CRA_Epit_735,735,75,Al Alloy,0.0,0.0,,0.1 M ChlorideDeaerated pH 9,0.1,-650,material class is Al Alloy
+CRA_Epit_736,736,75,Al Alloy,0.0,0.0,,0.1 M ChlorideDeaerated pH 9.4,0.1,-600,material class is Al Alloy
+CRA_Epit_737,737,75,Al Alloy,0.0,0.0,,1.0 M Chloride Deaerated pH 4,1.0,-770,material class is Al Alloy
+CRA_Epit_738,738,75,Al Alloy,0.0,0.0,,1.0 M Chloride Deaerated pH 5.8,1.0,-760,material class is Al Alloy
+CRA_Epit_739,739,75,Al Alloy,0.0,0.0,,1.0 M Chloride Deaerated pH 8.1,1.0,-760,material class is Al Alloy
+CRA_Epit_740,740,75,Al Alloy,0.0,0.0,,1.0 M Chloride Deaerated pH 10.2,1.0,-720,material class is Al Alloy
+CRA_Epit_741,741,80,Al Alloy,0.0,0.0,,0.1M NaCl pH 10,0.1,-500,material class is Al Alloy
+CRA_Epit_742,742,80,Al Alloy,0.0,0.0,,0.1M NaCl pH 10,0.1,-125,material class is Al Alloy
+CRA_Epit_743,743,80,Al Alloy,0.0,0.0,,0.1M NaCl pH 10,0.1,-750,material class is Al Alloy
+CRA_Epit_744,744,80,Al Alloy,0.0,0.0,,0.1M NaCl pH 10,0.1,-875,material class is Al Alloy
+CRA_Epit_745,745,80,Al Alloy,0.0,0.0,,0.1M NaCl,0.1,-690,material class is Al Alloy
+CRA_Epit_746,746,80,Al Alloy,0.0,0.0,,0.1M NaCl,0.1,-300,material class is Al Alloy
+CRA_Epit_747,747,80,Al Alloy,0.0,0.0,,0.1M NaCl,0.1,300,material class is Al Alloy
+CRA_Epit_748,748,80,Al Alloy,0.0,0.0,,0.1M NaCl,0.1,600,material class is Al Alloy
+CRA_Epit_749,749,80,Al Alloy,0.0,0.0,,0.1M NaCl,0.1,650,material class is Al Alloy
+CRA_Epit_750,750,80,Al Alloy,0.0,15.77,,0.1M NaCl pH 10,0.1,0,material class is Al Alloy
+CRA_Epit_751,751,80,Al Alloy,0.0,28.32,,0.1M NaCl pH 10,0.1,100,material class is Al Alloy
+CRA_Epit_752,752,80,Al Alloy,0.0,38.56,,0.1M NaCl pH 10,0.1,400,material class is Al Alloy
+CRA_Epit_753,753,80,Al Alloy,0.0,44.67,,0.1M NaCl pH 10,0.1,600,material class is Al Alloy
+CRA_Epit_754,754,80,Al Alloy,0.0,55.55,,0.1M NaCl pH 10,0.1,775,material class is Al Alloy
+CRA_Epit_755,755,80,Al Alloy,0.0,59.23,,0.1M NaCl pH 10,0.1,900,material class is Al Alloy
+CRA_Epit_756,756,80,Other,0.0,62.06,,0.1M NaCl pH 10,0.1,975,material class is Other
+CRA_Epit_757,757,80,Al Alloy,0.0,15.77,,0.1M NaCl,0.1,0,material class is Al Alloy
+CRA_Epit_758,758,80,Al Alloy,0.0,28.32,,0.1M NaCl,0.1,250,material class is Al Alloy
+CRA_Epit_759,759,80,Al Alloy,0.0,41.27,,0.1M NaCl,0.1,525,material class is Al Alloy
+CRA_Epit_760,760,80,Al Alloy,0.0,57.43,,0.1M NaCl,0.1,925,material class is Al Alloy
+CRA_Epit_761,761,80,Al Alloy,0.0,59.23,,0.1M NaCl,0.1,900,material class is Al Alloy
+CRA_Epit_762,762,80,Other,0.0,72.03,,0.1M NaCl,0.1,975,material class is Other
+CRA_Epit_763,763,80,Al Alloy,4.71,0.0,,0.1M NaCl pH 10,0.1,0,material class is Al Alloy
+CRA_Epit_764,764,80,Al Alloy,20.03,0.0,,0.1M NaCl pH 10,0.1,300,material class is Al Alloy
+CRA_Epit_765,765,80,Al Alloy,45.23,0.0,,0.1M NaCl pH 10,0.1,500,material class is Al Alloy
+CRA_Epit_766,766,80,Al Alloy,9.21,0.0,,0.1M NaCl,0.1,-150,material class is Al Alloy
+CRA_Epit_767,767,80,Al Alloy,26.12,0.0,,0.1M NaCl,0.1,-125,material class is Al Alloy
+CRA_Epit_768,768,80,Al Alloy,17.64,0.0,,0.1M NaCl,0.1,-125,material class is Al Alloy
+CRA_Epit_769,769,80,Al Alloy,39.74,0.0,,0.1M NaCl,0.1,-100,material class is Al Alloy
+CRA_Epit_770,770,80,Al Alloy,50.37,0.0,,0.1M NaCl,0.1,0,material class is Al Alloy
+CRA_Epit_771,771,80,Al Alloy,54.15,0.0,,0.1M NaCl,0.1,425,material class is Al Alloy
+CRA_Epit_772,772,80,Other,60.71,0.0,,0.1M NaCl,0.1,1000,material class is Other
+CRA_Epit_773,773,80,Al Alloy,0.0,0.0,,0.1M NaCl,0.1,-60,material class is Al Alloy
+CRA_Epit_774,774,55,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2 pH 6,0.6,-550,material class is Al Alloy
+CRA_Epit_775,775,55,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2 pH 6,0.6,-214,material class is Al Alloy
+CRA_Epit_776,776,55,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2 pH 6,0.6,-218,material class is Al Alloy
+CRA_Epit_777,777,55,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2 pH 6,0.6,-252,material class is Al Alloy
+CRA_Epit_778,778,55,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2 pH 6,0.6,-583,material class is Al Alloy
+CRA_Epit_779,779,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-150,material class is Al Alloy
+CRA_Epit_780,780,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,980,material class is Al Alloy
+CRA_Epit_781,781,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,10,material class is Al Alloy
+CRA_Epit_782,782,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,150,material class is Al Alloy
+CRA_Epit_783,783,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,300,material class is Al Alloy
+CRA_Epit_784,784,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-550,material class is Al Alloy
+CRA_Epit_785,785,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-280,material class is Al Alloy
+CRA_Epit_786,786,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-390,material class is Al Alloy
+CRA_Epit_787,787,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-420,material class is Al Alloy
+CRA_Epit_788,788,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-450,material class is Al Alloy
+CRA_Epit_789,789,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-690,material class is Al Alloy
+CRA_Epit_790,790,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-290,material class is Al Alloy
+CRA_Epit_791,791,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-240,material class is Al Alloy
+CRA_Epit_792,792,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-195,material class is Al Alloy
+CRA_Epit_793,793,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,-200,material class is Al Alloy
+CRA_Epit_794,794,32,Al Alloy,0.0,0.0,,0.6M NaCl Deaerated N2,0.6,300,material class is Al Alloy
+CRA_Epit_795,795,39,Al Alloy,0.0,0.0,,0.01 M NaCl Deaerated N2,0.01,-541,material class is Al Alloy
+CRA_Epit_796,796,39,Al Alloy,0.0,0.0,,0.1 M NaCl Deaerated N2,0.1,-591,material class is Al Alloy
+CRA_Epit_797,797,39,Al Alloy,0.0,0.0,,1 M NaCl Deaerated N2,1.0,-631,material class is Al Alloy
+CRA_Epit_798,798,39,Al Alloy,0.0,0.0,,5 M NaCl Deaerated N2,5.0,-671,material class is Al Alloy
+CRA_Epit_799,799,39,Al Alloy,0.0,0.0,,0.01 M NaCl Deaerated N2,0.01,-631,material class is Al Alloy
+CRA_Epit_800,800,39,Al Alloy,0.0,0.0,,0.1 M NaCl Deaerated N2,0.1,-701,material class is Al Alloy
+CRA_Epit_801,801,39,Al Alloy,0.0,0.0,,1 M NaCl Deaerated N2,1.0,-761,material class is Al Alloy
+CRA_Epit_802,802,43,Al Alloy,0.01,0.0,,1 M NaCl pH 6,1.0,-720,material class is Al Alloy
+CRA_Epit_803,803,7,Al Alloy,0.0,,,0.1 M NaCl,0.1,-646.418077620128,material class is Al Alloy
+CRA_Epit_804,804,7,Al Alloy,0.0,,,0.1 M NaCl,0.1,-644.58288569236,material class is Al Alloy
+CRA_Epit_805,805,7,Al Alloy,0.0,,,0.1 M NaCl,0.1,-649.399448136235,material class is Al Alloy
+CRA_Epit_806,806,7,Al Alloy,0.0,,,0.1 M NaCl,0.1,-653.007788136561,material class is Al Alloy
+CRA_Epit_807,807,7,Al Alloy,0.0,,,0.1 M NaCl,0.1,-666.86969157673,material class is Al Alloy
+CRA_Epit_808,808,7,Al Alloy,0.0,,,0.1 M NaBr,0.0,-534,material class is Al Alloy
+CRA_Epit_809,809,7,Al Alloy,0.0,,,0.1 M NaBr,0.0,-564,material class is Al Alloy
+CRA_Epit_810,810,7,Al Alloy,0.0,,,0.1 M NaCIO4,0.1,-244,material class is Al Alloy
+CRA_Epit_811,811,7,Al Alloy,0.0,,,0.5 M NaCl,0.5,-744,material class is Al Alloy
+CRA_Epit_812,812,7,Al Alloy,0.002,,,0.1 M NaCl,0.1,-654,material class is Al Alloy
+CRA_Epit_813,813,7,Al Alloy,0.0,,,0.1 M NaCl,0.1,-694,material class is Al Alloy
+CRA_Epit_814,814,7,Al Alloy,0.23,,,0.1 M NaCl,0.1,-684,material class is Al Alloy

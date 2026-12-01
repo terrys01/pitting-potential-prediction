@@ -1,0 +1,100 @@
+# Epit Prediction Project Summary
+
+As of 2026-11-30
+
+**Main finding:** in whole-paper cross-validation, no model beat a simple PREN line on papers it had never seen. XGBoost's error rose 82% when whole papers were held out instead of random rows. On the 6 reserved test papers, the selected PREN line scored 253 mV MAE.
+
+## 1. Overview
+
+The project asks two questions. Can XGBoost predict the pitting potential (Epit) of stainless steels in chloride solutions from composition and test conditions? And does that prediction transfer to studies the model has never seen?
+
+The data is the [CRA database](https://doi.org/10.6084/m9.figshare.13038257) from Nyby et al. (2021). It lists 810 Epit measurements, all in mV vs SCE.
+
+![Project workflow](figures/1_workflow.png)
+
+The key design choice is the split. Whole papers are held out, so a model is always tested on a lab, an alloy set and a method it has not seen.
+
+## 2. Building the dataset
+
+`train.py` reads the workbook directly. It finds columns by their header names, checks that Epit is in mV vs SCE, and attaches each row's paper DOI as its group for splitting. Every rejected row goes to `exclusion_log.csv` with a reason. No values are converted, imputed or zero-filled.
+
+![Cohort funnel](figures/2_cohort_funnel.png)
+
+- **Rules:** Fe alloys only, at least 10.5 wt% Cr with Fe as the main element, chloride (not bromide) solutions, a numeric average Epit, and reported Cr, Mo and N.
+- **Excluded Epit values:** 8 censored values (`>800`, `Transpassive`) and 6 that were reported only as a max/min range.
+- **Missing N:** this is the largest single loss: 198 of the 215 rows dropped at the last step lack N. `curation/missing_N_checklist.csv` lists the 215 rows (15 papers) to check by hand; Pessall & Nurminen (1974) alone accounts for 53 of them. `curation/apply_recovered.py` copies only measured values into `data/raw/CRA_database_recovered.xlsx`. The papers checked so far give nominal compositions or no N, so no rows were recovered and the cohort is unchanged.
+
+`make_demo_data.py` writes a synthetic workbook in the same layout, with six rows planted to break one rule each. All six are rejected for the right reason. `inspect_data.py` prints the exclusion counts and writes per-paper and missing-value summaries.
+
+## 3. How it was tested
+
+Of the 30 papers, 6 are reserved as a final test set and 24 (197 rows) are used for development. Every model is scored twice on the development data with 5-fold cross-validation:
+
+- **Random rows held out:** rows from one paper can be in both training and validation. This is the common approach.
+- **Whole papers held out:** each validation fold contains only papers the model never trained on.
+
+![Random vs paper-held-out error](figures/3_split_leakage.png)
+
+The flexible models look best on random rows and lose that advantage on new papers. XGBoost's R² goes from 0.58 to −0.58 (averaged over folds). Model selection uses only the paper-held-out folds, and it picks the PREN line.
+
+## 4. Physics-informed models
+
+I added two changes based on corrosion physics:
+
+- **log₁₀[Cl⁻] as a feature,** because Epit falls roughly linearly with log chloride. For Ridge, this cut the error on unseen papers from 294 to 268 mV.
+- **Monotone constraints on XGBoost.** Epit may only rise with Cr, Mo and N, and only fall with temperature and chloride. Ni, pH and scan rate are left unconstrained.
+
+The constraints barely changed the error on unseen papers (279 to 277 mV), well within the fold-to-fold spread. They make the model physically plausible but don't fix the cross-paper problem.
+
+## 5. Uncertainty
+
+Each prediction gets a 90% conformal interval: the prediction ± q, where q comes from the model's errors on held-out papers. Coverage is checked in a nested loop. Inside each training fold, q is calibrated either on whole papers or on random rows, then tested on the held-out papers.
+
+![Conformal coverage](figures/4_conformal_coverage.png)
+
+Intervals calibrated on random rows cover as few as 67% of new-paper measurements, against a 90% target. Calibrating on whole papers keeps coverage near 90%. The catch is width: about ±450 to ±600 mV, wider than the spread of Epit itself (standard deviation about 340 mV). For an unseen paper, these models can't yet make a useful prediction.
+
+Coverage also varies a lot between papers. For the PREN line, one paper is covered only 37.5% of the time, which suggests a systematic offset between labs.
+
+## 6. Feature importance
+
+Permutation importance measures how much the error rises when one feature is shuffled. It is computed on development validation folds only, under both split types. TreeSHAP values are also recorded for the XGBoost models.
+
+![Feature importance](figures/5_feature_importance.png)
+
+- **Mo and N matter most** in every model. That fits PREN, where they carry the large weights.
+- **Random splits inflate the environment features:** log chloride (23 vs 2 mV), pH (24 vs 5 mV) and Cr (21 vs 1 mV). A likely reason is that these values are often fixed within a paper, so they let the model recognise which paper a row came from. This hasn't been tested yet.
+- **SHAP and permutation importance disagree on Cr.** TreeSHAP gives Cr about 52 mV, so the model relies on it, but shuffling Cr barely changes the error on new papers.
+
+Most importances on unseen papers can't be distinguished from zero, given the fold-to-fold spread.
+
+## 7. Interactive demo
+
+[Epit Blind Test](https://terrys01.github.io/pitting-potential-prediction/) is a two-tab page built from the development predictions, published with GitHub Pages from `docs/index.html`.
+
+- **How was it tested?** A toggle switches between random rows and whole papers. The points slide to their unseen-paper predictions while XGBoost's error counts up from 153 to 280 mV.
+- **Beat the model:** you guess Epit for a real measurement, then compare your guess with XGBoost (and its 90% interval) and the PREN line on a running scoreboard.
+
+## 8. Limitations and next steps
+
+- **Small cohort:** 241 rows from 30 papers. Checking the remaining papers in the missing-N checklist is the cheapest way to grow it.
+- **Mixed test methods:** solutions, surface preparation and scan rates differ between labs, and none of these are fully captured as features.
+- **Associations, not causes:** importance shows what a model relies on, not what causes pitting.
+- **Test-set status:** the final test (`results_1/final`, pinned test papers, frozen cohort) gives PREN line MAE 253 mV, R² −0.56, 90% interval coverage 86% on 6 papers (44 rows). The same papers had already been scored on 2026-11-23, before the cohort was frozen: once during a code check in a scratch folder (output deleted unread) and once in `results_1/prior_test_2026-11-23` (PREN line, MAE 253 mV). The selected model and the score did not change.
+- **Next:** check how much each environment variable varies within papers, check the remaining missing-N papers, and add a residual analysis per paper.
+
+## Files
+
+| What | Where |
+|---|---|
+| Training, workbook import, all evaluations | `train.py` |
+| Data audit | `inspect_data.py` |
+| Synthetic test workbook | `make_demo_data.py` |
+| Missing-N checklist, recovery script, frozen test papers | `curation/` |
+| Current runs (development and final test) | `results_1/experiment_01`, `results_1/experiment_02`, `results_1/final` |
+| Earlier test evaluation (disclosed) | `results_1/prior_test_2026-11-23` |
+| Q&A notes and backing analyses | `report/qa/` |
+| This summary and its figures | `report/project_summary.md`, `report/figures/` |
+| Figure script | `report/make_figures.py` |
+| Interactive demo (GitHub Pages) | `docs/index.html` |
+| Poster | `Pitting-Potential-Poster.pptx` |

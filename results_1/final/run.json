@@ -1,0 +1,56 @@
+{
+  "selected_model": "PREN_linear",
+  "features": [
+    "PREN"
+  ],
+  "seed": 42,
+  "input": "data/raw/CRA_database_recovered.xlsx",
+  "rows": 241,
+  "excluded_rows": 569,
+  "sources": 30,
+  "development_sources": 24,
+  "test_sources": 6,
+  "test_source_ids": [
+    "doi:10.1016/0010-938X(96)00018-2",
+    "doi:10.1016/0010-938X(96)00022-4",
+    "doi:10.1149/1.2403512",
+    "doi:10.1149/1.2411967",
+    "doi:10.5006/1.3284014",
+    "doi:10.5006/1.3580841"
+  ],
+  "test_split": "pinned: curation/frozen_test_papers.txt",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "xgboost": "3.4.1",
+    "openpyxl": "3.1.5"
+  },
+  "data_sha256": "cf03b5a09050c3bdc59e35b62f75af9647caf8831921b1d3e165f5e57038738e",
+  "target_reference": "SCE",
+  "cv_folds": 5,
+  "monotone_constraints": {
+    "Cr_wt": 1,
+    "Ni_wt": 0,
+    "Mo_wt": 1,
+    "N_wt": 1,
+    "pH": 0,
+    "temperature_C": -1,
+    "log10_chloride_M": -1,
+    "scan_rate_mV_s": 0
+  },
+  "conformal": {
+    "alpha": 0.1,
+    "halfwidth_mV": 424.16126843227175,
+    "calibration": "source-grouped out-of-fold residuals of the selected model on development data"
+  },
+  "note": "Selected by mean source-grouped development-fold MAE; fold std is not a CI. Random-row CV is reported only to quantify split leakage and is never used for selection.",
+  "test_metrics": {
+    "MAE_mV": 253.27519043372286,
+    "RMSE_mV": 308.98156287340544,
+    "R2": -0.5568156668123259,
+    "interval_coverage": 0.8636363636363636,
+    "interval_width_mV": 848.3225368645435
+  }
+}

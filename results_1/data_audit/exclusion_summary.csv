@@ -1,0 +1,13 @@
+reason,rows_excluded
+unreported N (not zero-filled),198
+material class is Al Alloy,118
+material class is NiCrMo Alloy,92
+material class is Other,50
+material class is HEA,27
+not a chloride solution (no Cl- or bromide electrolyte),25
+Cr below 10.5 wt% or unreported (not stainless),21
+unreported Mo/N (not zero-filled),11
+censored Epit,8
+Fe is not the balance element (not stainless steel),7
+unreported Mo (not zero-filled),6
+Epit average missing (only max/min range reported),6
