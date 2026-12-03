@@ -123,8 +123,14 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .note { font-size: 12px; color: var(--muted); margin: 0; max-width: 90ch; }
 
 /* tab 1: Beat the model */
-.game { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; }
-@media (max-width: 860px) { .game { grid-template-columns: 1fr; } }
+.game { display: flex; flex-direction: column; gap: 14px; }
+.scoreboard {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  padding: 12px 14px; gap: 10px; box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .35);
+}
+.score-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.score-head .sub { margin: 0; flex: 1; }
+.btn.small { padding: 6px 12px; font-size: 13px; }
 .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
 .spec { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
 .spec .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
@@ -147,14 +153,16 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 .btn:disabled { opacity: .35; cursor: not-allowed; }
 .result { margin: 0; font-weight: 600; min-height: 1.5em; white-space: pre-line; }
 .source { font-size: 12px; color: var(--muted); margin: 0; }
-.score { display: flex; flex-direction: column; gap: 10px; }
-.score-row { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); }
-.score-row .dot { width: 12px; height: 12px; border-radius: 50%; }
-.score-row .name { font-weight: 600; font-size: 14px; }
-.score-row .name small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
-.score-row .err { font-family: var(--font-mono); font-size: 18px; font-variant-numeric: tabular-nums; text-align: right; }
-.score-row .err small { display: block; font-size: 11px; color: var(--muted); }
-.chip { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: var(--ink); color: var(--surface); margin-left: 6px; vertical-align: 1px; }
+.score { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.score-row { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 2px solid transparent; min-width: 0; }
+.score-row.lead { border-color: var(--ink); }
+.score-row .name { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.score-row .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.score-row .err { font-family: var(--font-mono); font-size: 20px; font-variant-numeric: tabular-nums; }
+.score-row .err small { font-size: 11px; color: var(--muted); margin-left: 3px; }
+.score-row .meta { font-size: 11px; color: var(--muted); }
+.score-row.lead .meta { color: var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 480px) { .score-row { padding: 6px 8px; } .score-row .err { font-size: 17px; } .score-head .sub { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .pt, .cell { transition: none; }
 }
@@ -222,6 +230,14 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 
   <section class="panel" id="panel-game" role="tabpanel" aria-labelledby="tab-game">
     <div class="game">
+      <div class="card scoreboard" aria-label="Scoreboard">
+        <div class="score-head">
+          <h3>Scoreboard</h3>
+          <p class="sub">Average error so far, lower is better</p>
+          <button class="btn secondary small" id="reset">Start over</button>
+        </div>
+        <div class="score" id="score" aria-live="polite"></div>
+      </div>
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
           <h2 id="round-title">Mystery measurement</h2>
@@ -245,13 +261,7 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
         </div>
         <p class="result" id="result" aria-live="polite"></p>
         <p class="source" id="source"></p>
-      </div>
-      <div class="card">
-        <h3>Scoreboard</h3>
-        <p class="sub">Average error over the rounds you have played. Both models are predicting a paper they never saw during training.</p>
-        <div class="score" id="score"></div>
-        <button class="btn secondary" id="reset">Start over</button>
-        <p class="note">XGBoost uses composition plus pH, temperature, chloride and scan rate. The PREN line maps PREN to Epit with one straight line. The shaded band around XGBoost is its 90% conformal interval.</p>
+        <p class="note">Both models are predicting a paper they never saw during training. XGBoost uses composition plus pH, temperature, chloride and scan rate. The PREN line maps PREN to Epit with one straight line. The shaded band around XGBoost is its 90% conformal interval.</p>
       </div>
     </div>
   </section>
@@ -495,10 +505,12 @@ function valueLabel(svg, v, y, obs) {
 function renderScore() {
   const h = state.game.hist, n = h.length;
   const avg = (k) => (n ? h.reduce((a, x) => a + x[k], 0) / n : null);
-  const items = [['you', 'You', 'Your guesses', 'var(--you)'], ['xgb', 'XGBoost', 'Composition + test conditions', 'var(--unseen)'], ['pren', 'PREN line', 'One straight line on PREN', 'var(--pren)']];
+  const items = [['you', 'You', 'var(--you)'], ['xgb', 'XGBoost', 'var(--unseen)'], ['pren', 'PREN line', 'var(--pren)']];
   const best = n ? items.map(([k]) => avg(k)).reduce((m, v, i, a) => (v < a[m] ? i : m), 0) : -1;
-  $('score').innerHTML = items.map(([k, name, sub, color], i) =>
-    `<div class="score-row"><span class="dot" style="background:${color}"></span><span class="name">${name}${i === best ? '<span class="chip">Leading</span>' : ''}<small>${sub}</small></span><span class="err">${n ? Math.round(avg(k)) + ' mV' : '–'}<small>${n ? 'avg error, ' + n + (n === 1 ? ' round' : ' rounds') : 'no rounds yet'}</small></span></div>`).join('');
+  $('score').innerHTML = items.map(([k, name, color], i) =>
+    `<div class="score-row${i === best ? ' lead' : ''}"><span class="name"><span class="dot" style="background:${color}"></span>${name}</span>` +
+    `<span class="err">${n ? Math.round(avg(k)) : '–'}<small>${n ? 'mV' : ''}</small></span>` +
+    `<span class="meta">${i === best ? 'Leading' : n ? 'avg of ' + n : 'no rounds yet'}</span></div>`).join('');
 }
 function renderGame() {
   const g = state.game, r = gameRow();
