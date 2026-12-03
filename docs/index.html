@@ -7,7 +7,11 @@
 <style>
 /* Layout: one column page, two tabs; tab 1 (default) = "Beat the model": single game card + scoreboard; tab 2 = "How was it tested?": split strip + parity plot side by side, gap chart below. */
 :root {
-  --bg: #edf0f2;
+  --bg: #0f2a4a;
+  --page-glow: #1d4a7c;
+  --page-ink: #ffffff;
+  --page-ink-2: #b7c8dc;
+  --page-line: rgba(255, 255, 255, .18);
   --surface: #ffffff;
   --surface-2: #f5f7f8;
   --ink: #14181c;
@@ -31,7 +35,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #121518; --surface: #1b1f23; --surface-2: #22272c;
+    --bg: #0a1828; --page-glow: #153457; --surface: #1b1f23; --surface-2: #22272c;
     --ink: #eef1f3; --ink-2: #b8c0c7; --muted: #87919a; --line: #343b42; --grid: #2a3036;
     --random: #d95926; --unseen: #3987e5; --you: #199e70; --pren: #c98500;
     --random-soft: #3d261c; --unseen-soft: #1c2d42; --pren-soft: #3a2f12; --cell-train: #2e353b;
@@ -39,21 +43,25 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #121518; --surface: #1b1f23; --surface-2: #22272c;
+  --bg: #0a1828; --page-glow: #153457; --surface: #1b1f23; --surface-2: #22272c;
   --ink: #eef1f3; --ink-2: #b8c0c7; --muted: #87919a; --line: #343b42; --grid: #2a3036;
   --random: #d95926; --unseen: #3987e5; --you: #199e70; --pren: #c98500;
   --random-soft: #3d261c; --unseen-soft: #1c2d42; --pren-soft: #3a2f12; --cell-train: #2e353b;
 }
 * { box-sizing: border-box; }
 body {
-  background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  background: radial-gradient(1200px 600px at 50% -200px, var(--page-glow), transparent 70%), var(--bg);
+  background-attachment: fixed; min-height: 100vh;
+  color: var(--ink); font-family: var(--font-body);
   font-size: 15px; line-height: 1.5;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 28px 48px;
 }
 .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
-.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 24px; border-bottom: 1px solid var(--line); }
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 24px; border-bottom: 1px solid var(--page-line); }
+.top h1 { color: var(--page-ink); }
+.panel > .note { color: var(--page-ink-2); }
 .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
 h1 .unit { font-family: var(--font-mono); font-weight: 400; font-size: .38em; color: var(--muted); letter-spacing: 0; vertical-align: .9em; margin-left: .3em; }
@@ -67,8 +75,9 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
   font-family: var(--font-display); font-weight: 700; font-size: 17px;
   padding: 10px 16px 12px; border-bottom: 3px solid transparent; margin-bottom: -1px;
 }
-.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-.tab:hover { color: var(--ink); }
+.tab { color: var(--page-ink-2); }
+.tab[aria-selected="true"] { color: var(--page-ink); border-bottom-color: var(--page-ink); }
+.tab:hover { color: var(--page-ink); }
 :focus-visible { outline: 2px solid var(--unseen); outline-offset: 2px; border-radius: 4px; }
 
 .panel { display: flex; flex-direction: column; gap: 18px; }
@@ -143,7 +152,22 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
   display: flex; flex-direction: column; gap: 4px; position: relative; overflow: hidden;
 }
 .scen::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: var(--c); }
-.scen:hover { border-color: var(--ink-2); }
+.scen { transition: transform .15s, box-shadow .15s, border-color .15s; }
+.scen:hover { border-color: var(--c); transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(0,0,0,.45); }
+.scen[aria-checked="true"]:hover { transform: none; }
+.s-step { display: flex; align-items: center; gap: 8px; }
+.s-radio { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--muted); background: var(--surface); }
+.scen[aria-checked="true"] .s-radio { border-color: var(--c); background: radial-gradient(circle, var(--c) 0 4px, var(--surface) 5px); }
+.scen[aria-checked="true"] .s-step { color: var(--ink); font-weight: 600; }
+.picks-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.picks-head h3 { font-size: 17px; }
+.click-chip {
+  font-family: var(--font-display); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  background: #0f1317; color: #fff; padding: 4px 10px; border-radius: 999px;
+}
+.scen.hint { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 35%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .scen.hint { animation: none; } .scen:hover { transform: none; } }
 .scen[aria-checked="true"] { border-color: var(--c); background: var(--surface-2); box-shadow: 0 6px 16px -10px rgba(0,0,0,.45); }
 .s-step { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
 .s-title { font-family: var(--font-display); font-weight: 800; font-size: 17px; line-height: 1.2; }
@@ -191,6 +215,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 
 /* broadcast-style score bug: fixed dark look in both themes */
 .scorebug {
+  outline: 1px solid rgba(255,255,255,.14);
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
   background: #0f1317; color: #fff; border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius);
   padding: 8px; display: flex; flex-direction: column; gap: 7px; box-shadow: 0 10px 22px -12px rgba(0,0,0,.7);
@@ -304,21 +329,21 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
   <section class="panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test" hidden>
     <div class="testgrid">
     <div class="card picks">
-      <h3>Pick a test and see what changes</h3>
+      <div class="picks-head"><h3>Click a test to compare</h3><span class="click-chip" aria-hidden="true">Click one &darr;</span></div>
       <p class="sub">Same 197 measurements each time. Only the model, or the way test data is held out, changes.</p>
       <div class="scenarios" id="scenarios" role="radiogroup" aria-label="Test to show">
         <button class="scen" role="radio" data-scheme="random" data-model="xgb" style="--c:var(--random)">
-          <span class="s-step">1 · Common test</span><span class="s-title">XGBoost, random rows held out</span>
+          <span class="s-step"><span class="s-radio" aria-hidden="true"></span>1 · Common test</span><span class="s-title">XGBoost, random rows held out</span>
           <span class="s-desc">Rows from the same paper end up in training and in testing.</span>
           <span class="s-val"><span data-mae></span><small>mV avg error</small></span><span class="s-tag" data-tag></span>
         </button>
         <button class="scen" role="radio" data-scheme="unseen" data-model="xgb" style="--c:var(--unseen)">
-          <span class="s-step">2 · Honest test</span><span class="s-title">XGBoost, whole papers held out</span>
+          <span class="s-step"><span class="s-radio" aria-hidden="true"></span>2 · Honest test</span><span class="s-title">XGBoost, whole papers held out</span>
           <span class="s-desc">The model is tested only on papers it never saw.</span>
           <span class="s-val"><span data-mae></span><small>mV avg error</small></span><span class="s-tag" data-tag></span>
         </button>
         <button class="scen" role="radio" data-scheme="unseen" data-model="pren" style="--c:var(--pren)">
-          <span class="s-step">3 · Simple baseline</span><span class="s-title">PREN line, whole papers held out</span>
+          <span class="s-step"><span class="s-radio" aria-hidden="true"></span>3 · Simple baseline</span><span class="s-title">PREN line, whole papers held out</span>
           <span class="s-desc">One straight line on PREN, same honest test.</span>
           <span class="s-val"><span data-mae></span><small>mV avg error</small></span><span class="s-tag" data-tag></span>
         </button>
@@ -551,6 +576,7 @@ function renderScenarios() {
     b.querySelector('[data-mae]').textContent = Math.round(mae(b.dataset.scheme, b.dataset.model));
     b.querySelector('[data-tag]').textContent = tags[i];
     b.setAttribute('aria-checked', b.dataset.scheme === state.scheme && b.dataset.model === state.model);
+    b.classList.toggle('hint', !state.picked && i === 1);
   });
   const gap = (k) => { const r = mae('random', k), u = mae('unseen', k); return `${Math.round(r)} \u2192 ${Math.round(u)} mV (${u >= r ? '+' : ''}${Math.round(100 * (u / r - 1))}%)`; };
   $('gap-line').innerHTML = `The same gap appears for the other flexible models: <strong>Ridge ${gap('ridge')}</strong>, ` +
@@ -676,7 +702,7 @@ function start(saved) {
   $('tab-test').onclick = () => { state.tab = 'test'; renderTabs(); };
   $('tab-game').onclick = () => { state.tab = 'game'; renderTabs(); };
   document.querySelectorAll('#scenarios .scen').forEach((b) => {
-    b.onclick = () => { state.scheme = b.dataset.scheme; state.model = b.dataset.model; renderTest(); };
+    b.onclick = () => { state.picked = true; state.scheme = b.dataset.scheme; state.model = b.dataset.model; renderTest(); };
   });
   $('fold').onclick = (e) => { const v = e.target.dataset.v; if (v != null) { state.fold = +v; renderStrip(); } };
   $('guess').oninput = (e) => { state.game.guess = +e.target.value; $('guess-out').textContent = state.game.guess; renderScale(); };
