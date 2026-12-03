@@ -72,7 +72,7 @@ Most importances on unseen papers can't be distinguished from zero, given the fo
 
 [Epit Blind Test](https://terrys01.github.io/pitting-potential-prediction/) is a two-tab page built from the development predictions. It opens on "Beat the model" and is published with GitHub Pages from `docs/index.html`.
 
-1. **Beat the model:** you guess Epit for a real measurement, then compare your guess with XGBoost (and its 90% interval) and the PREN line on a running scoreboard.
+1. **Beat the model:** a 10-round game ("Round 3 / 10"). You guess Epit for a real measurement, then compare your guess with XGBoost (and its 90% interval) and the PREN line on a running scoreboard, with a final score after round 10.
 2. **How was it tested?** A toggle switches between random rows and whole papers. The points slide to their unseen-paper predictions while XGBoost's error counts up from 153 to 280 mV.
 
 ## 8. Limitations and next steps
