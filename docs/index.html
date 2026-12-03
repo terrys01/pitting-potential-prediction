@@ -3,7 +3,7 @@
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* Layout: one column page, two tabs; tab 1 (default) = "Beat the model": single game card + scoreboard; tab 2 = "How was it tested?": split strip + parity plot side by side, gap chart below. */
 :root {
@@ -29,7 +29,7 @@
   --cell-train: #d3dae0;
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 10px;
 }
 @media (prefers-color-scheme: dark) {
@@ -219,6 +219,11 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .gb-row { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 10px; border-radius: 6px; background: var(--surface-2); font-size: 14px; }
 .gb-row b { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--random); font-variant-numeric: tabular-nums; }
 .gb-row.calm b { color: var(--muted); }
+.map-key { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.map-key span { display: inline-flex; align-items: center; gap: 8px; }
+.mk-sq { width: 11px; height: 11px; border-radius: 2px; background: var(--ink-2); }
+.mk-cl { display: grid; grid-template-columns: repeat(3, 7px); gap: 2px; padding: 3px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); }
+.mk-cl i { width: 7px; height: 7px; border-radius: 1.5px; background: var(--ink-2); }
 .chart-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; font-weight: 600; color: var(--ink); }
 .ck-item { display: inline-flex; align-items: center; gap: 7px; }
 .ck-item b { color: var(--muted); font-size: 12px; }
@@ -236,7 +241,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .metric .v small { font-family: var(--font-mono); font-weight: 400; font-size: 14px; color: var(--muted); margin-left: 4px; }
 .metric.delta .v { font-size: 22px; }
 .chart { width: 100%; height: auto; display: block; overflow: visible; }
-.chart text { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.chart text { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums; }
 .chart .axis-title { fill: var(--ink-2); font-family: var(--font-body); font-size: 12px; }
 .chart .gridline { stroke: var(--grid); stroke-width: 1; }
 .chart .diag { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
@@ -404,7 +409,10 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
     </div>
       <div class="card">
         <h3>Which measurements are held out?</h3>
-        <p class="sub">1 square = 1 measurement &middot; 1 cluster = 1 paper</p>
+        <div class="map-key">
+          <span><i class="mk-sq"></i>= 1 measurement</span>
+          <span><i class="mk-cl"><i></i><i></i><i></i><i></i><i></i><i></i></i>= 1 paper</span>
+        </div>
         <div class="control"><span>Fold</span><div class="seg small" id="fold"></div></div>
         <div class="strip" id="strip"></div>
         <div class="legend">
