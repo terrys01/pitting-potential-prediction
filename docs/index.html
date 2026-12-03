@@ -224,9 +224,7 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 </style>
 <div class="wrap">
   <header>
-    <span class="eyebrow">Stainless steels in chloride · pitting potential, mV vs SCE · CRA database (Nyby et al. 2021)</span>
     <h1>Epit Blind Test</h1>
-    <p class="lede">Can a machine-learning model predict the pitting potential of a stainless steel from a study it has never seen? It depends on how you test it.</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -314,7 +312,7 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
         </div>
         <div class="result" id="result" aria-live="polite"></div>
         <p class="source" id="source"></p>
-        <p class="note">&mdash; = not reported in the source paper. PREN = Cr + 3.3 Mo + 16 N. Both models are predicting a paper they never saw during training. XGBoost uses composition plus pH, temperature, chloride and scan rate; the PREN line maps PREN to Epit with one straight line. The shaded band around XGBoost is its 90% conformal interval.</p>
+        <p class="note">Data: CRA database (Nyby et al. 2021), Epit in mV vs SCE. &mdash; = not reported in the source paper. PREN = Cr + 3.3 Mo + 16 N. Both models are predicting a paper they never saw during training. XGBoost uses composition plus pH, temperature, chloride and scan rate; the PREN line maps PREN to Epit with one straight line. The shaded band around XGBoost is its 90% conformal interval.</p>
       </div>
     </div>
   </section>
@@ -610,7 +608,7 @@ function renderGame() {
     }
     $('result').innerHTML = html;
     $('source').textContent = `Paper ${r.s + 1}: ${refs[r.s].ref}${refs[r.s].doi ? ' \u00b7 doi ' + refs[r.s].doi : ''}`;
-  } else { $('result').innerHTML = ''; $('source').textContent = 'The source paper is revealed after you lock in.'; }
+  } else { $('result').innerHTML = ''; $('source').textContent = ''; }
   renderScale(); renderScore();
 }
 /* ---------- tabs + wiring ---------- */
