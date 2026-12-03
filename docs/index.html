@@ -68,10 +68,6 @@ body {
 .howto p { margin: 0; }
 .howto b { color: var(--ink); }
 .howto #reset { margin-left: auto; }
-.legend-key { display: flex; align-items: center; gap: 6px; }
-.k-big, .k-small { background: #0f1317; color: #fff; border-radius: 4px; padding: 0 7px; font-variant-numeric: tabular-nums; }
-.k-big { font-family: var(--font-display); font-weight: 800; font-size: 17px; }
-.k-small { font-family: var(--font-mono); font-size: 12px; color: #a9b3bb; padding: 3px 7px; margin-left: 10px; }
 .btn.small { padding: 5px 12px; font-size: 13px; }
 .panel > .note { color: var(--page-ink-2); }
 .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -432,8 +428,7 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
   <section class="panel" id="panel-game" role="tabpanel" aria-labelledby="tab-game">
     <div class="game">
       <div class="howto">
-        <p><b>How to play:</b> guess Epit for each measurement. The closest guess wins the round.</p>
-        <p class="legend-key"><span class="k-big">3</span> rounds won <span class="k-small">209 mV</span> average error so far</p>
+        <p><b>How to play:</b> guess Epit for each measurement. The closest guess with lowest error wins the round.</p>
         <button class="btn secondary small" id="reset">Restart</button>
       </div>
       <div class="scorebug" aria-label="Scoreboard">
