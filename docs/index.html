@@ -67,7 +67,6 @@ body {
 .howto { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 14px; color: var(--ink-2); }
 .howto p { margin: 0; }
 .howto b { color: var(--ink); }
-.howto #reset { margin-left: auto; }
 .btn.small { padding: 5px 12px; font-size: 13px; }
 .panel > .note { color: var(--page-ink-2); }
 .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -279,8 +278,6 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .pip { height: 7px; border-radius: 2px; background: #2d353b; }
 .pip.now { background: #f2f4f5; }
 .sb-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: #a9b3bb; }
-.sb-reset { appearance: none; cursor: pointer; background: none; color: #fff; border: 1px solid #4a545c; border-radius: 999px; padding: 3px 12px; font: 600 12px var(--font-body); flex: none; }
-.sb-reset:hover { border-color: #fff; }
 .short { display: none; }
 @media (max-width: 480px) {
   .sb-clock { padding: 4px 7px; } .sb-clock .k { font-size: 8px; } .sb-clock .v { font-size: 20px; } .sb-clock .v small { font-size: 11px; }
@@ -429,7 +426,6 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
     <div class="game">
       <div class="howto">
         <p><b>How to play:</b> guess Epit for each measurement. The closest guess with lowest error wins the round.</p>
-        <button class="btn secondary small" id="reset">Restart</button>
       </div>
       <div class="scorebug" aria-label="Scoreboard">
         <div class="sb-main">
@@ -762,7 +758,6 @@ function start(saved) {
     if (g.pos >= rows.length) { g.order = shuffle(rows.length); g.pos = 0; }
     renderGame(); $('guess').focus();
   };
-  $('reset').onclick = () => { state.game = newGame(); renderGame(); };
   renderTabs(); renderTest(); renderGame();
 }
 start({});
