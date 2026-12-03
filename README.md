@@ -120,7 +120,7 @@ The interactive demo, *Epit Blind Test*, is at https://terrys01.github.io/pittin
 `docs/index.html`, one self-contained page with its data inlined; it loads nothing except
 Google Fonts. It opens on the first of its two tabs:
 
-1. **Beat the model:** guess Epit for 10 real measurements against the model, with a final score.
+1. **Beat the model:** guess Epit for 10 real measurements against XGBoost and the PREN line; the closest guess wins each round.
 2. **How was it tested?** Switch between random-row and whole-paper testing.
 
 GitHub Pages publishes the `docs/` folder (**Settings → Pages → Deploy from a branch**,

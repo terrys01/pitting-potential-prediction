@@ -21,6 +21,7 @@
   --pren: #eda100;
   --random-soft: #fbe1d6;
   --unseen-soft: #d6e6f8;
+  --pren-soft: #fbedc9;
   --cell-train: #dde3e8;
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -33,7 +34,7 @@
     --bg: #121518; --surface: #1b1f23; --surface-2: #22272c;
     --ink: #eef1f3; --ink-2: #b8c0c7; --muted: #87919a; --line: #343b42; --grid: #2a3036;
     --random: #d95926; --unseen: #3987e5; --you: #199e70; --pren: #c98500;
-    --random-soft: #3d261c; --unseen-soft: #1c2d42; --cell-train: #2e353b;
+    --random-soft: #3d261c; --unseen-soft: #1c2d42; --pren-soft: #3a2f12; --cell-train: #2e353b;
   }
 }
 :root[data-theme="dark"] {
@@ -41,7 +42,7 @@
   --bg: #121518; --surface: #1b1f23; --surface-2: #22272c;
   --ink: #eef1f3; --ink-2: #b8c0c7; --muted: #87919a; --line: #343b42; --grid: #2a3036;
   --random: #d95926; --unseen: #3987e5; --you: #199e70; --pren: #c98500;
-  --random-soft: #3d261c; --unseen-soft: #1c2d42; --cell-train: #2e353b;
+  --random-soft: #3d261c; --unseen-soft: #1c2d42; --pren-soft: #3a2f12; --cell-train: #2e353b;
 }
 * { box-sizing: border-box; }
 body {
@@ -124,22 +125,66 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 
 /* tab 1: Beat the model */
 .game { display: flex; flex-direction: column; gap: 14px; }
-.scoreboard {
+
+/* broadcast-style score bug: fixed dark look in both themes */
+.scorebug {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
-  padding: 12px 14px; gap: 10px; box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .35);
+  background: #0f1317; color: #fff; border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius);
+  padding: 8px; display: flex; flex-direction: column; gap: 7px; box-shadow: 0 10px 22px -12px rgba(0,0,0,.7);
 }
-.score-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.score-head .sub { margin: 0; flex: 1; }
-.btn.small { padding: 6px 12px; font-size: 13px; }
-.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 6px; }
-@media (max-width: 480px) { .spec { padding: 4px 6px; } .spec .v { font-size: 13px; } .spec .k { font-size: 9px; } }
-.spec { background: var(--surface-2); border-radius: 6px; padding: 4px 8px; display: flex; flex-direction: column; gap: 0; min-width: 0; }
-.spec .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.spec .v { font-family: var(--font-mono); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.3; }
-.spec .v small { font-size: 11px; color: var(--muted); }
-.spec.pren { outline: 1px dashed var(--line); }
-.group-label { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 0 0 -6px; }
+.sb-main { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sb-clock {
+  background: #f2f4f5; color: #0f1317; border-radius: 6px; padding: 4px 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-display);
+}
+.sb-clock .k { font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.sb-clock .v { font-size: 28px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.sb-clock .v small { font-size: 14px; opacity: .55; }
+.team {
+  position: relative; background: #1d2328; border: 2px solid transparent; border-radius: 6px; overflow: hidden;
+  padding: 6px 10px 6px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px;
+}
+.team::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c); }
+.team .t-name { font-family: var(--font-display); font-weight: 800; font-size: 14px; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team .t-err { grid-column: 1; font-family: var(--font-mono); font-size: 12px; color: #a9b3bb; white-space: nowrap; }
+.team .t-score { grid-column: 2; grid-row: 1 / span 2; font-family: var(--font-display); font-weight: 800; font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; }
+.team.lead { border-color: var(--c); background: #252d33; }
+.team.lead .t-name::after { content: ' \25B2'; color: var(--c); }
+.sb-pips { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
+.pip { height: 7px; border-radius: 2px; background: #2d353b; }
+.pip.now { background: #f2f4f5; }
+.sb-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: #a9b3bb; }
+.sb-reset { appearance: none; cursor: pointer; background: none; color: #fff; border: 1px solid #4a545c; border-radius: 999px; padding: 3px 12px; font: 600 12px var(--font-body); flex: none; }
+.sb-reset:hover { border-color: #fff; }
+.short { display: none; }
+@media (max-width: 480px) {
+  .sb-clock { padding: 4px 7px; } .sb-clock .k { font-size: 8px; } .sb-clock .v { font-size: 20px; } .sb-clock .v small { font-size: 11px; }
+  .team { padding: 5px 6px 5px 11px; column-gap: 4px; } .team::before { width: 5px; }
+  .team .t-name { font-size: 12px; } .team .t-err { font-size: 10px; } .team .t-score { font-size: 28px; }
+  .full { display: none; } .short { display: inline; }
+}
+
+/* measurement card: two stat panels, like a team-stats graphic */
+.match-head { display: flex; flex-direction: column; gap: 2px; }
 .solution { font-size: 13px; color: var(--ink-2); margin: 0; }
+.stat-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat-panel { background: var(--surface-2); border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.sp-title {
+  background: #0f1317; color: #fff; padding: 6px 10px;
+  font-family: var(--font-display); font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+}
+.sp-title span { color: #a9b3bb; font-weight: 600; letter-spacing: .04em; text-transform: none; margin-left: 4px; }
+.stat-panel dl { margin: 0; }
+.stat { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--line); }
+.stat:first-child { border-top: 0; }
+.stat dt { font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.stat dd { margin: 0; font-family: var(--font-mono); font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat dd small { font-size: 11px; color: var(--muted); margin-left: 3px; }
+.stat.na dd { color: var(--muted); }
+.stat.key { background: var(--pren-soft); }
+.stat.key dt { color: var(--ink); }
+@media (max-width: 480px) { .stat { padding: 5px 8px; } .stat dt { font-size: 12px; } .stat dd { font-size: 15px; } .sp-title { font-size: 11px; padding: 5px 8px; } }
+
 .guess-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .guess-row label { font-weight: 600; font-size: 14px; }
 .guess-val { font-family: var(--font-display); font-weight: 800; font-size: 34px; font-variant-numeric: tabular-nums; min-width: 4.5ch; text-align: right; color: var(--you); }
@@ -152,18 +197,26 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 }
 .btn.secondary { background: transparent; color: var(--ink); }
 .btn:disabled { opacity: .35; cursor: not-allowed; }
-.result { margin: 0; font-weight: 600; min-height: 1.5em; white-space: pre-line; }
+
+/* round result + full-time banners */
+.result { display: flex; flex-direction: column; gap: 10px; }
+.banner { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.b-top {
+  background: #0f1317; color: #fff; padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: .04em; text-transform: uppercase;
+}
+.b-top .k { color: #a9b3bb; font-size: 13px; letter-spacing: .12em; }
+.b-top .w { color: var(--c); }
+.b-errs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.b-err { padding: 6px 10px; border-left: 5px solid var(--c); display: flex; flex-direction: column; min-width: 0; }
+.b-err + .b-err { border-left-width: 5px; }
+.b-err .k { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-err .v { font-family: var(--font-mono); font-size: 18px; font-variant-numeric: tabular-nums; }
+.b-err .v small { font-size: 11px; color: var(--muted); margin-left: 3px; }
+.b-err.win { background: var(--surface-2); }
+.b-err.win .v { font-weight: 700; }
+.b-note { margin: 0; padding: 7px 12px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
 .source { font-size: 12px; color: var(--muted); margin: 0; }
-.score { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.score-row { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 2px solid transparent; min-width: 0; }
-.score-row.lead { border-color: var(--ink); }
-.score-row .name { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.score-row .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
-.score-row .err { font-family: var(--font-mono); font-size: 20px; font-variant-numeric: tabular-nums; }
-.score-row .err small { font-size: 11px; color: var(--muted); margin-left: 3px; }
-.score-row .meta { font-size: 11px; color: var(--muted); }
-.score-row.lead .meta { color: var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-@media (max-width: 480px) { .score-row { padding: 6px 8px; } .score-row .err { font-size: 17px; } .score-head .sub { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) {
   .pt, .cell { transition: none; }
 }
@@ -231,24 +284,26 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 
   <section class="panel" id="panel-game" role="tabpanel" aria-labelledby="tab-game">
     <div class="game">
-      <div class="card scoreboard" aria-label="Scoreboard">
-        <div class="score-head">
-          <h3>Scoreboard</h3>
-          <p class="sub" id="score-sub">Average error, lower is better</p>
-          <button class="btn secondary small" id="reset">Start over</button>
+      <div class="scorebug" aria-label="Scoreboard">
+        <div class="sb-main">
+          <div class="sb-clock"><span class="k">ROUND</span><span class="v" id="sb-round"></span></div>
+          <div id="score" style="display:contents"></div>
         </div>
-        <div class="score" id="score" aria-live="polite"></div>
+        <div class="sb-pips" id="sb-pips" aria-hidden="true"></div>
+        <div class="sb-foot">
+          <span>Closest guess wins the round &middot; small number = average error</span>
+          <button class="sb-reset" id="reset">Restart</button>
+        </div>
       </div>
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
-          <h2 id="round-title">Mystery measurement</h2>
-          <span class="eyebrow" id="round-count"></span>
+        <div class="match-head">
+          <h2>Mystery measurement</h2>
+          <p class="solution" id="solution"></p>
         </div>
-        <p class="group-label">Alloy composition (wt%)</p>
-        <div class="specs" id="spec-comp"></div>
-        <p class="group-label">Test conditions</p>
-        <div class="specs" id="spec-env"></div>
-        <p class="solution" id="solution"></p>
+        <div class="stat-panels">
+          <div class="stat-panel"><div class="sp-title">Alloy<span>wt%</span></div><dl id="spec-comp"></dl></div>
+          <div class="stat-panel"><div class="sp-title">Test conditions</div><dl id="spec-env"></dl></div>
+        </div>
         <div class="guess-row">
           <label for="guess">Your guess for Epit</label>
           <span class="guess-val"><span id="guess-out">280</span><small>mV vs SCE</small></span>
@@ -260,9 +315,9 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
           <button class="btn" id="lock">Lock in my guess</button>
           <button class="btn secondary" id="next" disabled>Next measurement</button>
         </div>
-        <p class="result" id="result" aria-live="polite"></p>
+        <div class="result" id="result" aria-live="polite"></div>
         <p class="source" id="source"></p>
-        <p class="note">Both models are predicting a paper they never saw during training. XGBoost uses composition plus pH, temperature, chloride and scan rate. The PREN line maps PREN to Epit with one straight line. The shaded band around XGBoost is its 90% conformal interval.</p>
+        <p class="note">&mdash; = not reported in the source paper. PREN = Cr + 3.3 Mo + 16 N. Both models are predicting a paper they never saw during training. XGBoost uses composition plus pH, temperature, chloride and scan rate; the PREN line maps PREN to Epit with one straight line. The shaded band around XGBoost is its 90% conformal interval.</p>
       </div>
     </div>
   </section>
@@ -466,8 +521,20 @@ const ROUNDS = 10;   // rounds per game
 function newGame() { return { order: shuffle(rows.length), pos: 0, revealed: false, guess: 280, hist: [] }; }
 const gameOver = () => state.game.revealed && state.game.hist.length >= ROUNDS;
 const gameRow = () => rows[state.game.order[state.game.pos % rows.length]];
-function spec(k, v, unit, cls) {
-  return `<div class="spec${cls ? ' ' + cls : ''}"><span class="k">${k}</span><span class="v">${v}${unit ? ` <small>${unit}</small>` : ''}</span></div>`;
+const TEAMS = [['you', 'You', 'var(--you)', 'You'], ['xgb', 'XGBoost', 'var(--unseen)', 'XGB'], ['pren', 'PREN line', 'var(--pren)', 'PREN']];
+const tname = (name, short) => `<span class="full">${name}</span><span class="short">${short}</span>`;
+const team = (k) => TEAMS.find((x) => x[0] === k);
+const winners = (h) => { const m = Math.min(h.you, h.xgb, h.pren); return TEAMS.map((x) => x[0]).filter((k) => h[k] - m < 0.5); };
+const avgErr = (hist, k) => hist.reduce((a, x) => a + x[k], 0) / hist.length;
+function tally(hist) { const w = { you: 0, xgb: 0, pren: 0 }; hist.forEach((h) => winners(h).forEach((k) => w[k]++)); return w; }
+function leader(hist) {
+  if (!hist.length) return null;
+  const w = tally(hist);
+  return TEAMS.map((x) => x[0]).sort((a, b) => w[b] - w[a] || avgErr(hist, a) - avgErr(hist, b))[0];
+}
+function stat(k, v, unit, cls) {
+  const na = v == null;
+  return `<div class="stat${na ? ' na' : ''}${cls ? ' ' + cls : ''}"><dt>${k}</dt><dd>${na ? '&mdash;' : v}${!na && unit ? `<small>${unit}</small>` : ''}</dd></div>`;
 }
 function clFmt(c) { return c >= 0.01 ? (+c).toFixed(c >= 1 ? 2 : 3) : (+c).toPrecision(2); }
 const S = { W: 680, l: 96, r: 18, lanes: { you: 38, xgb: 70, pren: 102 }, axis: 122 };
@@ -504,47 +571,51 @@ function valueLabel(svg, v, y, obs) {
   txt(svg, right ? x + 12 : x - 12, y + 4, Math.round(v), { 'text-anchor': right ? 'start' : 'end', style: 'fill:var(--ink-2)' });
 }
 function renderScore() {
-  const h = state.game.hist, n = h.length;
-  const avg = (k) => (n ? h.reduce((a, x) => a + x[k], 0) / n : null);
-  const items = [['you', 'You', 'var(--you)'], ['xgb', 'XGBoost', 'var(--unseen)'], ['pren', 'PREN line', 'var(--pren)']];
-  const best = n ? items.map(([k]) => avg(k)).reduce((m, v, i, a) => (v < a[m] ? i : m), 0) : -1;
-  $('score').innerHTML = items.map(([k, name, color], i) =>
-    `<div class="score-row${i === best ? ' lead' : ''}"><span class="name"><span class="dot" style="background:${color}"></span>${name}</span>` +
-    `<span class="err">${n ? Math.round(avg(k)) : '–'}<small>${n ? 'mV' : ''}</small></span>` +
-    (i === best ? '<span class="meta">Leading</span>' : '') + '</div>').join('');
-  $('score-sub').textContent = n ? `Average error over ${n} ${n === 1 ? 'round' : 'rounds'}, lower is better` : 'Average error, lower is better';
+  const g = state.game, h = g.hist, n = h.length, w = tally(h), lead = leader(h);
+  $('sb-round').innerHTML = `${Math.min(n + (g.revealed ? 0 : 1), ROUNDS)}<small>/${ROUNDS}</small>`;
+  $('score').innerHTML = TEAMS.map(([k, name, c, short]) =>
+    `<div class="team${k === lead ? ' lead' : ''}" style="--c:${c}"><span class="t-name">${tname(name, short)}</span>` +
+    `<span class="t-score">${w[k]}</span><span class="t-err">${n ? Math.round(avgErr(h, k)) + ' mV' : '&ndash;'}</span></div>`).join('');
+  const pips = $('sb-pips'); pips.style.setProperty('--n', ROUNDS);
+  pips.innerHTML = Array.from({ length: ROUNDS }, (_, i) => {
+    if (i < n) { const ws = winners(h[i]); return `<span class="pip" style="background:${ws.length === 1 ? team(ws[0])[2] : '#8a949c'}"></span>`; }
+    return `<span class="pip${i === n && !g.revealed ? ' now' : ''}"></span>`;
+  }).join('');
+}
+function errCells(e, ws) {
+  return '<div class="b-errs">' + TEAMS.map(([k, name, c]) =>
+    `<div class="b-err${ws.includes(k) ? ' win' : ''}" style="--c:${c}"><span class="k">${name}</span><span class="v">${Math.round(e[k])}<small>mV off</small></span></div>`).join('') + '</div>';
 }
 function renderGame() {
   const g = state.game, r = gameRow();
-  $('round-count').textContent = `Round ${g.hist.length + (g.revealed ? 0 : 1)} / ${ROUNDS}`;
-  $('spec-comp').innerHTML = spec('Cr', fmt(r.Cr, 2)) + spec('Ni', r.Ni == null ? 'not reported' : fmt(r.Ni, 2)) + spec('Mo', fmt(r.Mo, 2)) + spec('N', fmt(r.N, 3)) + spec('PREN', fmt(r.PREN, 1), '', 'pren');
-  $('spec-env').innerHTML = spec('[Cl⁻]', clFmt(r.Cl), 'M') + spec('pH', r.pH == null ? 'not reported' : fmt(r.pH, 1)) + spec('Temp', r.T == null ? 'not reported' : fmt(r.T, 0), r.T == null ? '' : '°C') + spec('Scan rate', r.scan == null ? 'not reported' : r.scan, r.scan == null ? '' : 'mV/s');
+  $('spec-comp').innerHTML = stat('Cr', fmt(r.Cr, 2)) + stat('Ni', r.Ni == null ? null : fmt(r.Ni, 2)) + stat('Mo', fmt(r.Mo, 2)) + stat('N', fmt(r.N, 3)) + stat('PREN', fmt(r.PREN, 1), '', 'key');
+  $('spec-env').innerHTML = stat('Cl\u207b', clFmt(r.Cl), 'M') + stat('pH', r.pH == null ? null : fmt(r.pH, 1)) + stat('Temp', r.T == null ? null : fmt(r.T, 0), '\u00b0C') + stat('Scan rate', r.scan, 'mV/s');
   $('solution').textContent = 'Solution: ' + r.sol;
   $('guess').value = g.guess; $('guess').disabled = g.revealed;
   $('guess-out').textContent = g.guess;
   $('lock').disabled = g.revealed; $('next').disabled = !g.revealed;
   $('next').textContent = gameOver() ? 'Play again' : g.hist.length === ROUNDS - 1 && g.revealed ? 'Last measurement' : 'Next measurement';
   if (g.revealed) {
-    const last = g.hist[g.hist.length - 1];
-    const e = { you: last.you, xgb: last.xgb, pren: last.pren };
-    let msg;
-    if (e.you <= e.xgb && e.you <= e.pren) msg = `You beat both models. You were off by ${Math.round(e.you)} mV, XGBoost by ${Math.round(e.xgb)}, PREN by ${Math.round(e.pren)}.`;
-    else if (e.you <= e.xgb || e.you <= e.pren) { const lost = e.xgb < e.pren ? 'XGBoost' : 'the PREN line', beat = e.xgb < e.pren ? 'the PREN line' : 'XGBoost'; msg = `You beat ${beat} but not ${lost}. You were off by ${Math.round(e.you)} mV, XGBoost by ${Math.round(e.xgb)}, PREN by ${Math.round(e.pren)}.`; }
-    else msg = `Both models were closer this time. You were off by ${Math.round(e.you)} mV, XGBoost by ${Math.round(e.xgb)}, PREN by ${Math.round(e.pren)}.`;
+    const n = g.hist.length, last = g.hist[n - 1], ws = winners(last);
+    const head = ws.length > 1 ? '<span class="w" style="--c:#f2f4f5">Tie</span>'
+      : `<span class="w" style="--c:${team(ws[0])[2]}">${ws[0] === 'you' ? 'You win' : team(ws[0])[1] + ' wins'}</span>`;
     const inside = Math.abs(r.obs - r.g_xgb) <= r.hw_xgb;
-    let final = '';
+    let html = `<div class="banner"><div class="b-top"><span class="k">Round ${n}</span>${head}</div>${errCells(last, ws)}` +
+      `<p class="b-note">Measured ${Math.round(r.obs)} mV. It fell ${inside ? 'inside' : 'outside'} the XGBoost 90% interval.</p></div>`;
     if (gameOver()) {
-      const avg = (k) => Math.round(g.hist.reduce((a, x) => a + x[k], 0) / g.hist.length);
-      const you = avg('you'), x = avg('xgb'), pr = avg('pren');
-      final = `\n\nGame over! Over ${ROUNDS} rounds you averaged ${you} mV off, XGBoost ${x} and the PREN line ${pr}. ` +
-        (you <= x && you <= pr ? 'You beat both models.' : you <= x || you <= pr ? 'You beat one of the two models.' : 'Both models beat you this time.');
+      const w = tally(g.hist), lead = leader(g.hist);
+      const avg = { you: avgErr(g.hist, 'you'), xgb: avgErr(g.hist, 'xgb'), pren: avgErr(g.hist, 'pren') };
+      const verdict = lead === 'you' ? 'You beat the models!' : `${team(lead)[1]} wins the game.`;
+      html += `<div class="banner"><div class="b-top"><span class="k">Full time</span>` +
+        TEAMS.map(([k, name, c, short]) => `<span class="w" style="--c:${c}">${tname(name, short)} ${w[k]}</span>`).join('<span class="k">&middot;</span>') + `</div>` +
+        `<div class="b-errs">${TEAMS.map(([k, name, c]) => `<div class="b-err${k === lead ? ' win' : ''}" style="--c:${c}"><span class="k">${name}</span><span class="v">${Math.round(avg[k])}<small>mV avg</small></span></div>`).join('')}</div>` +
+        `<p class="b-note"><strong>${verdict}</strong> Rounds won over ${ROUNDS} rounds; ties on rounds go to the lower average error.</p></div>`;
     }
-    $('result').textContent = msg + (inside ? ' The measured value fell inside the XGBoost 90% interval.' : ' The measured value fell outside the XGBoost 90% interval.') + final;
-    $('source').textContent = `Paper ${r.s + 1}: ${refs[r.s].ref}${refs[r.s].doi ? ' · doi ' + refs[r.s].doi : ''}`;
-  } else { $('result').textContent = ''; $('source').textContent = 'The source paper is revealed after you lock in.'; }
+    $('result').innerHTML = html;
+    $('source').textContent = `Paper ${r.s + 1}: ${refs[r.s].ref}${refs[r.s].doi ? ' \u00b7 doi ' + refs[r.s].doi : ''}`;
+  } else { $('result').innerHTML = ''; $('source').textContent = 'The source paper is revealed after you lock in.'; }
   renderScale(); renderScore();
 }
-
 /* ---------- tabs + wiring ---------- */
 function renderTabs() {
   const test = state.tab === 'test';
