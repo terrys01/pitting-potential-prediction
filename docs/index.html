@@ -61,6 +61,18 @@ body {
 .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
 .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 24px; border-bottom: 1px solid var(--page-line); }
 .top h1 { color: var(--page-ink); }
+.title-block { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; }
+.kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.proj { margin: 0; font-size: 16px; font-weight: 600; color: var(--page-ink-2); }
+.howto { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 14px; color: var(--ink-2); }
+.howto p { margin: 0; }
+.howto b { color: var(--ink); }
+.howto #reset { margin-left: auto; }
+.legend-key { display: flex; align-items: center; gap: 6px; }
+.k-big, .k-small { background: #0f1317; color: #fff; border-radius: 4px; padding: 0 7px; font-variant-numeric: tabular-nums; }
+.k-big { font-family: var(--font-display); font-weight: 800; font-size: 17px; }
+.k-small { font-family: var(--font-mono); font-size: 12px; color: #a9b3bb; padding: 3px 7px; margin-left: 10px; }
+.btn.small { padding: 5px 12px; font-size: 13px; }
 .panel > .note { color: var(--page-ink-2); }
 .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
@@ -104,9 +116,13 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 @media (min-width: 1100px) {
   body { padding-block: 14px 18px; }
   .wrap { max-width: 1320px; gap: 12px; }
-  h1 { font-size: 34px; padding-bottom: 8px; }
+  h1 { font-size: 34px; }
   .testgrid { grid-template-columns: 360px minmax(0, 1fr) minmax(0, 1fr); }
   .picks > .sub { display: none; }
+  .scenarios { gap: 6px; }
+  .scen { padding: 8px 12px; gap: 2px; }
+  .gb-row { padding: 2px 10px; }
+  .gap-block { gap: 3px; }
   .testgrid .picks { grid-column: auto; }
   .card.play { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "panels main" "notes main"; column-gap: 24px; row-gap: 12px; align-items: start; }
   .play .stat-panels { grid-area: panels; }
@@ -117,11 +133,26 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 @media (min-width: 1100px) and (max-height: 760px) {
   body { padding-block: 8px 10px; }
   .wrap { gap: 10px; }
-  h1 { font-size: 28px; padding-bottom: 4px; }
+  h1 { font-size: 28px; }
+  .title-block { padding-bottom: 6px; gap: 0; }
+  .proj { font-size: 14px; }
+  .kicker { font-size: 11px; }
+  .howto { font-size: 13px; }
+  .stat { padding: 3px 10px; }
+  #scale { max-height: 96px; }
+  .s-tag { display: none; }
+  .play .game-notes { gap: 5px; }
+  .game-notes dd { font-size: 13px; }
+  .card.play { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .game-notes > div { grid-template-columns: 6.5em minmax(0, 1fr); }
   .tab { padding: 6px 14px 8px; font-size: 16px; }
   .scorebug { padding: 6px; gap: 5px; }
-  .team .t-score { font-size: 32px; }
-  .sb-clock .v { font-size: 24px; }
+  .team .t-score { font-size: 26px; }
+  .team { padding: 3px 10px 3px 14px; }
+  .sb-clock .v { font-size: 20px; }
+  .sb-clock { padding: 2px 10px; }
+  .pip { height: 5px; }
+  h1 { font-size: 26px; }
   .card { padding: 14px; gap: 10px; }
   .stat { padding: 4px 10px; }
   #scale { max-height: 110px; }
@@ -129,7 +160,11 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
   .play-main { gap: 9px; }
   #guess-help { display: none; }
   .b-err { padding: 6px 10px; }
-  .b-err .v { font-size: 28px; }
+  .b-err .v { font-size: 24px; }
+  .b-top { padding: 5px 12px; font-size: 15px; }
+  .b-note { font-size: 12px; }
+  .b-note .rule { display: none; }
+  .b-top .full { display: none; } .b-top .short { display: inline; }
   #parity { max-height: 380px; }
   .scen { padding: 8px 12px; }
 }
@@ -332,7 +367,11 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 </style>
 <div class="wrap">
   <header class="top">
-    <h1>Epit Blind Test</h1>
+    <div class="title-block">
+      <span class="kicker">Interactive demo &middot; MASC 520 project &middot; Terry&nbsp;Kim</span>
+      <h1>Epit Blind Test</h1>
+      <p class="proj">Can ML Predict Stainless-Steel Pitting Potential for Unseen Studies?</p>
+    </div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-game" aria-controls="panel-game" aria-selected="true">Beat the model</button>
       <button class="tab" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false">How was it tested?</button>
@@ -382,25 +421,25 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
           <div class="metric"><span class="k">R² (pooled)</span><span class="v"><span id="m-r2">0</span></span></div>
         </div>
         <svg class="chart" id="parity" viewBox="0 0 460 400" role="img" aria-label="Parity plot of predicted versus measured pitting potential"></svg>
-        <p class="note">Points on the dashed line are perfect predictions. Hover a point for its details.</p>
+        <p class="note">Dashed line = perfect prediction. Hover a point for details.<br>197 measurements &middot; 24 papers &middot; 5-fold cross-validation &middot; final-test papers not shown</p>
       </div>
     </div>
 
-    <p class="note">197 measurements &middot; 24 papers &middot; 5-fold cross-validation &middot; final-test papers not shown</p>
   </section>
 
   <section class="panel" id="panel-game" role="tabpanel" aria-labelledby="tab-game">
     <div class="game">
+      <div class="howto">
+        <p><b>How to play:</b> guess Epit for each measurement. The closest guess wins the round.</p>
+        <p class="legend-key"><span class="k-big">3</span> rounds won <span class="k-small">209 mV</span> average error so far</p>
+        <button class="btn secondary small" id="reset">Restart</button>
+      </div>
       <div class="scorebug" aria-label="Scoreboard">
         <div class="sb-main">
           <div class="sb-clock"><span class="k">ROUND</span><span class="v" id="sb-round"></span></div>
           <div id="score" style="display:contents"></div>
         </div>
         <div class="sb-pips" id="sb-pips" aria-hidden="true"></div>
-        <div class="sb-foot">
-          <span>Closest guess wins the round &middot; small number = average error</span>
-          <button class="sb-reset" id="reset">Restart</button>
-        </div>
       </div>
       <div class="card play">
         <div class="stat-panels">
@@ -688,7 +727,7 @@ function renderGame() {
       fin = `<div class="banner"><div class="b-top"><span class="k">Full time</span>` +
         TEAMS.map(([k, name, c, short]) => `<span class="w" style="--c:${c}">${tname(name, short)} ${w[k]}</span>`).join('<span class="k">&middot;</span>') + `</div>` +
         `<div class="b-errs">${TEAMS.map(([k, name, c]) => `<div class="b-err${k === lead ? ' win' : ''}" style="--c:${c}"><span class="k">${name}</span><span class="v">${Math.round(avg[k])}<small>mV avg</small></span></div>`).join('')}</div>` +
-        `<p class="b-note"><strong>${verdict}</strong> Rounds won over ${ROUNDS} rounds; ties on rounds go to the lower average error.</p></div>`;
+        `<p class="b-note"><strong>${verdict}</strong><span class="rule"> Rounds won over ${ROUNDS} rounds; ties on rounds go to the lower average error.</span></p></div>`;
     }
     $('final').innerHTML = fin; $('notes').hidden = !!fin;
     const doi = refs[r.s].doi;
