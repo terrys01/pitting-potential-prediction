@@ -162,11 +162,10 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
   .team { padding: 5px 6px 5px 11px; column-gap: 4px; } .team::before { width: 5px; }
   .team .t-name { font-size: 12px; } .team .t-err { font-size: 10px; } .team .t-score { font-size: 28px; }
   .full { display: none; } .short { display: inline; }
+  .team.lead .t-name::after { content: none; }
 }
 
 /* measurement card: two stat panels, like a team-stats graphic */
-.match-head { display: flex; flex-direction: column; gap: 2px; }
-.solution { font-size: 13px; color: var(--ink-2); margin: 0; }
 .stat-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .stat-panel { background: var(--surface-2); border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
 .sp-title {
@@ -181,6 +180,8 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .stat dd { margin: 0; font-family: var(--font-mono); font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat dd small { font-size: 11px; color: var(--muted); margin-left: 3px; }
 .stat.na dd { color: var(--muted); }
+.stat.sol { flex-direction: column; align-items: stretch; gap: 1px; }
+.stat.sol dd { font-family: var(--font-body); font-size: 14px; font-weight: 600; white-space: normal; line-height: 1.35; }
 .stat.key { background: var(--pren-soft); }
 .stat.key dt { color: var(--ink); }
 @media (max-width: 480px) { .stat { padding: 5px 8px; } .stat dt { font-size: 12px; } .stat dd { font-size: 15px; } .sp-title { font-size: 11px; padding: 5px 8px; } }
@@ -296,10 +297,6 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
         </div>
       </div>
       <div class="card">
-        <div class="match-head">
-          <h2>Mystery measurement</h2>
-          <p class="solution" id="solution"></p>
-        </div>
         <div class="stat-panels">
           <div class="stat-panel"><div class="sp-title">Alloy<span>wt%</span></div><dl id="spec-comp"></dl></div>
           <div class="stat-panel"><div class="sp-title">Test conditions</div><dl id="spec-env"></dl></div>
@@ -589,8 +586,8 @@ function errCells(e, ws) {
 function renderGame() {
   const g = state.game, r = gameRow();
   $('spec-comp').innerHTML = stat('Cr', fmt(r.Cr, 2)) + stat('Ni', r.Ni == null ? null : fmt(r.Ni, 2)) + stat('Mo', fmt(r.Mo, 2)) + stat('N', fmt(r.N, 3)) + stat('PREN', fmt(r.PREN, 1), '', 'key');
-  $('spec-env').innerHTML = stat('Cl\u207b', clFmt(r.Cl), 'M') + stat('pH', r.pH == null ? null : fmt(r.pH, 1)) + stat('Temp', r.T == null ? null : fmt(r.T, 0), '\u00b0C') + stat('Scan rate', r.scan, 'mV/s');
-  $('solution').textContent = 'Solution: ' + r.sol;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  $('spec-env').innerHTML = stat('Solution', r.sol ? esc(r.sol) : null, '', 'sol') + stat('Cl\u207b', clFmt(r.Cl), 'M') + stat('pH', r.pH == null ? null : fmt(r.pH, 1)) + stat('Temp', r.T == null ? null : fmt(r.T, 0), '\u00b0C') + stat('Scan rate', r.scan, 'mV/s');
   $('guess').value = g.guess; $('guess').disabled = g.revealed;
   $('guess-out').textContent = g.guess;
   $('lock').disabled = g.revealed; $('next').disabled = !g.revealed;
