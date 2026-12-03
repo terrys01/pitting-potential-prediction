@@ -356,6 +356,10 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 .b-err.win { background: var(--surface-2); }
 
 .b-note { margin: 0; padding: 7px 12px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
+.winner {
+  border-left: 8px solid var(--c); background: var(--surface-2); border-radius: 8px; padding: 14px 18px;
+  font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.1; color: var(--ink);
+}
 .source {
   display: flex; flex-direction: column; gap: 2px; padding: 9px 14px; border-radius: 8px;
   background: var(--surface-2); border: 1px solid var(--line); border-left: 6px solid var(--ink);
@@ -737,13 +741,8 @@ function renderGame() {
   if (g.revealed) {
     let fin = '';
     if (gameOver()) {
-      const w = tally(g.hist), lead = leader(g.hist);
-      const avg = { you: avgErr(g.hist, 'you'), xgb: avgErr(g.hist, 'xgb'), pren: avgErr(g.hist, 'pren') };
-      const verdict = lead === 'you' ? 'You beat the models!' : `${team(lead)[1]} wins the game.`;
-      fin = `<div class="banner"><div class="b-top"><span class="k">Full time</span>` +
-        TEAMS.map(([k, name, c, short]) => `<span class="w" style="--c:${c}">${tname(name, short)} ${w[k]}</span>`).join('<span class="k">&middot;</span>') + `</div>` +
-        `<div class="b-errs">${TEAMS.map(([k, name, c]) => `<div class="b-err${k === lead ? ' win' : ''}" style="--c:${c}"><span class="k">${name}</span><span class="v">${Math.round(avg[k])}<small>mV avg</small></span></div>`).join('')}</div>` +
-        `<p class="b-note"><strong>${verdict}</strong><span class="rule"> Rounds won over ${ROUNDS} rounds; ties on rounds go to the lower average error.</span></p></div>`;
+      const lead = leader(g.hist);
+      fin = `<div class="winner" style="--c:${team(lead)[2]}">${lead === 'you' ? 'You win!' : team(lead)[1] + ' wins!'}</div>`;
     }
     $('final').innerHTML = fin; $('notes').hidden = !!fin;
     const doi = refs[r.s].doi;
