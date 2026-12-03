@@ -309,7 +309,15 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 .b-err.win { background: var(--surface-2); }
 
 .b-note { margin: 0; padding: 7px 12px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
-.source { font-size: 12px; color: var(--muted); margin: 0; }
+.source {
+  display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--line); border-left: 6px solid var(--ink);
+}
+.source:empty { display: none; }
+.src-k { font-family: var(--font-display); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.src-ref { font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.src-doi { font-family: var(--font-mono); font-size: 13px; color: var(--unseen); text-decoration: none; width: fit-content; }
+.src-doi:hover { text-decoration: underline; }
 .game-notes { margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; width: 100%; }
 .game-notes > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .game-notes dt { font-size: 13px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
@@ -409,8 +417,7 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
           <button class="btn" id="lock">Lock in my guess</button>
           <button class="btn secondary" id="next" disabled>Next measurement</button>
         </div>
-        <div class="result" id="result" aria-live="polite"></div>
-        <p class="source" id="source"></p>
+        <div class="source" id="source" aria-live="polite"></div>
         </div>
         <div class="result final" id="final" aria-live="polite"></div>
         <dl class="game-notes" id="notes">
@@ -659,10 +666,6 @@ function renderScore() {
     return `<span class="pip${i === n && !g.revealed ? ' now' : ''}"></span>`;
   }).join('');
 }
-function errCells(e, ws) {
-  return '<div class="b-errs">' + TEAMS.map(([k, name, c]) =>
-    `<div class="b-err${ws.includes(k) ? ' win' : ''}" style="--c:${c}"><span class="k">${name}</span><span class="v">${Math.round(e[k])}<small>mV off</small></span></div>`).join('') + '</div>';
-}
 function renderGame() {
   const g = state.game, r = gameRow();
   $('spec-comp').innerHTML = stat('Cr', fmt(r.Cr, 2)) + stat('Ni', r.Ni == null ? null : fmt(r.Ni, 2)) + stat('Mo', fmt(r.Mo, 2)) + stat('N', fmt(r.N, 3)) + stat('PREN', fmt(r.PREN, 1), '', 'key');
@@ -673,10 +676,6 @@ function renderGame() {
   $('lock').disabled = g.revealed; $('next').disabled = !g.revealed;
   $('next').textContent = gameOver() ? 'Play again' : g.hist.length === ROUNDS - 1 && g.revealed ? 'Last measurement' : 'Next measurement';
   if (g.revealed) {
-    const n = g.hist.length, last = g.hist[n - 1], ws = winners(last);
-    const inside = Math.abs(r.obs - r.g_xgb) <= r.hw_xgb;
-    let html = `<div class="banner">${errCells(last, ws)}` +
-      `<p class="b-note">Measured ${Math.round(r.obs)} mV. It fell ${inside ? 'inside' : 'outside'} the XGBoost 90% interval.</p></div>`;
     let fin = '';
     if (gameOver()) {
       const w = tally(g.hist), lead = leader(g.hist);
@@ -687,10 +686,12 @@ function renderGame() {
         `<div class="b-errs">${TEAMS.map(([k, name, c]) => `<div class="b-err${k === lead ? ' win' : ''}" style="--c:${c}"><span class="k">${name}</span><span class="v">${Math.round(avg[k])}<small>mV avg</small></span></div>`).join('')}</div>` +
         `<p class="b-note"><strong>${verdict}</strong> Rounds won over ${ROUNDS} rounds; ties on rounds go to the lower average error.</p></div>`;
     }
-    $('result').innerHTML = html;
     $('final').innerHTML = fin; $('notes').hidden = !!fin;
-    $('source').textContent = `Paper ${r.s + 1}: ${refs[r.s].ref}${refs[r.s].doi ? ' \u00b7 doi ' + refs[r.s].doi : ''}`;
-  } else { $('result').innerHTML = ''; $('source').textContent = ''; $('final').innerHTML = ''; $('notes').hidden = false; }
+    const doi = refs[r.s].doi;
+    $('source').innerHTML = `<span class="src-k">This measurement comes from</span>` +
+      `<span class="src-ref">${esc(refs[r.s].ref)}</span>` +
+      (doi ? `<a class="src-doi" href="https://doi.org/${encodeURI(doi)}" target="_blank" rel="noopener">doi ${esc(doi)} &#8599;</a>` : '');
+  } else { $('source').innerHTML = ''; $('final').innerHTML = ''; $('notes').hidden = false; }
   renderScale(); renderScore();
 }
 /* ---------- tabs + wiring ---------- */
