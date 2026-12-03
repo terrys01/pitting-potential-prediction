@@ -48,7 +48,7 @@ Add `--evaluate-test` only once, after the cohort and models are frozen.
 | `inspect_data.py` | data audit |
 | `curation/` | missing-N checklist, frozen test papers |
 | `results_1/` | all runs (`final` = the reported result) |
-| `report/` | summary, figures, Q&A notes |
+| `report/` | summary and figures |
 | `docs/` | the interactive demo (GitHub Pages) |
 
 ## Limitations
@@ -70,8 +70,6 @@ python train.py --data data/raw/CRA_database_recovered.xlsx \
 python train.py --data data/raw/CRA_database_recovered.xlsx \
     --test-sources curation/frozen_test_papers.txt --out results_1/final --evaluate-test
 python report/make_figures.py results_1/final report/figures data/raw/CRA_database_recovered.xlsx
-python report/qa/qa_analysis.py results_1/final . report/qa
-python report/qa/qa_controlled.py results_1/final report/qa
 ```
 
 **`train.py` options:** `--data` (workbook or curated CSV), `--test-sources` (pin test papers), `--evaluate-test`.
