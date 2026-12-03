@@ -107,7 +107,6 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
   h1 { font-size: 34px; padding-bottom: 8px; }
   .testgrid { grid-template-columns: 360px minmax(0, 1fr) minmax(0, 1fr); }
   .picks > .sub { display: none; }
-  .gap-line { font-size: 13px; }
   .testgrid .picks { grid-column: auto; }
   .card.play { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "panels main" "notes main"; column-gap: 24px; row-gap: 12px; align-items: start; }
   .play .stat-panels { grid-area: panels; }
@@ -185,8 +184,11 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
   .scen .s-val small { display: block; margin: 0; font-size: 10px; }
   .scen .s-desc { display: none; }
 }
-.gap-line { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
-.gap-line strong { color: var(--ink); }
+.gap-block { display: flex; flex-direction: column; gap: 4px; }
+.gb-k { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.gb-row { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 10px; border-radius: 6px; background: var(--surface-2); font-size: 14px; }
+.gb-row b { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--random); font-variant-numeric: tabular-nums; }
+.gb-row.calm b { color: var(--muted); }
 .verdict { font-weight: 600; font-size: 14px; margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); border-left: 4px solid var(--random); }
 .verdict.unseen { border-left-color: var(--unseen); }
 .verdict.pren { border-left-color: var(--pren); }
@@ -359,11 +361,11 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
           <span class="s-val"><span data-mae></span><small>mV avg error</small></span><span class="s-tag" data-tag></span>
         </button>
       </div>
-      <p class="gap-line" id="gap-line"></p>
+      <div class="gap-block" id="gap-line"></div>
     </div>
       <div class="card">
         <h3>Which measurements are held out?</h3>
-        <p class="sub">Each square is one measurement. Each cluster is one published paper (same lab, same alloys, same method). Showing test fold <span id="fold-label">1</span> of 5.</p>
+        <p class="sub">1 square = 1 measurement &middot; 1 cluster = 1 paper</p>
         <div class="control"><span>Fold</span><div class="seg small" id="fold"></div></div>
         <div class="strip" id="strip"></div>
         <div class="legend">
@@ -384,7 +386,7 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
       </div>
     </div>
 
-    <p class="note">Data: 197 development-set measurements from 24 papers, cross-validated in 5 folds. The 20% of papers reserved as the final test set are not shown. PREN = Cr + 3.3 Mo + 16 N (wt%). R² is pooled over all held-out rows.</p>
+    <p class="note">197 measurements &middot; 24 papers &middot; 5-fold cross-validation &middot; final-test papers not shown</p>
   </section>
 
   <section class="panel" id="panel-game" role="tabpanel" aria-labelledby="tab-game">
@@ -514,7 +516,6 @@ function renderStrip() {
     if (out) touched.add(r.s);
   });
   paperEls.forEach((p, s) => { const held = sc === 'unseen' && touched.has(s); p.classList.toggle('held', held); p.classList.toggle('pren', held && colorKey() === 'pren'); });
-  $('fold-label').textContent = state.fold + 1;
   $('legend-out').style.background = `var(--${colorKey()})`;
   const v = $('verdict');
   v.className = 'verdict' + (sc === 'random' ? '' : ' ' + colorKey());
@@ -589,9 +590,12 @@ function renderScenarios() {
     b.setAttribute('aria-checked', b.dataset.scheme === state.scheme && b.dataset.model === state.model);
     b.classList.toggle('hint', !state.picked && i === 1);
   });
-  const gap = (k) => { const r = mae('random', k), u = mae('unseen', k); return `${Math.round(r)} \u2192 ${Math.round(u)} mV (${u >= r ? '+' : ''}${Math.round(100 * (u / r - 1))}%)`; };
-  $('gap-line').innerHTML = `The same gap appears for the other flexible models: <strong>Ridge ${gap('ridge')}</strong>, ` +
-    `<strong>XGBoost + physics ${gap('xgbp')}</strong>. The PREN line barely changes: ${gap('pren')}.`;
+  const row = (k, name) => {
+    const r = mae('random', k), u = mae('unseen', k), pct = Math.round(100 * (u / r - 1));
+    return `<div class="gb-row${pct < 15 ? ' calm' : ''}" title="${Math.round(r)} \u2192 ${Math.round(u)} mV"><span>${name}</span><b>${pct >= 0 ? '+' : ''}${pct}%</b></div>`;
+  };
+  $('gap-line').innerHTML = '<span class="gb-k">Other models: random \u2192 whole papers</span>' +
+    row('ridge', 'Ridge') + row('xgbp', 'XGBoost + physics') + row('pren', 'PREN line');
 }
 function renderTest() { renderScenarios(); renderStrip(); renderParity(); }
 
