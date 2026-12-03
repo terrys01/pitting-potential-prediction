@@ -98,6 +98,30 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .cell.out.unseen { background: var(--unseen); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--ink-2); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.scenarios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.scen {
+  appearance: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer;
+  background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 4px; position: relative; overflow: hidden;
+}
+.scen::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: var(--c); }
+.scen:hover { border-color: var(--ink-2); }
+.scen[aria-checked="true"] { border-color: var(--c); background: var(--surface-2); box-shadow: 0 6px 16px -10px rgba(0,0,0,.45); }
+.s-step { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.s-title { font-family: var(--font-display); font-weight: 800; font-size: 17px; line-height: 1.2; }
+.s-desc { font-size: 13px; color: var(--ink-2); }
+.s-val { font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.s-val small { font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 5px; }
+.s-tag { font-size: 13px; font-weight: 700; color: var(--ink); }
+@media (max-width: 700px) {
+  .scenarios { grid-template-columns: 1fr; gap: 8px; }
+  .scen { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 12px; }
+  .scen .s-step, .scen .s-title, .scen .s-desc, .scen .s-tag { grid-column: 1; }
+  .scen .s-val { grid-column: 2; grid-row: 1 / span 3; align-self: center; text-align: right; font-size: 26px; }
+  .scen .s-val small { display: block; margin: 0; font-size: 10px; }
+  .scen .s-desc { display: none; }
+}
+.gapchart { max-width: 760px; }
 .verdict { font-weight: 600; font-size: 14px; margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); border-left: 4px solid var(--random); }
 .verdict.unseen { border-left-color: var(--unseen); }
 
@@ -239,18 +263,31 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
   </div>
 
   <section class="panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test" hidden>
-    <div class="controls">
-      <div class="control"><span>Hold out for testing</span>
-        <div class="seg scheme" id="scheme">
-          <button data-v="random" aria-pressed="true">Random rows</button>
-          <button data-v="unseen" aria-pressed="false">Whole papers</button>
-        </div>
-      </div>
-      <div class="control"><span>Model</span>
-        <div class="seg" id="model">
-          <button data-v="xgb" aria-pressed="true">XGBoost</button>
-          <button data-v="pren" aria-pressed="false">PREN line</button>
-        </div>
+    <div class="card">
+      <h3>The same gap shows up for every model</h3>
+      <p class="sub">Average error under each test. The flexible models look best on random rows and fall back to the simple PREN line on new papers.</p>
+      <svg class="chart gapchart" id="gap" role="img" aria-label="Average error by model under random-row and whole-paper testing"></svg>
+    </div>
+
+    <div class="card">
+      <h3>Pick a test and see what changes</h3>
+      <p class="sub">Same 197 measurements each time. Only the model, or the way test data is held out, changes.</p>
+      <div class="scenarios" id="scenarios" role="radiogroup" aria-label="Test to show">
+        <button class="scen" role="radio" data-scheme="random" data-model="xgb" style="--c:var(--random)">
+          <span class="s-step">1 · Common test</span><span class="s-title">XGBoost, random rows held out</span>
+          <span class="s-desc">Rows from the same paper end up in training and in testing.</span>
+          <span class="s-val"><span data-mae></span><small>mV avg error</small></span><span class="s-tag" data-tag></span>
+        </button>
+        <button class="scen" role="radio" data-scheme="unseen" data-model="xgb" style="--c:var(--unseen)">
+          <span class="s-step">2 · Honest test</span><span class="s-title">XGBoost, whole papers held out</span>
+          <span class="s-desc">The model is tested only on papers it never saw.</span>
+          <span class="s-val"><span data-mae></span><small>mV avg error</small></span><span class="s-tag" data-tag></span>
+        </button>
+        <button class="scen" role="radio" data-scheme="unseen" data-model="pren" style="--c:var(--pren)">
+          <span class="s-step">3 · Simple baseline</span><span class="s-title">PREN line, whole papers held out</span>
+          <span class="s-desc">One straight line on PREN, same honest test.</span>
+          <span class="s-val"><span data-mae></span><small>mV avg error</small></span><span class="s-tag" data-tag></span>
+        </button>
       </div>
     </div>
 
@@ -272,18 +309,12 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
         <div class="metrics">
           <div class="metric"><span class="k">Average error</span><span class="v"><span id="m-mae">0</span><small>mV</small></span></div>
           <div class="metric"><span class="k">R² (pooled)</span><span class="v"><span id="m-r2">0</span></span></div>
-          <div class="metric delta"><span class="k">vs random-row test</span><span class="v" id="m-delta">baseline</span></div>
         </div>
         <svg class="chart" id="parity" viewBox="0 0 460 400" role="img" aria-label="Parity plot of predicted versus measured pitting potential"></svg>
         <p class="note">Points on the dashed line are perfect predictions. Hover a point for its details.</p>
       </div>
     </div>
 
-    <div class="card">
-      <h3>The same gap shows up for every model</h3>
-      <p class="sub">Average error under each test. The flexible models look best on random rows and fall back to the simple PREN line on new papers.</p>
-      <div style="overflow-x:auto"><svg class="chart" id="gap" viewBox="0 0 680 230" role="img" aria-label="Average error by model under random-row and whole-paper testing" style="min-width:520px"></svg></div>
-    </div>
     <p class="note">Data: 197 development-set measurements from 24 papers, cross-validated in 5 folds. The 20% of papers reserved as the final test set are not shown. PREN = Cr + 3.3 Mo + 16 N (wt%). R² is pooled over all held-out rows.</p>
   </section>
 
@@ -470,13 +501,6 @@ function renderParity() {
   });
   animateNumber('m-mae', mae(state.scheme, state.model), 0);
   animateNumber('m-r2', r2(state.scheme, state.model), 2);
-  const d = $('m-delta');
-  if (state.scheme === 'random') { d.textContent = 'baseline'; d.style.color = 'var(--muted)'; }
-  else {
-    const pct = 100 * (mae('unseen', state.model) / mae('random', state.model) - 1);
-    d.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(0)}% error`;
-    d.style.color = 'var(--unseen)';
-  }
 }
 
 /* ---------- tab 2: gap chart ---------- */
@@ -484,39 +508,55 @@ const GAP_MODELS = [['xgb', 'XGBoost'], ['xgbp', 'XGBoost + physics'], ['ridge',
 function renderGap() {
   const svg = $('gap');
   svg.innerHTML = '';
+  const W = Math.round(Math.max(300, Math.min(760, svg.parentElement.clientWidth || 680)));
+  const narrow = W < 560;
   const vals = GAP_MODELS.map(([k, n]) => ({ k, n, a: mae('random', k), b: mae('unseen', k) }));
   const all = vals.flatMap((v) => [v.a, v.b]);
   const g0 = Math.floor(Math.min(...all) / 50) * 50 - 50, g1 = Math.ceil(Math.max(...all) / 50) * 50 + 50;
-  const L = 190, R = 660, x = (v) => L + (v - g0) / (g1 - g0) * (R - L);
-  const y0 = 52, dy = 40, axisY = y0 + dy * (vals.length - 1) + 24;
-  el('circle', { cx: L, cy: 14, r: 6, fill: 'var(--random)' }, svg);
-  txt(svg, L + 12, 18, 'Random rows held out', { style: 'fill:var(--ink-2);font-family:var(--font-body);font-size:12px' });
-  el('circle', { cx: L + 180, cy: 14, r: 6, fill: 'var(--unseen)' }, svg);
-  txt(svg, L + 192, 18, 'Whole papers held out', { style: 'fill:var(--ink-2);font-family:var(--font-body);font-size:12px' });
+  const L = narrow ? 34 : 190, R = W - (narrow ? 92 : 100), x = (v) => L + (v - g0) / (g1 - g0) * (R - L);
+  const lab = narrow ? 18 : 0, dy = narrow ? 56 : 40, y0 = 50 + lab, axisY = y0 + dy * (vals.length - 1) + 24;
+  const legendFont = 'fill:var(--ink-2);font-family:var(--font-body);font-size:12px';
+  el('circle', { cx: 6, cy: 14, r: 6, fill: 'var(--random)' }, svg);
+  txt(svg, 18, 18, 'Random rows held out', { style: legendFont });
+  el('circle', { cx: 170, cy: 14, r: 6, fill: 'var(--unseen)' }, svg);
+  txt(svg, 182, 18, 'Whole papers held out', { style: legendFont });
   for (let v = g0; v <= g1; v += 50) {
-    el('line', { class: 'gridline', x1: x(v), x2: x(v), y1: y0 - 16, y2: axisY }, svg);
+    el('line', { class: 'gridline', x1: x(v), x2: x(v), y1: y0 - 16 - lab, y2: axisY }, svg);
     txt(svg, x(v), axisY + 16, v, { 'text-anchor': 'middle' });
   }
-  txt(svg, R, axisY + 16, '', {});
   vals.forEach((v, i) => {
     const y = y0 + i * dy, on = v.k === state.model;
-    txt(svg, 0, y + 4, v.n, { style: `fill:var(${on ? '--ink' : '--ink-2'});font-family:var(--font-body);font-size:13px;font-weight:${on ? 700 : 400}` });
+    const nameStyle = `fill:var(${on ? '--ink' : '--ink-2'});font-family:var(--font-body);font-size:13px;font-weight:${on ? 700 : 400}`;
+    if (narrow) txt(svg, 0, y - 16, v.n, { style: nameStyle });
+    else txt(svg, 0, y + 4, v.n, { style: nameStyle });
     el('line', { x1: x(v.a), x2: x(v.b), y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
     el('circle', { cx: x(v.a), cy: y, r: 6.5, fill: 'var(--random)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
     el('circle', { cx: x(v.b), cy: y, r: 6.5, fill: 'var(--unseen)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
     const left = Math.min(v.a, v.b), right = Math.max(v.a, v.b);
     txt(svg, x(left) - 12, y + 4, Math.round(left), { 'text-anchor': 'end' });
     const pct = 100 * (v.b / v.a - 1);
-    txt(svg, x(right) + 12, y + 4, `${Math.round(right)}  (${pct >= 0 ? '+' : ''}${pct.toFixed(0)}%)`, { style: 'fill:var(--ink-2)' });
+    txt(svg, x(right) + 12, y + 4, `${Math.round(right)} (${pct >= 0 ? '+' : ''}${pct.toFixed(0)}%)`, { style: 'fill:var(--ink-2)' });
   });
   txt(svg, (L + R) / 2, axisY + 34, 'Average error (mV)', { class: 'axis-title', 'text-anchor': 'middle' });
-  svg.setAttribute('viewBox', `0 0 680 ${axisY + 42}`);
+  const H = axisY + 42;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
 }
 
-function renderTest() { renderStrip(); renderParity(); renderGap();
-  document.querySelectorAll('#scheme button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === state.scheme));
-  document.querySelectorAll('#model button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === state.model));
+function renderScenarios() {
+  const base = mae('random', 'xgb'), honest = mae('unseen', 'xgb'), pren = mae('unseen', 'pren');
+  const tags = [
+    'Looks accurate, but the test papers were already seen',
+    `${Math.round(100 * (honest / base - 1))}% worse than the common test`,
+    pren < honest ? `Beats XGBoost on new papers by ${Math.round(honest - pren)} mV` : `XGBoost is ${Math.round(pren - honest)} mV better`,
+  ];
+  document.querySelectorAll('#scenarios .scen').forEach((b, i) => {
+    b.querySelector('[data-mae]').textContent = Math.round(mae(b.dataset.scheme, b.dataset.model));
+    b.querySelector('[data-tag]').textContent = tags[i];
+    b.setAttribute('aria-checked', b.dataset.scheme === state.scheme && b.dataset.model === state.model);
+  });
 }
+function renderTest() { renderScenarios(); renderStrip(); renderParity(); renderGap(); }
 
 /* ---------- tab 1: game ---------- */
 function shuffle(n) {
@@ -633,10 +673,12 @@ function start(saved) {
   state = Object.assign({ tab: 'game', scheme: 'random', model: 'xgb', fold: 0, game: null }, saved || {});
   if (!state.game || !state.game.order || state.game.order.length !== rows.length) state.game = newGame();
   buildStrip(); buildParity();
-  $('tab-test').onclick = () => { state.tab = 'test'; renderTabs(); };
+  $('tab-test').onclick = () => { state.tab = 'test'; renderTabs(); renderGap(); };
+  window.addEventListener('resize', () => { if (state.tab === 'test') renderGap(); });
   $('tab-game').onclick = () => { state.tab = 'game'; renderTabs(); };
-  $('scheme').onclick = (e) => { const v = e.target.dataset.v; if (v) { state.scheme = v; renderTest(); } };
-  $('model').onclick = (e) => { const v = e.target.dataset.v; if (v) { state.model = v; renderTest(); } };
+  document.querySelectorAll('#scenarios .scen').forEach((b) => {
+    b.onclick = () => { state.scheme = b.dataset.scheme; state.model = b.dataset.model; renderTest(); };
+  });
   $('fold').onclick = (e) => { const v = e.target.dataset.v; if (v != null) { state.fold = +v; renderStrip(); } };
   $('guess').oninput = (e) => { state.game.guess = +e.target.value; $('guess-out').textContent = state.game.guess; renderScale(); };
   $('lock').onclick = () => {
