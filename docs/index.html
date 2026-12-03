@@ -119,12 +119,13 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
   h1 { font-size: 34px; }
   .testgrid { grid-template-columns: 360px minmax(0, 1fr) minmax(0, 1fr); }
   .picks > .sub { display: none; }
+  #scale { max-height: 126px; }
   .scenarios { gap: 6px; }
   .scen { padding: 8px 12px; gap: 2px; }
   .gb-row { padding: 2px 10px; }
   .gap-block { gap: 3px; }
   .testgrid .picks { grid-column: auto; }
-  .card.play { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "panels main" "notes main"; column-gap: 24px; row-gap: 12px; align-items: start; }
+  .card.play { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "panels main" "notes main"; grid-template-rows: auto 1fr; column-gap: 24px; row-gap: 12px; align-items: start; }
   .play .stat-panels { grid-area: panels; }
   .play .play-main { grid-area: main; }
   .play .game-notes, .play .final { grid-area: notes; }
@@ -350,7 +351,8 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
   display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 8px;
   background: var(--surface-2); border: 1px solid var(--line); border-left: 6px solid var(--ink);
 }
-.source:empty { display: none; }
+.source { min-height: 124px; }
+.source:empty { visibility: hidden; }
 .src-k { font-family: var(--font-display); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .src-ref { font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--ink); }
 .src-doi { font-family: var(--font-mono); font-size: 13px; color: var(--unseen); text-decoration: none; width: fit-content; }
@@ -644,7 +646,7 @@ function shuffle(n) {
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-const ROUNDS = 10;   // rounds per game
+const ROUNDS = 5;   // rounds per game
 function newGame() { return { order: shuffle(rows.length), pos: 0, revealed: false, guess: 280, hist: [] }; }
 const gameOver = () => state.game.revealed && state.game.hist.length >= ROUNDS;
 const gameRow = () => rows[state.game.order[state.game.pos % rows.length]];
