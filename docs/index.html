@@ -140,9 +140,11 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .strip { display: flex; flex-wrap: wrap; gap: 10px 9px; align-content: flex-start; }
 .paper { display: grid; grid-template-columns: repeat(var(--cols), 9px); gap: 2px; align-content: start; padding: 3px; border-radius: 4px; }
 .paper.held { background: var(--unseen-soft); }
+.paper.held.pren { background: var(--pren-soft); }
 .cell { width: 9px; height: 9px; border-radius: 2px; background: var(--cell-train); transition: background-color .35s; }
 .cell.out.random { background: var(--random); }
 .cell.out.unseen { background: var(--unseen); }
+.cell.out.pren { background: var(--pren); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--ink-2); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 .scenarios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -187,6 +189,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .gap-line strong { color: var(--ink); }
 .verdict { font-weight: 600; font-size: 14px; margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); border-left: 4px solid var(--random); }
 .verdict.unseen { border-left-color: var(--unseen); }
+.verdict.pren { border-left-color: var(--pren); }
 
 .metrics { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-end; }
 .metric { display: flex; flex-direction: column; }
@@ -202,6 +205,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .pt { stroke: var(--surface); stroke-width: 1; fill-opacity: .8; transition: transform .9s cubic-bezier(.65,0,.35,1), fill .4s; cursor: pointer; }
 .pt.random { fill: var(--random); }
 .pt.unseen { fill: var(--unseen); }
+.pt.pren { fill: var(--pren); }
 .pt:hover { stroke: var(--ink); stroke-width: 2; fill-opacity: 1; }
 .tip {
   position: fixed; pointer-events: none; z-index: 20; background: var(--ink); color: var(--surface);
@@ -434,6 +438,7 @@ let state;
 
 const pred = (r, scheme, model) => r[(scheme === 'random' ? 'r_' : 'g_') + model];
 const foldOf = (r, scheme) => (scheme === 'random' ? r.rf : r.gf);
+const colorKey = () => (state.model === 'pren' ? 'pren' : state.scheme);
 function mae(scheme, model) {
   return rows.reduce((a, r) => a + Math.abs(r.obs - pred(r, scheme, model)), 0) / rows.length;
 }
@@ -498,14 +503,14 @@ function renderStrip() {
   const sc = state.scheme, touched = new Set();
   rows.forEach((r, i) => {
     const out = foldOf(r, sc) === state.fold;
-    cells[i].className = 'cell' + (out ? ' out ' + sc : '');
+    cells[i].className = 'cell' + (out ? ' out ' + colorKey() : '');
     if (out) touched.add(r.s);
   });
-  paperEls.forEach((p, s) => p.classList.toggle('held', sc === 'unseen' && touched.has(s)));
+  paperEls.forEach((p, s) => { const held = sc === 'unseen' && touched.has(s); p.classList.toggle('held', held); p.classList.toggle('pren', held && colorKey() === 'pren'); });
   $('fold-label').textContent = state.fold + 1;
-  $('legend-out').style.background = sc === 'random' ? 'var(--random)' : 'var(--unseen)';
+  $('legend-out').style.background = `var(--${colorKey()})`;
   const v = $('verdict');
-  v.className = 'verdict' + (sc === 'unseen' ? ' unseen' : '');
+  v.className = 'verdict' + (sc === 'random' ? '' : ' ' + colorKey());
   v.textContent = sc === 'random'
     ? `Held-out measurements come from ${touched.size} of ${papers.length} papers. The model already trained on other measurements from those same papers.`
     : `Held-out measurements come from ${touched.size} papers. The model never saw a single measurement from them.`;
@@ -556,7 +561,7 @@ function buildParity() {
 function renderParity() {
   rows.forEach((r, i) => {
     const c = dots[i];
-    c.setAttribute('class', 'pt ' + state.scheme);
+    c.setAttribute('class', 'pt ' + colorKey());
     c.style.transform = `translate(${sx(r.obs)}px, ${sy(pred(r, state.scheme, state.model))}px)`;
   });
   animateNumber('m-mae', mae(state.scheme, state.model), 0);
