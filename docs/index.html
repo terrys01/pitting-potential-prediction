@@ -127,7 +127,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
   .card.play { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "panels main" "notes main"; grid-template-rows: auto 1fr; column-gap: 24px; row-gap: 12px; align-items: start; }
   .play .stat-panels { grid-area: panels; }
   .play .play-main { grid-area: main; }
-  .play .game-notes, .play .final { grid-area: notes; }
+  .play .game-notes { grid-area: notes; }
 }
 /* short laptop screens (e.g. 1280 x 700 windows) */
 @media (min-width: 1100px) and (max-height: 760px) {
@@ -332,10 +332,15 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 
 .result { display: flex; flex-direction: column; gap: 10px; }
 
-.winner {
-  border-left: 8px solid var(--c); background: var(--surface-2); border-radius: 8px; padding: 14px 18px;
-  font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.1; color: var(--ink);
+.popup-wrap { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: rgba(15, 19, 23, .45); }
+.popup {
+  background: var(--surface-2); color: var(--ink); border-radius: 14px; border-top: 10px solid var(--c);
+  padding: 26px 34px 24px; min-width: min(360px, 100%); text-align: center; box-shadow: 0 24px 60px -20px rgba(0,0,0,.6);
+  display: flex; flex-direction: column; gap: 14px; align-items: center;
 }
+.pop-k { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.popup h2 { font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1.05; margin: 0; color: var(--c); }
+.pop-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .source {
   display: flex; flex-direction: column; gap: 2px; padding: 9px 14px; border-radius: 8px;
   background: var(--surface-2); border: 1px solid var(--line); border-left: 6px solid var(--ink);
@@ -456,7 +461,6 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
         </div>
         <div class="source" id="source" aria-live="polite"></div>
         </div>
-        <div class="result final" id="final" aria-live="polite"></div>
         <dl class="game-notes" id="notes">
           <div><dt>The models</dt><dd>Both are predicting a paper they never saw during training.</dd></div>
           <div><dt style="--c:var(--unseen)">XGBoost</dt><dd>Uses composition plus pH, temperature, chloride and scan rate. The shaded band is its 90% conformal interval.</dd></div>
@@ -464,6 +468,16 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
           <div><dt>&mdash;</dt><dd>Not reported in the source paper.</dd></div>
           <div><dt>Data</dt><dd>CRA database (Nyby et al. 2021), Epit in mV vs SCE.</dd></div>
         </dl>
+      </div>
+    </div>
+    <div class="popup-wrap" id="popup" hidden>
+      <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+        <p class="pop-k">Game over</p>
+        <h2 id="popup-title"></h2>
+        <div class="pop-btns">
+          <button class="btn" id="pop-again">Play again</button>
+          <button class="btn secondary" id="pop-close">Close</button>
+        </div>
       </div>
     </div>
   </section>
@@ -705,6 +719,14 @@ function renderScore() {
     return `<span class="pip${i === n && !g.revealed ? ' now' : ''}"></span>`;
   }).join('');
 }
+function renderPopup() {
+  const g = state.game, show = gameOver() && !g.dismissed;
+  $('popup').hidden = !show;
+  if (!show) return;
+  const lead = leader(g.hist);
+  $('popup').querySelector('.popup').style.setProperty('--c', team(lead)[2]);
+  $('popup-title').textContent = lead === 'you' ? 'You win!' : team(lead)[1] + ' wins!';
+}
 function renderGame() {
   const g = state.game, r = gameRow();
   $('spec-comp').innerHTML = stat('Cr', fmt(r.Cr, 2)) + stat('Ni', r.Ni == null ? null : fmt(r.Ni, 2)) + stat('Mo', fmt(r.Mo, 2)) + stat('N', fmt(r.N, 3)) + stat('PREN', fmt(r.PREN, 1), '', 'key');
@@ -715,18 +737,12 @@ function renderGame() {
   $('lock').disabled = g.revealed; $('next').disabled = !g.revealed;
   $('next').textContent = gameOver() ? 'Play again' : g.hist.length === ROUNDS - 1 && g.revealed ? 'Last measurement' : 'Next measurement';
   if (g.revealed) {
-    let fin = '';
-    if (gameOver()) {
-      const lead = leader(g.hist);
-      fin = `<div class="winner" style="--c:${team(lead)[2]}">${lead === 'you' ? 'You win!' : team(lead)[1] + ' wins!'}</div>`;
-    }
-    $('final').innerHTML = fin; $('notes').hidden = !!fin;
     const doi = refs[r.s].doi;
     $('source').innerHTML = `<span class="src-k">This measurement comes from</span>` +
       `<span class="src-ref">${esc(refs[r.s].ref)}</span>` +
       (doi ? `<a class="src-doi" href="https://doi.org/${encodeURI(doi)}" target="_blank" rel="noopener">doi ${esc(doi)} &#8599;</a>` : '');
-  } else { $('source').innerHTML = ''; $('final').innerHTML = ''; $('notes').hidden = false; }
-  renderScale(); renderScore();
+  } else { $('source').innerHTML = ''; }
+  renderScale(); renderScore(); renderPopup();
 }
 /* ---------- tabs + wiring ---------- */
 function renderTabs() {
@@ -745,10 +761,13 @@ function start(saved) {
   });
   $('fold').onclick = (e) => { const v = e.target.dataset.v; if (v != null) { state.fold = +v; renderStrip(); } };
   $('guess').oninput = (e) => { state.game.guess = +e.target.value; $('guess-out').textContent = state.game.guess; renderScale(); };
+  $('pop-again').onclick = () => { state.game = newGame(); renderGame(); $('guess').focus(); };
+  $('pop-close').onclick = () => { state.game.dismissed = true; renderPopup(); $('next').focus(); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('popup').hidden) $('pop-close').click(); });
   $('lock').onclick = () => {
     const g = state.game, r = gameRow();
     g.hist.push({ you: Math.abs(g.guess - r.obs), xgb: Math.abs(r.g_xgb - r.obs), pren: Math.abs(r.g_pren - r.obs) });
-    g.revealed = true; renderGame(); $('next').focus();
+    g.revealed = true; renderGame(); (gameOver() ? $('pop-again') : $('next')).focus();
   };
   $('next').onclick = () => {
     if (gameOver()) { state.game = newGame(); renderGame(); $('guess').focus(); return; }
