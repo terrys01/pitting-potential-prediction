@@ -157,14 +157,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
   #scale { max-height: 128px; }
   .source .src-ref { font-size: 13px; line-height: 1.35; }
   .source .src-k { font-size: 11px; }
-  .b-note { padding: 4px 10px; }
   .play-main { gap: 9px; }
-  .b-err { padding: 6px 10px; }
-  .b-err .v { font-size: 24px; }
-  .b-top { padding: 5px 12px; font-size: 15px; }
-  .b-note { font-size: 12px; }
-  .b-note .rule { display: none; }
-  .b-top .full { display: none; } .b-top .short { display: inline; }
   #parity { max-height: 380px; }
   .scen { padding: 8px 12px; }
 }
@@ -337,25 +330,8 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 .btn.secondary { background: transparent; color: var(--ink); }
 .btn:disabled { opacity: .35; cursor: not-allowed; }
 
-/* round result + full-time banners */
 .result { display: flex; flex-direction: column; gap: 10px; }
-.banner { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-.b-top {
-  background: #0f1317; color: #fff; padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
-  font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: .04em; text-transform: uppercase;
-}
-.b-top .k { color: #a9b3bb; font-size: 13px; letter-spacing: .12em; }
-.b-top .w { color: var(--c); }
-.b-errs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.b-err { padding: 10px 12px; border-left: 6px solid var(--c); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.b-err + .b-err { border-left-width: 5px; }
-.b-err .k { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.b-err .v { font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1.05; font-variant-numeric: tabular-nums; }
-@media (max-width: 480px) { .b-err { padding: 8px 8px; } .b-err .v { font-size: 26px; } }
-.b-err .v small { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--muted); margin: 0; }
-.b-err.win { background: var(--surface-2); }
 
-.b-note { margin: 0; padding: 7px 12px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
 .winner {
   border-left: 8px solid var(--c); background: var(--surface-2); border-radius: 8px; padding: 14px 18px;
   font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.1; color: var(--ink);
