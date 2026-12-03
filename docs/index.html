@@ -7,18 +7,18 @@
 <style>
 /* Layout: one column page, two tabs; tab 1 (default) = "Beat the model": single game card + scoreboard; tab 2 = "How was it tested?": split strip + parity plot side by side, gap chart below. */
 :root {
-  --bg: #0f2a4a;
-  --page-glow: #1d4a7c;
-  --page-ink: #ffffff;
-  --page-ink-2: #b7c8dc;
-  --page-line: rgba(255, 255, 255, .18);
-  --surface: #ffffff;
-  --surface-2: #f5f7f8;
+  --bg: #ffffff;
+  --page-glow: transparent;
+  --page-ink: #14181c;
+  --page-ink-2: #48525b;
+  --page-line: #d3d9de;
+  --surface: #f1f3f5;
+  --surface-2: #ffffff;
   --ink: #14181c;
   --ink-2: #48525b;
   --muted: #7a848d;
   --line: #d3d9de;
-  --grid: #e5e9ec;
+  --grid: #dde2e6;
   --random: #eb6834;
   --unseen: #2a78d6;
   --you: #1baf7a;
@@ -26,7 +26,7 @@
   --random-soft: #fbe1d6;
   --unseen-soft: #d6e6f8;
   --pren-soft: #fbedc9;
-  --cell-train: #dde3e8;
+  --cell-train: #d3dae0;
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -35,7 +35,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0a1828; --page-glow: #153457; --surface: #1b1f23; --surface-2: #22272c;
+    --bg: #121518; --page-glow: transparent; --page-ink: #eef1f3; --page-ink-2: #b8c0c7; --page-line: #343b42; --surface: #1b1f23; --surface-2: #22272c;
     --ink: #eef1f3; --ink-2: #b8c0c7; --muted: #87919a; --line: #343b42; --grid: #2a3036;
     --random: #d95926; --unseen: #3987e5; --you: #199e70; --pren: #c98500;
     --random-soft: #3d261c; --unseen-soft: #1c2d42; --pren-soft: #3a2f12; --cell-train: #2e353b;
@@ -43,7 +43,7 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0a1828; --page-glow: #153457; --surface: #1b1f23; --surface-2: #22272c;
+  --bg: #121518; --page-glow: transparent; --page-ink: #eef1f3; --page-ink-2: #b8c0c7; --page-line: #343b42; --surface: #1b1f23; --surface-2: #22272c;
   --ink: #eef1f3; --ink-2: #b8c0c7; --muted: #87919a; --line: #343b42; --grid: #2a3036;
   --random: #d95926; --unseen: #3987e5; --you: #199e70; --pren: #c98500;
   --random-soft: #3d261c; --unseen-soft: #1c2d42; --pren-soft: #3a2f12; --cell-train: #2e353b;
@@ -148,7 +148,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .scenarios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .scen {
   appearance: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer;
-  background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 12px 14px;
+  background: var(--surface-2); border: 2px solid var(--line); border-radius: var(--radius); padding: 12px 14px;
   display: flex; flex-direction: column; gap: 4px; position: relative; overflow: hidden;
 }
 .scen::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: var(--c); }
@@ -215,7 +215,6 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 
 /* broadcast-style score bug: fixed dark look in both themes */
 .scorebug {
-  outline: 1px solid rgba(255,255,255,.14);
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
   background: #0f1317; color: #fff; border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius);
   padding: 8px; display: flex; flex-direction: column; gap: 7px; box-shadow: 0 10px 22px -12px rgba(0,0,0,.7);
