@@ -53,7 +53,7 @@ body {
   padding-block: 28px 48px;
 }
 .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
-header { display: flex; flex-direction: column; gap: 6px; }
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 24px; border-bottom: 1px solid var(--line); }
 .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
 h1 .unit { font-family: var(--font-mono); font-weight: 400; font-size: .38em; color: var(--muted); letter-spacing: 0; vertical-align: .9em; margin-left: .3em; }
@@ -61,7 +61,7 @@ h1 .unit { font-family: var(--font-mono); font-weight: 400; font-size: .38em; co
 h2 { font-family: var(--font-display); font-weight: 700; font-size: 22px; margin: 0; text-wrap: balance; }
 h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin: 0; }
 
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
 .tab {
   appearance: none; border: 0; background: none; color: var(--ink-2); cursor: pointer;
   font-family: var(--font-display); font-weight: 700; font-size: 17px;
@@ -85,8 +85,46 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .seg.scheme button[data-v="unseen"][aria-pressed="true"] { background: var(--unseen); color: #fff; }
 .seg.small button { padding: 4px 10px; font-size: 13px; font-family: var(--font-mono); }
 
-.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; }
-@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.testgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; align-items: start; }
+.testgrid .picks { grid-column: 1 / -1; }
+@media (max-width: 860px) { .testgrid { grid-template-columns: 1fr; } }
+.play-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.play .game-notes { margin: 0; }
+
+/* wide screens (laptops): fit each tab in one screen */
+@media (min-width: 1100px) {
+  body { padding-block: 14px 18px; }
+  .wrap { max-width: 1320px; gap: 12px; }
+  h1 { font-size: 34px; padding-bottom: 8px; }
+  .testgrid { grid-template-columns: 360px minmax(0, 1fr) minmax(0, 1fr); }
+  .picks > .sub { display: none; }
+  .gap-line { font-size: 13px; }
+  .testgrid .picks { grid-column: auto; }
+  .card.play { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "panels main" "notes main"; column-gap: 24px; row-gap: 12px; align-items: start; }
+  .play .stat-panels { grid-area: panels; }
+  .play .play-main { grid-area: main; }
+  .play .game-notes, .play .final { grid-area: notes; }
+}
+/* short laptop screens (e.g. 1280 x 700 windows) */
+@media (min-width: 1100px) and (max-height: 760px) {
+  body { padding-block: 8px 10px; }
+  .wrap { gap: 10px; }
+  h1 { font-size: 28px; padding-bottom: 4px; }
+  .tab { padding: 6px 14px 8px; font-size: 16px; }
+  .scorebug { padding: 6px; gap: 5px; }
+  .team .t-score { font-size: 32px; }
+  .sb-clock .v { font-size: 24px; }
+  .card { padding: 14px; gap: 10px; }
+  .stat { padding: 4px 10px; }
+  #scale { max-height: 110px; }
+  .b-note { padding: 4px 10px; }
+  .play-main { gap: 9px; }
+  #guess-help { display: none; }
+  .b-err { padding: 6px 10px; }
+  .b-err .v { font-size: 28px; }
+  #parity { max-height: 380px; }
+  .scen { padding: 8px 12px; }
+}
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .card .sub { margin: 0; font-size: 13px; color: var(--ink-2); }
 
@@ -113,7 +151,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .s-val { font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 4px; }
 .s-val small { font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 5px; }
 .s-tag { font-size: 13px; font-weight: 700; color: var(--ink); }
-@media (max-width: 700px) {
+@media (max-width: 700px), (min-width: 1100px) {
   .scenarios { grid-template-columns: 1fr; gap: 8px; }
   .scen { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 12px; }
   .scen .s-step, .scen .s-title, .scen .s-desc, .scen .s-tag { grid-column: 1; }
@@ -255,17 +293,17 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 }
 </style>
 <div class="wrap">
-  <header>
+  <header class="top">
     <h1>Epit Blind Test</h1>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-game" aria-controls="panel-game" aria-selected="true">Beat the model</button>
+      <button class="tab" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false">How was it tested?</button>
+    </div>
   </header>
 
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-game" aria-controls="panel-game" aria-selected="true">Beat the model</button>
-    <button class="tab" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false">How was it tested?</button>
-  </div>
-
   <section class="panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test" hidden>
-    <div class="card">
+    <div class="testgrid">
+    <div class="card picks">
       <h3>Pick a test and see what changes</h3>
       <p class="sub">Same 197 measurements each time. Only the model, or the way test data is held out, changes.</p>
       <div class="scenarios" id="scenarios" role="radiogroup" aria-label="Test to show">
@@ -287,8 +325,6 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
       </div>
       <p class="gap-line" id="gap-line"></p>
     </div>
-
-    <div class="grid2">
       <div class="card">
         <h3>Which measurements are held out?</h3>
         <p class="sub">Each square is one measurement. Each cluster is one published paper (same lab, same alloys, same method). Showing test fold <span id="fold-label">1</span> of 5.</p>
@@ -328,11 +364,12 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
           <button class="sb-reset" id="reset">Restart</button>
         </div>
       </div>
-      <div class="card">
+      <div class="card play">
         <div class="stat-panels">
           <div class="stat-panel"><div class="sp-title">Alloy<span>wt%</span></div><dl id="spec-comp"></dl></div>
           <div class="stat-panel"><div class="sp-title">Test conditions</div><dl id="spec-env"></dl></div>
         </div>
+        <div class="play-main">
         <div class="guess-row">
           <label for="guess">Your guess for Epit</label>
           <span class="guess-val"><span id="guess-out">280</span><small>mV vs SCE</small></span>
@@ -346,7 +383,9 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
         </div>
         <div class="result" id="result" aria-live="polite"></div>
         <p class="source" id="source"></p>
-        <dl class="game-notes">
+        </div>
+        <div class="result final" id="final" aria-live="polite"></div>
+        <dl class="game-notes" id="notes">
           <div><dt>The models</dt><dd>Both are predicting a paper they never saw during training.</dd></div>
           <div><dt style="--c:var(--unseen)">XGBoost</dt><dd>Uses composition plus pH, temperature, chloride and scan rate. The shaded band is its 90% conformal interval.</dd></div>
           <div><dt style="--c:var(--pren)">PREN line</dt><dd>One straight line on PREN = Cr + 3.3 Mo + 16 N.</dd></div>
@@ -608,18 +647,20 @@ function renderGame() {
     const inside = Math.abs(r.obs - r.g_xgb) <= r.hw_xgb;
     let html = `<div class="banner">${errCells(last, ws)}` +
       `<p class="b-note">Measured ${Math.round(r.obs)} mV. It fell ${inside ? 'inside' : 'outside'} the XGBoost 90% interval.</p></div>`;
+    let fin = '';
     if (gameOver()) {
       const w = tally(g.hist), lead = leader(g.hist);
       const avg = { you: avgErr(g.hist, 'you'), xgb: avgErr(g.hist, 'xgb'), pren: avgErr(g.hist, 'pren') };
       const verdict = lead === 'you' ? 'You beat the models!' : `${team(lead)[1]} wins the game.`;
-      html += `<div class="banner"><div class="b-top"><span class="k">Full time</span>` +
+      fin = `<div class="banner"><div class="b-top"><span class="k">Full time</span>` +
         TEAMS.map(([k, name, c, short]) => `<span class="w" style="--c:${c}">${tname(name, short)} ${w[k]}</span>`).join('<span class="k">&middot;</span>') + `</div>` +
         `<div class="b-errs">${TEAMS.map(([k, name, c]) => `<div class="b-err${k === lead ? ' win' : ''}" style="--c:${c}"><span class="k">${name}</span><span class="v">${Math.round(avg[k])}<small>mV avg</small></span></div>`).join('')}</div>` +
         `<p class="b-note"><strong>${verdict}</strong> Rounds won over ${ROUNDS} rounds; ties on rounds go to the lower average error.</p></div>`;
     }
     $('result').innerHTML = html;
+    $('final').innerHTML = fin; $('notes').hidden = !!fin;
     $('source').textContent = `Paper ${r.s + 1}: ${refs[r.s].ref}${refs[r.s].doi ? ' \u00b7 doi ' + refs[r.s].doi : ''}`;
-  } else { $('result').innerHTML = ''; $('source').textContent = ''; }
+  } else { $('result').innerHTML = ''; $('source').textContent = ''; $('final').innerHTML = ''; $('notes').hidden = false; }
   renderScale(); renderScore();
 }
 /* ---------- tabs + wiring ---------- */
