@@ -218,6 +218,12 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 .b-err.win .v { font-weight: 700; }
 .b-note { margin: 0; padding: 7px 12px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
 .source { font-size: 12px; color: var(--muted); margin: 0; }
+.game-notes { margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; width: 100%; }
+.game-notes > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.game-notes dt { font-size: 13px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.game-notes dt[style]::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
+.game-notes dd { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 480px) { .game-notes > div { grid-template-columns: 1fr; gap: 1px; } }
 @media (prefers-reduced-motion: reduce) {
   .pt, .cell { transition: none; }
 }
@@ -312,7 +318,13 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
         </div>
         <div class="result" id="result" aria-live="polite"></div>
         <p class="source" id="source"></p>
-        <p class="note">Data: CRA database (Nyby et al. 2021), Epit in mV vs SCE. &mdash; = not reported in the source paper. PREN = Cr + 3.3 Mo + 16 N. Both models are predicting a paper they never saw during training. XGBoost uses composition plus pH, temperature, chloride and scan rate; the PREN line maps PREN to Epit with one straight line. The shaded band around XGBoost is its 90% conformal interval.</p>
+        <dl class="game-notes">
+          <div><dt>The models</dt><dd>Both are predicting a paper they never saw during training.</dd></div>
+          <div><dt style="--c:var(--unseen)">XGBoost</dt><dd>Uses composition plus pH, temperature, chloride and scan rate. The shaded band is its 90% conformal interval.</dd></div>
+          <div><dt style="--c:var(--pren)">PREN line</dt><dd>One straight line on PREN = Cr + 3.3 Mo + 16 N.</dd></div>
+          <div><dt>&mdash;</dt><dd>Not reported in the source paper.</dd></div>
+          <div><dt>Data</dt><dd>CRA database (Nyby et al. 2021), Epit in mV vs SCE.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
