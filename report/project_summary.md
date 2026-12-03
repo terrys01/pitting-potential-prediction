@@ -73,7 +73,7 @@ Most importances on unseen papers can't be distinguished from zero, given the fo
 [Epit Blind Test](https://terrys01.github.io/pitting-potential-prediction/) is a two-tab page built from the development predictions. It opens on "Beat the model" and is published with GitHub Pages from `docs/index.html`.
 
 1. **Beat the model:** a 10-round game against XGBoost and the PREN line, shown like a sports broadcast. You guess Epit for a real measurement; the closest guess wins the round. A pinned scoreboard shows rounds won, average error and a round-by-round strip, and a "full time" result ends the game.
-2. **How was it tested?** A toggle switches between random rows and whole papers. The points slide to their unseen-paper predictions while XGBoost's error counts up from 153 to 280 mV.
+2. **How was it tested?** Three cards compare the tests that matter: XGBoost with random rows held out (153 mV), XGBoost with whole papers held out (279 mV) and the PREN line with whole papers held out (253 mV). Picking a card shows which measurements are held out, and the points slide to the new predictions. One line below the cards gives the same gap for Ridge and XGBoost + physics.
 
 ## 8. Limitations and next steps
 

@@ -122,7 +122,7 @@ The interactive demo, *Epit Blind Test*, is at https://terrys01.github.io/pittin
 Google Fonts. It opens on the first of its two tabs:
 
 1. **Beat the model:** guess Epit for 10 real measurements against XGBoost and the PREN line; the closest guess wins each round.
-2. **How was it tested?** Switch between random-row and whole-paper testing.
+2. **How was it tested?** Pick one of three tests (XGBoost on random rows, XGBoost on whole papers, the PREN line on whole papers) and see which measurements are held out and how the predictions change.
 
 GitHub Pages publishes the `docs/` folder (**Settings → Pages → Deploy from a branch**,
 branch `main`, folder `/docs`), so `docs/` holds only the demo and `.nojekyll`. Everything
