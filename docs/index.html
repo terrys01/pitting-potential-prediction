@@ -114,7 +114,11 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
   h1 { font-size: 34px; }
   .testgrid { grid-template-columns: 360px minmax(0, 1fr) minmax(0, 1fr); }
   .picks > .sub { display: none; }
-  #scale { max-height: 136px; }
+
+  .stat { padding: 3px 10px; }
+  .stat dd { font-size: 15px; }
+  .stat dt { font-size: 12px; }
+  .sp-title { padding: 4px 10px; }
   .scenarios { gap: 6px; }
   .scen { padding: 8px 12px; gap: 2px; }
   .gb-row { padding: 2px 10px; }
@@ -150,10 +154,11 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
   h1 { font-size: 26px; }
   .card { padding: 14px; gap: 10px; }
   .stat { padding: 4px 10px; }
-  #scale { max-height: 116px; }
+  #scale { max-height: 128px; }
+  .source .src-ref { font-size: 13px; line-height: 1.35; }
+  .source .src-k { font-size: 11px; }
   .b-note { padding: 4px 10px; }
   .play-main { gap: 9px; }
-  #guess-help { display: none; }
   .b-err { padding: 6px 10px; }
   .b-err .v { font-size: 24px; }
   .b-top { padding: 5px 12px; font-size: 15px; }
@@ -321,6 +326,7 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .guess-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .guess-row label { font-weight: 600; font-size: 14px; }
 .guess-val { font-family: var(--font-display); font-weight: 800; font-size: 34px; font-variant-numeric: tabular-nums; min-width: 4.5ch; text-align: right; color: var(--you); }
+.guess-hint { font-size: 13px; color: var(--muted); margin-left: auto; }
 .guess-val small { font-family: var(--font-mono); font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 4px; }
 input[type="range"] { width: 100%; accent-color: var(--you); }
 .btns { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -351,13 +357,13 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 
 .b-note { margin: 0; padding: 7px 12px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
 .source {
-  display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 8px;
+  display: flex; flex-direction: column; gap: 2px; padding: 9px 14px; border-radius: 8px;
   background: var(--surface-2); border: 1px solid var(--line); border-left: 6px solid var(--ink);
 }
-.source { min-height: 124px; }
+.source { min-height: 108px; }
 .source:empty { visibility: hidden; }
 .src-k { font-family: var(--font-display); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.src-ref { font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.src-ref { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink); }
 .src-doi { font-family: var(--font-mono); font-size: 13px; color: var(--unseen); text-decoration: none; width: fit-content; }
 .src-doi:hover { text-decoration: underline; }
 .game-notes { margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; width: 100%; }
@@ -460,10 +466,10 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
         <div class="guess-row">
           <label for="guess">Your guess for Epit</label>
           <span class="guess-val"><span id="guess-out">280</span><small>mV vs SCE</small></span>
+          <span class="guess-hint">Most fall between 0 and 700 mV &middot; higher = more resistant</span>
         </div>
-        <input type="range" id="guess" min="-600" max="1600" step="10" value="280" aria-describedby="guess-help">
-        <p class="note" id="guess-help">Most measurements here fall between 0 and 700 mV. Higher means more resistant to pitting.</p>
-        <svg class="chart" id="scale" viewBox="0 0 680 150" role="img" aria-label="Potential scale comparing your guess, the models and the measured value"></svg>
+        <input type="range" id="guess" min="-600" max="1600" step="10" value="280" aria-label="Your guess for Epit, mV">
+                <svg class="chart" id="scale" viewBox="0 0 680 190" role="img" aria-label="Potential scale comparing your guess, the models and the measured value"></svg>
         <div class="btns">
           <button class="btn" id="lock">Lock in my guess</button>
           <button class="btn secondary" id="next" disabled>Next measurement</button>
@@ -674,38 +680,38 @@ function stat(k, v, unit, cls) {
   return `<div class="stat${na ? ' na' : ''}${cls ? ' ' + cls : ''}"><dt>${k}</dt><dd>${na ? '&mdash;' : v}${!na && unit ? `<small>${unit}</small>` : ''}</dd></div>`;
 }
 function clFmt(c) { return c >= 0.01 ? (+c).toFixed(c >= 1 ? 2 : 3) : (+c).toPrecision(2); }
-const S = { W: 680, l: 96, r: 18, lanes: { you: 38, xgb: 70, pren: 102 }, axis: 122 };
+const S = { W: 680, l: 104, r: 18, lanes: { you: 50, xgb: 94, pren: 138 }, axis: 164 };
 const sxs = (v) => S.l + (Math.max(-600, Math.min(1600, v)) + 600) / 2200 * (S.W - S.l - S.r);
 function renderScale() {
   const svg = $('scale'), g = state.game, r = gameRow();
   svg.innerHTML = '';
   for (let v = -600; v <= 1600; v += 400) {
-    el('line', { class: 'gridline', x1: sxs(v), x2: sxs(v), y1: 22, y2: S.axis }, svg);
-    txt(svg, sxs(v), S.axis + 16, v, { 'text-anchor': 'middle' });
+    el('line', { class: 'gridline', x1: sxs(v), x2: sxs(v), y1: 26, y2: S.axis }, svg);
+    txt(svg, sxs(v), S.axis + 20, v, { 'text-anchor': 'middle', style: 'font-size:14px' });
   }
   txt(svg, S.W - S.r, S.axis + 16, '', {});
-  const lab = (y, s) => txt(svg, 0, y + 4, s, { style: 'fill:var(--ink-2);font-family:var(--font-body);font-size:13px;font-weight:600' });
+  const lab = (y, s) => txt(svg, 0, y + 4, s, { style: 'fill:var(--ink-2);font-family:var(--font-body);font-size:16px;font-weight:700' });
   lab(S.lanes.you, 'You'); lab(S.lanes.xgb, 'XGBoost'); lab(S.lanes.pren, 'PREN line');
   if (g.revealed) {
     const hw = r.hw_xgb;
-    el('rect', { x: sxs(r.g_xgb - hw), y: S.lanes.xgb - 8, width: sxs(r.g_xgb + hw) - sxs(r.g_xgb - hw), height: 16, rx: 3, fill: 'var(--unseen)', 'fill-opacity': .18 }, svg);
-    el('line', { x1: sxs(r.obs), x2: sxs(r.obs), y1: 22, y2: S.axis, stroke: 'var(--ink)', 'stroke-width': 2.5 }, svg);
+    el('rect', { x: sxs(r.g_xgb - hw), y: S.lanes.xgb - 11, width: sxs(r.g_xgb + hw) - sxs(r.g_xgb - hw), height: 22, rx: 3, fill: 'var(--unseen)', 'fill-opacity': .18 }, svg);
+    el('line', { x1: sxs(r.obs), x2: sxs(r.obs), y1: 24, y2: S.axis, stroke: 'var(--ink)', 'stroke-width': 3 }, svg);
     const tx = sxs(r.obs), anchor = tx < S.l + 60 ? 'start' : tx > S.W - 80 ? 'end' : 'middle';
-    txt(svg, tx, 14, `Measured ${Math.round(r.obs)} mV`, { 'text-anchor': anchor, style: 'fill:var(--ink);font-family:var(--font-body);font-size:12px;font-weight:700' });
-    el('circle', { cx: sxs(r.g_xgb), cy: S.lanes.xgb, r: 7, fill: 'var(--unseen)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
+    txt(svg, tx, 17, `Measured ${Math.round(r.obs)} mV`, { 'text-anchor': anchor, style: 'fill:var(--ink);font-family:var(--font-body);font-size:16px;font-weight:800' });
+    el('circle', { cx: sxs(r.g_xgb), cy: S.lanes.xgb, r: 9, fill: 'var(--unseen)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
     const px = sxs(r.g_pren);
-    el('rect', { x: px - 6, y: S.lanes.pren - 6, width: 12, height: 12, fill: 'var(--pren)', stroke: 'var(--surface)', 'stroke-width': 2, transform: `rotate(45 ${px} ${S.lanes.pren})` }, svg);
+    el('rect', { x: px - 8, y: S.lanes.pren - 8, width: 16, height: 16, fill: 'var(--pren)', stroke: 'var(--surface)', 'stroke-width': 2, transform: `rotate(45 ${px} ${S.lanes.pren})` }, svg);
     valueLabel(svg, r.g_xgb, S.lanes.xgb, r.obs);
     valueLabel(svg, r.g_pren, S.lanes.pren, r.obs);
   } else {
-    txt(svg, (S.l + S.W) / 2, (S.lanes.xgb + S.lanes.pren) / 2 + 4, 'Model predictions appear when you lock in your guess', { 'text-anchor': 'middle', style: 'fill:var(--muted);font-family:var(--font-body);font-size:12px' });
+    txt(svg, (S.l + S.W) / 2, (S.lanes.xgb + S.lanes.pren) / 2 + 4, 'Model predictions appear when you lock in your guess', { 'text-anchor': 'middle', style: 'fill:var(--muted);font-family:var(--font-body);font-size:15px' });
   }
-  el('circle', { cx: sxs(g.guess), cy: S.lanes.you, r: 7, fill: 'var(--you)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
+  el('circle', { cx: sxs(g.guess), cy: S.lanes.you, r: 9, fill: 'var(--you)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
   if (g.revealed) valueLabel(svg, g.guess, S.lanes.you, r.obs);
 }
 function valueLabel(svg, v, y, obs) {
   const x = sxs(v), right = v >= obs;
-  txt(svg, right ? x + 12 : x - 12, y + 4, Math.round(v), { 'text-anchor': right ? 'start' : 'end', style: 'fill:var(--ink-2)' });
+  txt(svg, right ? x + 14 : x - 14, y + 5, Math.round(v), { 'text-anchor': right ? 'start' : 'end', style: 'fill:var(--ink);font-size:15px;font-weight:600' });
 }
 function renderScore() {
   const g = state.game, h = g.hist, n = h.length, w = tally(h), lead = leader(h);
