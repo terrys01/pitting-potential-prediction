@@ -145,7 +145,7 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 }
 .btn.secondary { background: transparent; color: var(--ink); }
 .btn:disabled { opacity: .35; cursor: not-allowed; }
-.result { margin: 0; font-weight: 600; min-height: 1.5em; }
+.result { margin: 0; font-weight: 600; min-height: 1.5em; white-space: pre-line; }
 .source { font-size: 12px; color: var(--muted); margin: 0; }
 .score { display: flex; flex-direction: column; gap: 10px; }
 .score-row { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); }
@@ -451,7 +451,9 @@ function shuffle(n) {
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+const ROUNDS = 10;   // rounds per game
 function newGame() { return { order: shuffle(rows.length), pos: 0, revealed: false, guess: 280, hist: [] }; }
+const gameOver = () => state.game.revealed && state.game.hist.length >= ROUNDS;
 const gameRow = () => rows[state.game.order[state.game.pos % rows.length]];
 function spec(k, v, unit, cls) {
   return `<div class="spec${cls ? ' ' + cls : ''}"><span class="k">${k}</span><span class="v">${v}${unit ? ` <small>${unit}</small>` : ''}</span></div>`;
@@ -500,13 +502,14 @@ function renderScore() {
 }
 function renderGame() {
   const g = state.game, r = gameRow();
-  $('round-count').textContent = `Round ${g.hist.length + (g.revealed ? 0 : 1)}`;
+  $('round-count').textContent = `Round ${g.hist.length + (g.revealed ? 0 : 1)} / ${ROUNDS}`;
   $('spec-comp').innerHTML = spec('Cr', fmt(r.Cr, 2)) + spec('Ni', r.Ni == null ? 'not reported' : fmt(r.Ni, 2)) + spec('Mo', fmt(r.Mo, 2)) + spec('N', fmt(r.N, 3)) + spec('PREN', fmt(r.PREN, 1), '', 'pren');
   $('spec-env').innerHTML = spec('[Cl⁻]', clFmt(r.Cl), 'M') + spec('pH', r.pH == null ? 'not reported' : fmt(r.pH, 1)) + spec('Temp', r.T == null ? 'not reported' : fmt(r.T, 0), r.T == null ? '' : '°C') + spec('Scan rate', r.scan == null ? 'not reported' : r.scan, r.scan == null ? '' : 'mV/s');
   $('solution').textContent = 'Solution: ' + r.sol;
   $('guess').value = g.guess; $('guess').disabled = g.revealed;
   $('guess-out').textContent = g.guess;
   $('lock').disabled = g.revealed; $('next').disabled = !g.revealed;
+  $('next').textContent = gameOver() ? 'Play again' : g.hist.length === ROUNDS - 1 && g.revealed ? 'Last measurement' : 'Next measurement';
   if (g.revealed) {
     const last = g.hist[g.hist.length - 1];
     const e = { you: last.you, xgb: last.xgb, pren: last.pren };
@@ -515,7 +518,14 @@ function renderGame() {
     else if (e.you <= e.xgb || e.you <= e.pren) { const lost = e.xgb < e.pren ? 'XGBoost' : 'the PREN line', beat = e.xgb < e.pren ? 'the PREN line' : 'XGBoost'; msg = `You beat ${beat} but not ${lost}. You were off by ${Math.round(e.you)} mV, XGBoost by ${Math.round(e.xgb)}, PREN by ${Math.round(e.pren)}.`; }
     else msg = `Both models were closer this time. You were off by ${Math.round(e.you)} mV, XGBoost by ${Math.round(e.xgb)}, PREN by ${Math.round(e.pren)}.`;
     const inside = Math.abs(r.obs - r.g_xgb) <= r.hw_xgb;
-    $('result').textContent = msg + (inside ? ' The measured value fell inside the XGBoost 90% interval.' : ' The measured value fell outside the XGBoost 90% interval.');
+    let final = '';
+    if (gameOver()) {
+      const avg = (k) => Math.round(g.hist.reduce((a, x) => a + x[k], 0) / g.hist.length);
+      const you = avg('you'), x = avg('xgb'), pr = avg('pren');
+      final = `\n\nGame over! Over ${ROUNDS} rounds you averaged ${you} mV off, XGBoost ${x} and the PREN line ${pr}. ` +
+        (you <= x && you <= pr ? 'You beat both models.' : you <= x || you <= pr ? 'You beat one of the two models.' : 'Both models beat you this time.');
+    }
+    $('result').textContent = msg + (inside ? ' The measured value fell inside the XGBoost 90% interval.' : ' The measured value fell outside the XGBoost 90% interval.') + final;
     $('source').textContent = `Paper ${r.s + 1}: ${refs[r.s].ref}${refs[r.s].doi ? ' · doi ' + refs[r.s].doi : ''}`;
   } else { $('result').textContent = ''; $('source').textContent = 'The source paper is revealed after you lock in.'; }
   renderScale(); renderScore();
@@ -543,6 +553,7 @@ function start(saved) {
     g.revealed = true; renderGame(); $('next').focus();
   };
   $('next').onclick = () => {
+    if (gameOver()) { state.game = newGame(); renderGame(); $('guess').focus(); return; }
     const g = state.game; g.pos += 1; g.revealed = false; g.guess = 280;
     if (g.pos >= rows.length) { g.order = shuffle(rows.length); g.pos = 0; }
     renderGame(); $('guess').focus();
