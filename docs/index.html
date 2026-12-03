@@ -131,13 +131,14 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin
 .score-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .score-head .sub { margin: 0; flex: 1; }
 .btn.small { padding: 6px 12px; font-size: 13px; }
-.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
-.spec { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
-.spec .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.spec .v { font-family: var(--font-mono); font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 6px; }
+@media (max-width: 480px) { .spec { padding: 4px 6px; } .spec .v { font-size: 13px; } .spec .k { font-size: 9px; } }
+.spec { background: var(--surface-2); border-radius: 6px; padding: 4px 8px; display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.spec .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.spec .v { font-family: var(--font-mono); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.3; }
 .spec .v small { font-size: 11px; color: var(--muted); }
 .spec.pren { outline: 1px dashed var(--line); }
-.group-label { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 0; }
+.group-label { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 0 0 -6px; }
 .solution { font-size: 13px; color: var(--ink-2); margin: 0; }
 .guess-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .guess-row label { font-weight: 600; font-size: 14px; }
@@ -162,7 +163,7 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
 .score-row .err small { font-size: 11px; color: var(--muted); margin-left: 3px; }
 .score-row .meta { font-size: 11px; color: var(--muted); }
 .score-row.lead .meta { color: var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-@media (max-width: 480px) { .score-row { padding: 6px 8px; } .score-row .err { font-size: 17px; } .score-head .sub { display: none; } }
+@media (max-width: 480px) { .score-row { padding: 6px 8px; } .score-row .err { font-size: 17px; } .score-head .sub { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) {
   .pt, .cell { transition: none; }
 }
@@ -233,7 +234,7 @@ input[type="range"] { width: 100%; accent-color: var(--you); }
       <div class="card scoreboard" aria-label="Scoreboard">
         <div class="score-head">
           <h3>Scoreboard</h3>
-          <p class="sub">Average error so far, lower is better</p>
+          <p class="sub" id="score-sub">Average error, lower is better</p>
           <button class="btn secondary small" id="reset">Start over</button>
         </div>
         <div class="score" id="score" aria-live="polite"></div>
@@ -510,7 +511,8 @@ function renderScore() {
   $('score').innerHTML = items.map(([k, name, color], i) =>
     `<div class="score-row${i === best ? ' lead' : ''}"><span class="name"><span class="dot" style="background:${color}"></span>${name}</span>` +
     `<span class="err">${n ? Math.round(avg(k)) : '–'}<small>${n ? 'mV' : ''}</small></span>` +
-    `<span class="meta">${i === best ? 'Leading' : n ? 'avg of ' + n : 'no rounds yet'}</span></div>`).join('');
+    (i === best ? '<span class="meta">Leading</span>' : '') + '</div>').join('');
+  $('score-sub').textContent = n ? `Average error over ${n} ${n === 1 ? 'round' : 'rounds'}, lower is better` : 'Average error, lower is better';
 }
 function renderGame() {
   const g = state.game, r = gameRow();
