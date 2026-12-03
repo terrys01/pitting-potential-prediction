@@ -93,7 +93,6 @@ Most importances on unseen papers can't be distinguished from zero, given the fo
 | Missing-N checklist, recovery script, frozen test papers | `curation/` |
 | Current runs (development and final test) | `results_1/experiment_01`, `results_1/experiment_02`, `results_1/final` |
 | Earlier test evaluation (disclosed) | `results_1/prior_test_2026-11-23` |
-| Q&A notes and backing analyses | `report/qa/` |
 | This summary and its figures | `report/project_summary.md`, `report/figures/` |
 | Figure script | `report/make_figures.py` |
 | Interactive demo (GitHub Pages) | `docs/index.html` |

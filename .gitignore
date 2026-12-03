@@ -8,3 +8,4 @@ data/processed/*
 !data/processed/template.csv
 results/
 requirements-lock.txt
+report/qa/
