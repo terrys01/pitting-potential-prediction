@@ -1,8 +1,8 @@
 # Epit Prediction Project Summary
 
-As of 2026-11-30
+As of 2026-12-03
 
-**Main finding:** in whole-paper cross-validation, no model beat a simple PREN line on papers it had never seen. XGBoost's error rose 82% when whole papers were held out instead of random rows. On the 6 reserved test papers, the selected PREN line scored 253 mV MAE.
+**Main finding:** in whole-paper cross-validation, no model beat a simple PREN line on papers it had never seen. XGBoost's error rose 82% when whole papers were held out instead of random rows. On the 6 reserved test papers, the selected PREN line scored 253 mV MAE. A follow-up sweep (Section 7) found that XGBoost beats the line in cross-validation only when PREN is its only input (225 mV with nested tuning). An isotonic fit on PREN does as well, and the gain did not hold on the test papers.
 
 ## 1. Overview
 
@@ -68,14 +68,45 @@ Permutation importance measures how much the error rises when one feature is shu
 
 Most importances on unseen papers can't be distinguished from zero, given the fold-to-fold spread.
 
-## 7. Interactive demo
+## 7. Follow-up: can a tuned XGBoost beat the PREN line?
+
+Reviewers found it surprising that XGBoost lost to a straight line. To test this, `experiments/xgb_vs_pren.py` scored 1,475 settings on the 24 development papers using the same whole-paper folds. The test papers were not used. The settings covered:
+
+- XGBoost on four input sets (PREN only, composition, composition + PREN, all inputs), with and without monotone constraints. The grid varied the number of trees, depth (1–3), learning rate, `min_child_weight` and `reg_lambda`.
+- A linear booster (`gblinear`).
+- A hybrid that starts from the PREN line and lets XGBoost fit only the residual.
+
+| Model (whole papers held out) | MAE (mV) |
+|---|---|
+| PREN line | 253 ± 68 |
+| XGBoost, original settings, all inputs | 279 |
+| Best XGBoost, all inputs | 271 |
+| Best hybrid (PREN line + XGBoost residual) | 250 |
+| Best XGBoost, composition + PREN | 247 |
+| Best XGBoost, PREN only (250 stumps, monotone) | 221 ± 58 |
+| XGBoost tuned by nested grouped CV | 225 ± 56 |
+| Isotonic regression on PREN (no ML) | 227 ± 56 |
+
+The best value of many settings is optimistic, because it is chosen on the same folds. Nested CV avoids this by tuning on inner folds of the training papers only. Its 225 mV is the fair number, and it beats the PREN line on 4 of 5 folds.
+
+- **XGBoost wins only with PREN as its only input.** Nested tuning chose a PREN-only model in all 5 folds, and 225 of its 270 PREN-only settings beat the line. Adding raw Cr, Ni, Mo, N or test conditions always made it worse.
+- **The gain comes from the curve's shape, not from XGBoost.** An isotonic fit on PREN reaches 227 mV. XGBoost and isotonic learn nearly the same step-shaped curve: a plateau near 250 mV for PREN 19–35, then a rise to about 900 mV.
+
+![Epit-PREN curves](figures/6_pren_curves.png)
+
+- **It did not hold on the test papers.** `experiments/pren_shape.py` fits each model once on all development papers and scores it on the 6 frozen test papers. This is an exploratory second use of the test set, and nothing was tuned on it. The PREN line scored 253 mV, XGBoost on PREN 262 mV and isotonic 267 mV. With 6 papers and a fold spread of about 60 mV, these differences are within noise.
+- **Paper offsets dominate.** About 75% of the PREN line's error is the mean offset of each paper, which no composition-based model can remove.
+
+In short, XGBoost can match or slightly beat the PREN line in cross-validation, but only when it is reduced to a monotone curve on PREN. That gain did not hold on the test papers, so the main conclusion is unchanged.
+
+## 8. Interactive demo
 
 [Epit Blind Test](https://terrys01.github.io/pitting-potential-prediction/) is a two-tab page built from the development predictions. It opens on "Beat the model" and is published with GitHub Pages from `docs/index.html`.
 
 1. **Beat the model:** a 5-round game against XGBoost and the PREN line, shown like a sports broadcast. You guess Epit for a real measurement; the closest guess wins the round. A pinned scoreboard shows rounds won, average error and a round-by-round strip, and a "full time" result ends the game.
 2. **How was it tested?** Three cards compare the tests that matter: XGBoost with random rows held out (153 mV), XGBoost with whole papers held out (279 mV) and the PREN line with whole papers held out (253 mV). Picking a card shows which measurements are held out, and the points slide to the new predictions. One line below the cards gives the same gap for Ridge and XGBoost + physics.
 
-## 8. Limitations and next steps
+## 9. Limitations and next steps
 
 - **Small cohort:** 241 rows from 30 papers. Checking the remaining papers in the missing-N checklist is the cheapest way to grow it.
 - **Mixed test methods:** solutions, surface preparation and scan rates differ between labs, and none of these are fully captured as features.
@@ -92,6 +123,7 @@ Most importances on unseen papers can't be distinguished from zero, given the fo
 | Synthetic test workbook | `make_demo_data.py` |
 | Missing-N checklist, recovery script, frozen test papers | `curation/` |
 | Current runs (development and final test) | `results_1/experiment_01`, `results_1/experiment_02`, `results_1/final` |
+| Follow-up: tuned XGBoost vs PREN line | `experiments/`, `results_1/xgb_experiments`, `results_1/pren_shape` |
 | Earlier test evaluation (disclosed) | `results_1/prior_test_2026-11-23` |
 | This summary and its figures | `report/project_summary.md`, `report/figures/` |
 | Figure script | `report/make_figures.py` |

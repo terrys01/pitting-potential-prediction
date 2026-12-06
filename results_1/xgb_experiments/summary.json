@@ -1,0 +1,77 @@
+{
+  "dev_rows": 197,
+  "dev_papers": 24,
+  "configs": 1475,
+  "PREN_line": {
+    "fold_MAE_mean": 252.74846502273357,
+    "fold_MAE_std": 67.83476591013813,
+    "folds": [
+      322.1027584138357,
+      243.6139779518394,
+      145.46414071432076,
+      223.85525408310488,
+      328.7061939505669
+    ]
+  },
+  "original_xgb": 278.62249335953675,
+  "configs_beating_PREN_naive": 262,
+  "best_xgb_config": "xgb PREN-only | n_estimators=250,learning_rate=0.03,max_depth=1,min_child_weight=1,reg_lambda=10",
+  "nested": {
+    "xgb (all tree families)": {
+      "fold_MAE_mean": 225.28286674212276,
+      "fold_MAE_std": 55.882499485506294,
+      "folds": [
+        278.93810485839845,
+        210.2890151696447,
+        161.2546090327532,
+        174.36908650619728,
+        301.56351814362006
+      ],
+      "chosen": [
+        "xgb PREN-only | n_estimators=50,learning_rate=0.1,max_depth=1,min_child_weight=1,reg_lambda=1",
+        "xgb PREN-only | n_estimators=50,learning_rate=0.1,max_depth=1,min_child_weight=1,reg_lambda=1",
+        "xgb PREN-only | n_estimators=100,learning_rate=0.1,max_depth=2,min_child_weight=1,reg_lambda=10",
+        "xgb PREN-only | n_estimators=25,learning_rate=0.1,max_depth=2,min_child_weight=1,reg_lambda=1",
+        "xgb PREN-only | n_estimators=50,learning_rate=0.1,max_depth=1,min_child_weight=1,reg_lambda=1"
+      ]
+    },
+    "gblinear": {
+      "fold_MAE_mean": 288.5238475302025,
+      "fold_MAE_std": 112.02749994037225,
+      "folds": [
+        480.17272476196285,
+        243.61384566000424,
+        145.46385762004365,
+        244.66253258241917,
+        328.7062770265828
+      ],
+      "chosen": [
+        "gblinear full | n_estimators=1000,reg_lambda=1",
+        "gblinear PREN-only | n_estimators=1000,reg_lambda=0",
+        "gblinear PREN-only | n_estimators=1000,reg_lambda=0",
+        "gblinear PREN-only | n_estimators=200,reg_lambda=10",
+        "gblinear PREN-only | n_estimators=1000,reg_lambda=0"
+      ]
+    },
+    "hybrid PREN line + XGB residual": {
+      "fold_MAE_mean": 268.4119599206971,
+      "fold_MAE_std": 87.11696091530108,
+      "folds": [
+        405.95210823059085,
+        277.2054391182157,
+        141.13854507124384,
+        223.02074135742268,
+        294.7429658260122
+      ],
+      "chosen": [
+        "hybrid full | n_estimators=100,max_depth=1,reg_lambda=10,shrink=1.0",
+        "hybrid full | n_estimators=100,max_depth=2,reg_lambda=100,shrink=1.0",
+        "hybrid full | n_estimators=50,max_depth=2,reg_lambda=10,shrink=0.5",
+        "hybrid full | n_estimators=10,max_depth=1,reg_lambda=100,shrink=0.25",
+        "hybrid full | n_estimators=100,max_depth=2,reg_lambda=10,shrink=0.5"
+      ]
+    }
+  },
+  "papers_where_best_xgb_beats_PREN": 13,
+  "share_of_PREN_error_from_paper_offset": 0.7514344390663528
+}

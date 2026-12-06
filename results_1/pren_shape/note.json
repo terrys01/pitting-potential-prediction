@@ -1,0 +1,16 @@
+{
+  "test_use": "exploratory, post-hoc second use of the frozen test papers; no model here was tuned on them",
+  "xgb_params": {
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "n_jobs": 4,
+    "random_state": 42,
+    "n_estimators": 250,
+    "learning_rate": 0.03,
+    "max_depth": 1,
+    "min_child_weight": 1,
+    "reg_lambda": 10,
+    "subsample": 0.8,
+    "colsample_bytree": 0.9
+  }
+}
